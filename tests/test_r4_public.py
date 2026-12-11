@@ -21,10 +21,21 @@ class PublicModeTests(unittest.TestCase):
         self.assertEqual(len(data), 130)
         self.assertEqual(len({c["id"] for c in data}), 130)
         self.assertEqual({c["public_coverage"] for c in data},
-                         {"observable", "indicator", "unavailable"})
-        self.assertEqual(len([c for c in data if c["public_coverage"] == "unavailable"]), 96)
+                         {"observable", "indicator", "not_covered_v0_1"})
+        self.assertEqual(len([c for c in data if c["public_coverage"] == "not_covered_v0_1"]), 96)
         self.assertEqual({x for r in data for x in r["sources"]},
                          {"dns", "http", "http_redirect", "tls", "html", "security_txt"})
+        self.assertEqual({r["external_assessment_mode"] for r in data},
+                         {"public_passive", "authorized_probe", "authenticated_blackbox",
+                          "external_clue", "owner_required"})
+        self.assertEqual(next(r for r in data if r["id"] == "B02")["external_assessment_mode"],
+                         "public_passive")
+        self.assertEqual(next(r for r in data if r["id"] == "I03")["external_assessment_mode"],
+                         "owner_required")
+        self.assertEqual(next(r for r in data if r["id"] == "K01")["external_assessment_mode"],
+                         "authorized_probe")
+        self.assertEqual(next(r for r in data if r["id"] == "J02")["external_assessment_mode"],
+                         "authenticated_blackbox")
 
     def test_rejects_unscoped_host_paths_ports_or_local_targets(self):
         rejected = [
@@ -109,7 +120,8 @@ class PublicModeTests(unittest.TestCase):
         by_id = {r["id"]: r for r in data["controls"]}
         self.assertEqual(by_id["D07"]["collection_status"], "collected")
         self.assertEqual(by_id["B05"]["collection_status"], "not_attempted")
-        self.assertEqual(by_id["B01"]["collection_status"], "unavailable")
+        self.assertEqual(by_id["B01"]["collection_status"], "not_implemented")
+        self.assertEqual(by_id["B02"]["collection_status"], "not_implemented")
         self.assertEqual(by_id["A01"]["collection_status"], "partial")
         self.assertEqual(by_id["D02"]["collection_status"], "not_attempted")
         self.assertNotIn("verdict", by_id["D07"])

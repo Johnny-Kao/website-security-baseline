@@ -1,0 +1,131 @@
+# WSB ID | proposed external assessment mode | prospective data acquisition method | what that evidence cannot prove
+A01|external_clue|DNS RDAP CT and indexed hosts|Complete internal estate/owners
+A02|external_clue|security.txt contact web pages corporate registry|Named operational security owners
+A03|external_clue|public hosting disclosures subprocessors and legal notices|Actual contractual responsibility matrix
+A04|owner_required|Public privacy disclosures can be indexed as contextual references|Internal data sensitivity and business impact classification
+A05|authorized_probe|Compare known retired hostname list to bounded DNS HTTPS status observations|Completeness of asset retirement without owner inventory
+A06|public_passive|security.txt and contact pages|Mailbox monitoring and response owner
+B01|owner_required|Published registrar documentation at best|Actual registrar administrative MFA enforcement
+B02|public_passive|RDAP registrar domain lifecycle dates and public statuses|Internal renewal alerts and accountable owner
+B03|public_passive|A AAAA CNAME NS MX TXT checks and referenced targets|Ownership of every service or takeover resistance
+B04|public_passive|DNSSEC DS DNSKEY and resolver validation|Provider key-operation management
+B05|public_passive|CAA tree lookup and effective inheritance|Internal authorized CA policy
+B06|external_clue|Public Safe Browsing/reputation feeds if source permits access|Absence of malicious findings outside covered feeds
+B07|external_clue|NS/AS diversity historical DNS resolution observations|SLA DDoS readiness and incident handling
+C01|authorized_probe|Scope-limited low-rate TCP connect to explicitly authorized ports|Whether every exposed service is approved
+C02|authorized_probe|Externally reachable ingress comparison over authorized ports and IP families|Actual ingress/egress firewall rule set
+C03|authorized_probe|Scope-limited database service reachability checks|Identity and network ACL enforcement across all networks
+C04|authorized_probe|Known administrative entrypoint access observations on owned target|All management endpoints and privileged authorization
+C05|owner_required|Header and response topology hints at most|Effective application/database trust separation
+C06|external_clue|Edge challenge/WAF fingerprint and provider response signatures|Actual WAF policy enforcement/bypass resistance
+C07|external_clue|Public reverse-proxy/CDN/provider DNS and ASN fingerprints|DDoS capacity incident response and protection policy
+C08|authorized_probe|Compare observed IPv4/IPv6 endpoint behavior in declared scope|Equivalent rules for all backend paths
+D01|public_passive|HTTPS behavior for explicitly inventoried public origins|All private services and internal transport
+D02|public_passive|HTTP root redirect and response behavior at declared origins|All API paths and downgrade controls
+D03|public_passive|TLS certificate SAN hostname and validity|Certificates of nonobserved origins
+D04|public_passive|TLS chain validation from tested trust store|All client trust stores
+D05|authorized_probe|Bounded TLS handshake matrix of acceptable protocol versions|All possible edge configurations
+D06|authorized_probe|Negotiated cipher and key exchange suite matrix under bounded handshakes|Unobserved internal crypto parameters
+D07|public_passive|HSTS header across discovered HTTPS response classes|All application responses or preload consequences
+D08|public_passive|Browser network trace of discovered public pages and subresources|Authenticated page mixed content
+E01|public_passive|Collect CSP enforce and report-only headers by origin/route|Effective code-level injection protection
+E02|public_passive|Collect frame-ancestors and X-Frame-Options across page types|Actual embedded content authorization
+E03|public_passive|Collect X-Content-Type-Options and resource response types|All private resources
+E04|public_passive|Collect Referrer-Policy and browser referrer behavior on public pages|All sensitive URL referrer leakage
+E05|public_passive|Collect Permissions-Policy and browser feature use|Intended browser capabilities
+E06|authorized_probe|Controlled CORS Origin/preflight matrix on scoped known APIs|All credentialed trust boundaries
+E07|public_passive|Collect Content-Type charset and response body type metadata|All API response types
+E08|public_passive|Collect Cache-Control across public page types and path patterns|Private authenticated response caching
+E09|public_passive|Collect server/version revealing headers and public banners|Actual software package inventory
+E10|public_passive|Collect COOP COEP CORP headers and public browser resources|Every cross-origin isolation scenario
+F01|authorized_probe|Allowlisted public known configuration file exposure checks|All internal configuration and secret locations
+F02|external_clue|Permitted public source/repository/search exposure intelligence|Protection of all live secrets
+F03|authorized_probe|Allowlisted public dump/backup route exposure checks|Actual protected backup storage access
+F04|authorized_probe|Allowlisted repository metadata/source exposure checks|Complete internal source secrecy
+F05|authorized_probe|Allowlisted developer/admin/debug route exposure observations|Whether all debug code is removed
+F06|authorized_probe|Safe invalid public route and response error disclosure observation|All exceptional error paths
+F07|authorized_probe|Known public directory index response checks in explicit scope|All private directory permission settings
+F08|public_passive|Download bounded declared public JS bundles and run local secret pattern triage|Absence of secrets across all deployment artifacts
+F09|authenticated_blackbox|Authorized alternate-identity tests for private record access|Protected records not visible without test identities
+G01|external_clue|Scoped public malware/reputation feeds and public page contents|Absence of malware over unobserved time window
+G02|external_clue|Public phishing intelligence and indexed hostname content|Absence of abuse outside feed coverage
+G03|authorized_probe|Bounded redirect parameter tests on known publicly linked routes|All redirect sinks and business flows
+G04|public_passive|Inventory public advertising and script references|Internal approval of each provider
+G05|external_clue|Historical public page snapshots and indexed content comparison|Actual publisher authorization
+G06|external_clue|Search index/SEO intelligence and known public page corpus|All SEO-spam pages and unseen cloaking
+G07|public_passive|Inventory public iframe embed and third-party origins|Provider reviews and agreements
+G08|external_clue|Public SRI references and historically observed asset fingerprints|Owner-side integrity monitoring/alert delivery
+H01|external_clue|Public banners and technology fingerprints with confidence labels|Actual OS version and vendor lifecycle
+H02|external_clue|Published runtime/framework version hints and advisory comparisons|Complete server patch status
+H03|external_clue|Public CMS signature/theme/asset hints|CMS actual core revision and patches
+H04|external_clue|Public plugin or theme version clues from referenced assets|All installed or enabled extensions
+H05|external_clue|Observed software and public service exposure metadata|Whether unused internal services are removed
+H06|owner_required|Public HTTP cannot inspect effective filesystem ACLs|Runtime file/directory permission policies
+H07|authenticated_blackbox|Designated test admin/default account lifecycle in owned test system|Full deployed identity roster
+H08|owner_required|Public environment naming and DNS clues only|Actual production/test environment trust separation
+I01|authenticated_blackbox|Authorized administrator login and recovery factor walkthroughs|MFA enrollment across every account from anonymous access
+I02|authenticated_blackbox|Owned test account password enrollment/reset boundary checks|All provider policy settings
+I03|owner_required|No safe external oracle for stored verifier parameters|Salt hashing algorithm and work factors
+I04|authorized_probe|Explicitly authorized small bounded authentication response observation|Credential stuffing resilience under real load
+I05|authenticated_blackbox|Owned test account recovery lifecycle checks|All account recovery policy and back-office overrides
+I06|authenticated_blackbox|Owned session lifecycle and cookie/token observations|Server generation implementation and entropy guarantee
+I07|public_passive|Public Set-Cookie attributes and domain/path scope|Cookies only set after authentication
+I08|authenticated_blackbox|Owned account session expiry behavior under time controls|Unobserved roles and session classes
+I09|authenticated_blackbox|Owned account logout session reuse observation|All server-side/token revocation paths
+I10|authenticated_blackbox|Owned test account step-up for authorized sensitive operations|All privileged business operations
+J01|authenticated_blackbox|Known protected route negative checks with assigned test roles|Entire authorization function inventory
+J02|authenticated_blackbox|Owned two-principal object access checks|All object/field access restrictions
+J03|authenticated_blackbox|Controlled standard/admin role capability comparison|All effective inherited/service privileges
+J04|authenticated_blackbox|Two authorized test tenants and cross-tenant request comparison|Complete tenant isolation architecture
+J05|owner_required|No public basis for effective service-account IAM grants|Least privilege of machine identities
+J06|authenticated_blackbox|Controlled test-account disablement and revocation behavior|Operational revocation SLAs across all identities
+J07|owner_required|Public interface does not reveal internal privileged audit records|Actual logs and tamper resistance
+K01|authorized_probe|Safe bounded injection regression on authorized input endpoints|Parameterized SQL at every call site
+K02|authorized_probe|Isolated safe OS command input boundary regression|Actual shell/process invocation implementation
+K03|authorized_probe|Nonpersistent synthetic browser output-encoding test cases|All stored and DOM-based XSS sinks
+K04|authenticated_blackbox|Owned test account state-change CSRF negative cases|Every state-changing endpoint
+K05|authorized_probe|Non-destructive safe path canonicalization regression on declared routes|All filesystem paths and archive handling
+K06|authenticated_blackbox|Controlled URL fetch feature test in isolated owned environment|Internal egress policy and all SSRF sinks
+K07|authorized_probe|Bounded CRLF/header encoding checks on declared inputs|Every message construction library
+K08|authorized_probe|Safe parser/deserialization malformed fixture handling|Unsafe type deserialization absence in unobserved code
+K09|authorized_probe|Safe template-rendering marker fixtures on public inputs|All server-side template interpreters
+K10|authorized_probe|Public input schema and output-encoding boundary cases|All hidden validators and output sinks
+K11|authenticated_blackbox|Owned sample upload/download sandbox feature tests|Internal storage and malware scanning
+K12|authenticated_blackbox|Safe owned account workflow state-order tests|Complete business invariants and concurrency handling
+L01|authorized_probe|Auth/no-auth API response comparison for known public API routes|All protected API route classifications
+L02|authenticated_blackbox|Owned role and object API operation matrix|All API authorization paths
+L03|authorized_probe|Bounded malformed schema/method checks against declared public endpoints|All API validation policies
+L04|authenticated_blackbox|Cross-role authorized API response field comparison|All personal and confidential fields
+L05|authorized_probe|Very small rate/size boundary tests in explicit scope|Resource limits under attack conditions
+L06|owner_required|Webhook signing contracts require owned integration fixtures|Actual shared secrets and replay protection for all providers
+L07|authenticated_blackbox|Owned token issuer audience expiry scope and revocation behavior|All token families and issuance policy
+M01|owner_required|No external oracle for actual storage encryption|All data stores including replicas and backups
+M02|external_clue|Public privacy and cookie policies plus visible form fields|Internal complete data collection inventory
+M03|public_passive|TLS HTTPS and WSS on observed public communication paths|Internal app-to-database traffic encryption
+M04|owner_required|No public access to protected production logs|Log redaction and secret-handling correctness
+M05|external_clue|Published retention/privacy terms and request-access pages|Actual storage deletion schedules
+M06|external_clue|Published subprocessors tracking services and privacy disclosures|All third-party contracts and actual data-sharing flows
+N01|external_clue|Public JS bundle package fingerprints and public SBOM when supplied|Full backend/OS dependency inventory
+N02|external_clue|Public package/version clues and known advisories with uncertainty|Actual remediation status and release deployment
+N03|external_clue|Public lifecycle notices and disclosed migration plans|Owner EOL replacement roadmap
+N04|public_passive|Public script URLs integrity attributes and origin references|Trustworthiness of entire frontend supply chain
+N05|external_clue|Public exposed-source or CI artifact/secret search when repository is known|Private CI credentials and effective secret policies
+N06|owner_required|Public HTTP cannot prove deployment IAM permissions|Who can actually deploy to production
+N07|external_clue|Public source repository review and release evidence if officially linked|All internal releases and mandatory approvals
+N08|external_clue|Public security fix regression tests if official repo known|Coverage of all actual deployed releases
+O01|owner_required|Avoid resource exhaustion probing on production internet targets|System CPU/memory quotas and internal limits
+O02|authenticated_blackbox|Controlled rate and abuse limit tests in agreed dedicated environment|Actual cost and large-scale abuse limits
+O03|external_clue|Public status pages uptime observations and synthetic periodic checks|Existence and adequacy of internal alert routing
+O04|owner_required|Public transparency claims at most|Actual backup job configurations and completion
+O05|owner_required|No external proof of backup isolation from primary admin identities|Backup IAM and immutable storage
+O06|owner_required|Public trust attestations at most|Restore exercise evidence and RTO/RPO achievement
+O07|owner_required|Public change notices and errors cannot prove recovery mechanics|Actual rollback and incident response tests
+P01|owner_required|No public access to protected security event logs|Completeness of security event capture
+P02|owner_required|Published retention claims cannot prove actual log storage|Log retention enforcement and timestamps
+P03|owner_required|No public oracle for protected log access/immutability|Audit log authorization and integrity
+P04|owner_required|Public documentation cannot prove alert delivery to on-call owners|Real alert routing and notification execution
+P05|external_clue|Published incident/security status and public integrity indicators|Owner-side malware/defacement monitoring coverage
+P06|external_clue|Published PSIRTs security changelogs and public fixes|Internal advisory triage process
+P07|external_clue|Public third-party assessment summaries and trust reports|Full scoped annual internal security review record
+P08|public_passive|security.txt and public security contact/policy links|Operational incident response exercise and ownership
+P09|external_clue|Public advisories issue closures or regression test links|Complete validation and deployment of all fixes

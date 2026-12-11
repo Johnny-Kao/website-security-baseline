@@ -1,24 +1,24 @@
-# ID | public collection class: observable/indicator/unavailable | collector keys (or -) | public evidence scope and limitation
+# ID | v0.1 implemented source scope: observable/indicator/not_covered_v0_1 | implemented collectors or - | limitation of current implementation
 A01|indicator|dns,http|Public host and DNS surface only; cannot enumerate organization assets
-A02|unavailable|-|Service and security owner assignments require internal records
-A03|unavailable|-|Supplier responsibility matrix requires contracts
-A04|unavailable|-|Data sensitivity and business impact classification requires owner records
-A05|unavailable|-|Retired service estate cannot be established by a homepage
+A02|not_covered_v0_1|-|Service and security owner assignments require internal records
+A03|not_covered_v0_1|-|Supplier responsibility matrix requires contracts
+A04|not_covered_v0_1|-|Data sensitivity and business impact classification requires owner records
+A05|not_covered_v0_1|-|Retired service estate cannot be established by a homepage
 A06|indicator|security_txt|Published security contact may be observed; monitoring is not established
-B01|unavailable|-|Registrar account MFA policy is internal
-B02|unavailable|-|Renewal owners and registration status are not provided by DNS response records
+B01|not_covered_v0_1|-|Registrar account MFA policy is internal
+B02|not_covered_v0_1|-|Renewal owners and registration status are not provided by DNS response records
 B03|indicator|dns|Public DNS destinations observed; provider ownership and dangling services are unverified
 B04|indicator|dns|Public DS and DNSKEY can be observed; no authenticated DNSSEC chain verification
 B05|observable|dns|Public CAA records can be observed at queried name; policy appropriateness unverified
-B06|unavailable|-|Threat intelligence and incident triage sources are outside this initial collector
+B06|not_covered_v0_1|-|Threat intelligence and incident triage sources are outside this initial collector
 B07|indicator|dns|One DNS response is not reliability or resilience evidence
-C01|unavailable|-|No port scanning or exposed service discovery in public mode
-C02|unavailable|-|Firewall policies not exposed externally
-C03|unavailable|-|Database network restrictions require authorized configuration evidence
-C04|unavailable|-|Administrative interface coverage and access policy require internal evidence
-C05|unavailable|-|Application and database trust separation requires internal architecture
-C06|unavailable|-|WAF policies and bypass resistance not inferred from response fingerprints
-C07|unavailable|-|DDoS capacity and response mechanisms require provider assurance
+C01|not_covered_v0_1|-|No port scanning or exposed service discovery in public mode
+C02|not_covered_v0_1|-|Firewall policies not exposed externally
+C03|not_covered_v0_1|-|Database network restrictions require authorized configuration evidence
+C04|not_covered_v0_1|-|Administrative interface coverage and access policy require internal evidence
+C05|not_covered_v0_1|-|Application and database trust separation requires internal architecture
+C06|not_covered_v0_1|-|WAF policies and bypass resistance not inferred from response fingerprints
+C07|not_covered_v0_1|-|DDoS capacity and response mechanisms require provider assurance
 C08|indicator|dns|Public IPv4 and IPv6 addresses observed; cross-family firewall policy unknown
 D01|indicator|http,tls|A public HTTPS origin can be observed, not all service endpoints
 D02|indicator|http_redirect|One port-80 root redirect observation; APIs and other paths not checked
@@ -38,94 +38,94 @@ E07|indicator|http|Content-Type and charset only for root response
 E08|indicator|http|Cache-Control and related headers for root response; sensitive pages unknown
 E09|observable|http|Server and X-Powered-By response headers from root only
 E10|observable|http|COOP COEP and CORP headers on sampled response
-F01|unavailable|-|Private configuration and server filesystem not accessed
-F02|unavailable|-|No secrets discovery or arbitrary file probing
-F03|unavailable|-|Backups and exports must not be enumerated from a public site
-F04|unavailable|-|No .git or private source probing
-F05|unavailable|-|No debugging/admin endpoint probing
+F01|not_covered_v0_1|-|Private configuration and server filesystem not accessed
+F02|not_covered_v0_1|-|No secrets discovery or arbitrary file probing
+F03|not_covered_v0_1|-|Backups and exports must not be enumerated from a public site
+F04|not_covered_v0_1|-|No .git or private source probing
+F05|not_covered_v0_1|-|No debugging/admin endpoint probing
 F06|indicator|http|Only natural response status; no intentional error generation
-F07|unavailable|-|No directory brute force or directory-listing probing
+F07|not_covered_v0_1|-|No directory brute force or directory-listing probing
 F08|indicator|html|Public bundle references visible; no scripts downloaded or analyzed
-F09|unavailable|-|Nonpublic records require authentication policy review
-G01|unavailable|-|Cannot prove malware absence from a page response
-G02|unavailable|-|Cannot prove phishing absence from a page response
+F09|not_covered_v0_1|-|Nonpublic records require authentication policy review
+G01|not_covered_v0_1|-|Cannot prove malware absence from a page response
+G02|not_covered_v0_1|-|Cannot prove phishing absence from a page response
 G03|indicator|html|Published outbound links only; no open redirect tests
 G04|indicator|html|Third-party scripts referenced; supplier approval unknown
-G05|unavailable|-|Content change authorization history is not public evidence
-G06|unavailable|-|No SEO spam discovery or index-scale crawling
+G05|not_covered_v0_1|-|Content change authorization history is not public evidence
+G06|not_covered_v0_1|-|No SEO spam discovery or index-scale crawling
 G07|indicator|html|Embedded iframe and script origins visible; governance unknown
-G08|unavailable|-|Integrity change-monitoring rules require internal evidence
-H01|unavailable|-|OS support status not reliably inferred from HTTP banners
-H02|unavailable|-|Runtime patch level not reliably inferred from headers
-H03|unavailable|-|CMS versions not inferred or actively enumerated
-H04|unavailable|-|CMS installed plugins/themes require internal inventory
-H05|unavailable|-|No active service or extension enumeration
-H06|unavailable|-|Filesystem permissions require internal information
-H07|unavailable|-|No account enumeration or default login testing
-H08|unavailable|-|Development and production isolation is internal
-I01|unavailable|-|Administrator MFA requires authorized identity evidence
-I02|unavailable|-|Password policy requires provider configuration or authorized testing
-I03|unavailable|-|Password storage parameters not publicly observable
-I04|unavailable|-|No brute-force or login abuse testing in public mode
-I05|unavailable|-|No recovery workflow probing in public mode
-I06|unavailable|-|Session identifier security needs authenticated session analysis
+G08|not_covered_v0_1|-|Integrity change-monitoring rules require internal evidence
+H01|not_covered_v0_1|-|OS support status not reliably inferred from HTTP banners
+H02|not_covered_v0_1|-|Runtime patch level not reliably inferred from headers
+H03|not_covered_v0_1|-|CMS versions not inferred or actively enumerated
+H04|not_covered_v0_1|-|CMS installed plugins/themes require internal inventory
+H05|not_covered_v0_1|-|No active service or extension enumeration
+H06|not_covered_v0_1|-|Filesystem permissions require internal information
+H07|not_covered_v0_1|-|No account enumeration or default login testing
+H08|not_covered_v0_1|-|Development and production isolation is internal
+I01|not_covered_v0_1|-|Administrator MFA requires authorized identity evidence
+I02|not_covered_v0_1|-|Password policy requires provider configuration or authorized testing
+I03|not_covered_v0_1|-|Password storage parameters not publicly observable
+I04|not_covered_v0_1|-|No brute-force or login abuse testing in public mode
+I05|not_covered_v0_1|-|No recovery workflow probing in public mode
+I06|not_covered_v0_1|-|Session identifier security needs authenticated session analysis
 I07|indicator|http|Set-Cookie response attributes from unauthenticated root only
-I08|unavailable|-|Session expiration requires authenticated lifecycle evidence
-I09|unavailable|-|Logout invalidation requires authenticated tests
-I10|unavailable|-|Step-up authentication requires authorized functional tests
-J01|unavailable|-|Authorization cannot be inferred from anonymous homepage
-J02|unavailable|-|Data isolation requires multiple authorized identities
-J03|unavailable|-|Administrative privilege separation is internal
-J04|unavailable|-|Tenant boundaries require authorized tenant identities
-J05|unavailable|-|Service account grants are internal
-J06|unavailable|-|Account deprovisioning evidence is internal
-J07|unavailable|-|Privileged change audit logs are internal
-K01|unavailable|-|SQL parameterization requires source or functional testing
-K02|unavailable|-|OS command handling requires source or authorized tests
-K03|unavailable|-|Safe browser rendering requires scoped XSS tests or code
-K04|unavailable|-|CSRF enforcement requires authorized functional testing
-K05|unavailable|-|Filesystem traversal handling requires source or authorized tests
-K06|unavailable|-|SSRF defenses require internal network or authorized tests
-K07|unavailable|-|Header injection resistance requires controlled tests
-K08|unavailable|-|Deserialization safety requires code or authorized tests
-K09|unavailable|-|Template injection resistance requires code or authorized tests
-K10|unavailable|-|Input/encoding enforcement requires code or safe functional tests
-K11|unavailable|-|Upload/download safety requires authorized feature tests
-K12|unavailable|-|Business state transition integrity requires authenticated workflow tests
-L01|unavailable|-|API identity enforcement needs authorized API inventory/test
-L02|unavailable|-|API object permissions need authorized identities
-L03|unavailable|-|API request schema checking needs internal schema or authorized tests
-L04|unavailable|-|Sensitive API outputs need authenticated role-specific evidence
-L05|unavailable|-|No API rate/complexity stress testing in public mode
-L06|unavailable|-|Webhook signatures require supplier or internal data
-L07|unavailable|-|Bearer token lifecycle requires authenticated evidence
-M01|unavailable|-|Encryption at rest cannot be inferred from public HTTPS
-M02|unavailable|-|Collection minimization requires a data inventory
+I08|not_covered_v0_1|-|Session expiration requires authenticated lifecycle evidence
+I09|not_covered_v0_1|-|Logout invalidation requires authenticated tests
+I10|not_covered_v0_1|-|Step-up authentication requires authorized functional tests
+J01|not_covered_v0_1|-|Authorization cannot be inferred from anonymous homepage
+J02|not_covered_v0_1|-|Data isolation requires multiple authorized identities
+J03|not_covered_v0_1|-|Administrative privilege separation is internal
+J04|not_covered_v0_1|-|Tenant boundaries require authorized tenant identities
+J05|not_covered_v0_1|-|Service account grants are internal
+J06|not_covered_v0_1|-|Account deprovisioning evidence is internal
+J07|not_covered_v0_1|-|Privileged change audit logs are internal
+K01|not_covered_v0_1|-|SQL parameterization requires source or functional testing
+K02|not_covered_v0_1|-|OS command handling requires source or authorized tests
+K03|not_covered_v0_1|-|Safe browser rendering requires scoped XSS tests or code
+K04|not_covered_v0_1|-|CSRF enforcement requires authorized functional testing
+K05|not_covered_v0_1|-|Filesystem traversal handling requires source or authorized tests
+K06|not_covered_v0_1|-|SSRF defenses require internal network or authorized tests
+K07|not_covered_v0_1|-|Header injection resistance requires controlled tests
+K08|not_covered_v0_1|-|Deserialization safety requires code or authorized tests
+K09|not_covered_v0_1|-|Template injection resistance requires code or authorized tests
+K10|not_covered_v0_1|-|Input/encoding enforcement requires code or safe functional tests
+K11|not_covered_v0_1|-|Upload/download safety requires authorized feature tests
+K12|not_covered_v0_1|-|Business state transition integrity requires authenticated workflow tests
+L01|not_covered_v0_1|-|API identity enforcement needs authorized API inventory/test
+L02|not_covered_v0_1|-|API object permissions need authorized identities
+L03|not_covered_v0_1|-|API request schema checking needs internal schema or authorized tests
+L04|not_covered_v0_1|-|Sensitive API outputs need authenticated role-specific evidence
+L05|not_covered_v0_1|-|No API rate/complexity stress testing in public mode
+L06|not_covered_v0_1|-|Webhook signatures require supplier or internal data
+L07|not_covered_v0_1|-|Bearer token lifecycle requires authenticated evidence
+M01|not_covered_v0_1|-|Encryption at rest cannot be inferred from public HTTPS
+M02|not_covered_v0_1|-|Collection minimization requires a data inventory
 M03|indicator|tls|Public TLS connection observed; internal transport boundaries unknown
-M04|unavailable|-|Sensitive log redaction requires internal log evidence
-M05|unavailable|-|Retention/deletion operations are not publicly verifiable
-M06|unavailable|-|Third-party data sharing agreements require internal documents
-N01|unavailable|-|SBOM and installed dependency inventory are not publicly reliable
-N02|unavailable|-|Dependency vulnerability remediation requires owner inventory and triage
-N03|unavailable|-|EOL replacement roadmap requires owner records
+M04|not_covered_v0_1|-|Sensitive log redaction requires internal log evidence
+M05|not_covered_v0_1|-|Retention/deletion operations are not publicly verifiable
+M06|not_covered_v0_1|-|Third-party data sharing agreements require internal documents
+N01|not_covered_v0_1|-|SBOM and installed dependency inventory are not publicly reliable
+N02|not_covered_v0_1|-|Dependency vulnerability remediation requires owner inventory and triage
+N03|not_covered_v0_1|-|EOL replacement roadmap requires owner records
 N04|indicator|html|Public script and SRI attributes visible, not build provenance
-N05|unavailable|-|CI secrets and artifact permissions are internal
-N06|unavailable|-|Deployment IAM permissions require internal evidence
-N07|unavailable|-|Release approval and tests require workflow records
-N08|unavailable|-|Regression coverage requires source control/CI records
-O01|unavailable|-|No resource exhaustion or load tests in public mode
-O02|unavailable|-|No abuse or rate limit exercising in public mode
-O03|unavailable|-|Uptime alert coverage is not inferred from single response
-O04|unavailable|-|Backup schedules/results require authorized records
-O05|unavailable|-|Backup isolation requires internal storage policy
-O06|unavailable|-|Recovery exercise evidence requires actual records
-O07|unavailable|-|Rollback capability requires release/recovery records
-P01|unavailable|-|Event logging requires internal event stream
-P02|unavailable|-|Log retention requires log store policy
-P03|unavailable|-|Log integrity protection requires IAM/configuration
-P04|unavailable|-|Alert delivery requires owner-side configuration
-P05|unavailable|-|Malware/defacement detection requires monitoring integration
-P06|unavailable|-|Security advisory review is an operational workflow
-P07|unavailable|-|Periodic security assessments require owner records
+N05|not_covered_v0_1|-|CI secrets and artifact permissions are internal
+N06|not_covered_v0_1|-|Deployment IAM permissions require internal evidence
+N07|not_covered_v0_1|-|Release approval and tests require workflow records
+N08|not_covered_v0_1|-|Regression coverage requires source control/CI records
+O01|not_covered_v0_1|-|No resource exhaustion or load tests in public mode
+O02|not_covered_v0_1|-|No abuse or rate limit exercising in public mode
+O03|not_covered_v0_1|-|Uptime alert coverage is not inferred from single response
+O04|not_covered_v0_1|-|Backup schedules/results require authorized records
+O05|not_covered_v0_1|-|Backup isolation requires internal storage policy
+O06|not_covered_v0_1|-|Recovery exercise evidence requires actual records
+O07|not_covered_v0_1|-|Rollback capability requires release/recovery records
+P01|not_covered_v0_1|-|Event logging requires internal event stream
+P02|not_covered_v0_1|-|Log retention requires log store policy
+P03|not_covered_v0_1|-|Log integrity protection requires IAM/configuration
+P04|not_covered_v0_1|-|Alert delivery requires owner-side configuration
+P05|not_covered_v0_1|-|Malware/defacement detection requires monitoring integration
+P06|not_covered_v0_1|-|Security advisory review is an operational workflow
+P07|not_covered_v0_1|-|Periodic security assessments require owner records
 P08|indicator|security_txt|Published security contact may be observed; response procedure unknown
-P09|unavailable|-|Remediation verification records require owner/CI evidence
+P09|not_covered_v0_1|-|Remediation verification records require owner/CI evidence
