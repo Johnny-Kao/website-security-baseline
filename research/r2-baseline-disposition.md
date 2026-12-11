@@ -1,5 +1,7 @@
 # R2.4 — Baseline disposition and unresolved review gates
 
+> Historical interim snapshot; gate results below reflect that stage only. Latest traceability gate: [R2 closure](r2-completion.md).
+
 Date: 2026-12-12 JST. Status: baseline scope decision proposed; exhaustive original-source reconciliation remains PARTIAL.
 
 ## Source provenance

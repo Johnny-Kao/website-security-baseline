@@ -1,5 +1,7 @@
 # R2.2 reconciliation — 2026-12-12 JST
 
+> Historical interim snapshot. For current gate status and complete traceability, see [R2 closure](r2-completion.md).
+
 Status: PARTIAL, not a release gate. The 130-control catalog is unchanged. [Crosswalk](r2-crosswalk.json) contains 99 checklist/topic associations, plus ASVS chapter orientation. "Covered" means overlap in intent, not validated equivalence. No live target testing or executable scanner specification.
 
 ## Provenance and review

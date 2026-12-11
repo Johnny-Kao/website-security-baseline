@@ -1,5 +1,7 @@
 # R2.3 — Provenance and licensing (2026-12-12 JST)
 
+> Historical interim snapshot. For the updated versioned inventory and outcome, see [R2 closure](r2-completion.md).
+
 | Source | Version / revision basis | Terms | Decision |
 |---|---|---|---|
 | ASVS | v5.0.0 CSV, blob 184cf3b04a8fe1809dbed8b6e73be7a6fbaf8689 | CC BY-SA 4.0, https://github.com/OWASP/ASVS | Attribute OWASP; treat adapted ASVS mapping material as CC BY-SA 4.0; no upstream descriptions copied |

@@ -14,8 +14,8 @@ Versioned control catalog -> validated local assessment configuration -> import 
 ## Research stages
 - R0: verify and version source register; record retrieval dates and licenses.
 - R1: normalize draft controls; check IDs, deduplication and feature applicability.
-- R2: reconcile each source requirement bidirectionally against catalog; document all exclusions and unmapped items.
-- R3: define objective evidence and acceptance rules; distinguish evidence insufficiency and failure.
+- R2: account for the official source inventory with version-pinned IDs, topic-to-control associations, feature applicability, explicit exceptions and duplicate decisions. Traceability review passed with `python3 tools/verify_r2.py`; this does not establish formal equivalence or external certification. See [R2 closure](../research/r2-completion.md).
+- R3: define each control's objective evidence and acceptance rules, including independent source-clause checks when ASVS conformity is sought; distinguish evidence insufficiency, failure and N/A.
 - R4: design reporting and evidence import contracts; require redaction and scope metadata.
 - R5: review candidate evidence sources and owner-side tools; assess coverage and reliability using local fixtures.
 - R6: validate reporting against synthetic cases and authorized internal assessment evidence; review false positives and false negatives.

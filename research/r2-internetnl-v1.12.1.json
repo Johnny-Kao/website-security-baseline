@@ -1,0 +1,519 @@
+{
+  "status": "code-pinned-source-index",
+  "as_of": "2026-12-12",
+  "source": {
+    "repository": "internetstandards/Internet.nl",
+    "tag": "v1.12.1",
+    "commit": "1d447854ccb04804484c788832653167a098073b",
+    "paths": [
+      "checks/categories.py",
+      "checks/scoring.py",
+      "checks/probes.py"
+    ],
+    "url": "https://github.com/internetstandards/Internet.nl/tree/v1.12.1/checks"
+  },
+  "test_type": "website",
+  "scope": "39 website subtests from WebIpv6, WebDnssec, WebTls, WebAppsecpriv, WebRpki category definitions. Inactive/disabled checks and the separate mail/connection tests excluded; published reports can omit tests or show errors.",
+  "scoring_note": "Requirement level inferred from version-pinned scoring status configuration; prerequisites/unscored preserved. Weighting and version are source-specific and not WSB security severity. Confirm web-facing report and configuration at execution time.",
+  "controls": [
+    {
+      "index": 1,
+      "category": "IPv6",
+      "source_class": "Ipv6NsAaaa",
+      "source_key": "ns_aaaa",
+      "focus": "DNS nameserver IPv6 presence",
+      "wsb_candidate": [
+        "B07"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Connectivity requirements, not directly a website compromise indicator."
+    },
+    {
+      "index": 2,
+      "category": "IPv6",
+      "source_class": "Ipv6NsReach",
+      "source_key": "ns_reach",
+      "focus": "DNS nameserver IPv6 reachability",
+      "wsb_candidate": [
+        "B07"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Connectivity requirements, not directly a website compromise indicator."
+    },
+    {
+      "index": 3,
+      "category": "IPv6",
+      "source_class": "WebIpv6WsAaaa",
+      "source_key": "web_aaaa",
+      "focus": "Website IPv6 presence",
+      "wsb_candidate": [
+        "C08"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Connectivity requirements, not directly a website compromise indicator."
+    },
+    {
+      "index": 4,
+      "category": "IPv6",
+      "source_class": "WebIpv6WsReach",
+      "source_key": "web_reach",
+      "focus": "Website IPv6 reachability",
+      "wsb_candidate": [
+        "C08"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Connectivity requirements, not directly a website compromise indicator."
+    },
+    {
+      "index": 5,
+      "category": "IPv6",
+      "source_class": "WebIpv6WsIpv46",
+      "source_key": "web_ipv46",
+      "focus": "HTTP content equivalence across IP families",
+      "wsb_candidate": [
+        "C08"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Connectivity requirements, not directly a website compromise indicator."
+    },
+    {
+      "index": 6,
+      "category": "DNSSEC",
+      "source_class": "WebDnssecExists",
+      "source_key": "dnssec_exists",
+      "focus": "DNSSEC signature presence",
+      "wsb_candidate": [
+        "B04"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 7,
+      "category": "DNSSEC",
+      "source_class": "WebDnssecValid",
+      "source_key": "dnssec_valid",
+      "focus": "DNSSEC signature validation",
+      "wsb_candidate": [
+        "B04"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 8,
+      "category": "HTTPS",
+      "source_class": "WebTlsHttpsExists",
+      "source_key": "https_exists",
+      "focus": "HTTPS service availability",
+      "wsb_candidate": [
+        "D01"
+      ],
+      "source_level": "prerequisite-unscored",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 9,
+      "category": "HTTPS",
+      "source_class": "WebTlsHttpsForced",
+      "source_key": "https_forced",
+      "focus": "HTTP-to-HTTPS behavior",
+      "wsb_candidate": [
+        "D02"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 10,
+      "category": "HTTPS",
+      "source_class": "WebTlsHttpsHsts",
+      "source_key": "https_hsts",
+      "focus": "HSTS policy",
+      "wsb_candidate": [
+        "D07"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 11,
+      "category": "HTTPS",
+      "source_class": "WebTlsHttpCompression",
+      "source_key": "http_compression",
+      "focus": "HTTP compression behavior",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "informational",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 12,
+      "category": "HTTPS",
+      "source_class": "WebTlsFsParams",
+      "source_key": "fs_params",
+      "focus": "TLS key exchange parameters",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 13,
+      "category": "HTTPS",
+      "source_class": "WebTlsCiphers",
+      "source_key": "tls_ciphers",
+      "focus": "TLS cipher suites",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 14,
+      "category": "HTTPS",
+      "source_class": "WebTlsCipherOrder",
+      "source_key": "tls_cipher_order",
+      "focus": "TLS cipher preference",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 15,
+      "category": "HTTPS",
+      "source_class": "WebTlsVersion",
+      "source_key": "tls_version",
+      "focus": "TLS protocol versions",
+      "wsb_candidate": [
+        "D05"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 16,
+      "category": "HTTPS",
+      "source_class": "WebTlsCompression",
+      "source_key": "tls_compression",
+      "focus": "TLS compression",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 17,
+      "category": "HTTPS",
+      "source_class": "WebTlsRenegotiationSecure",
+      "source_key": "renegotiation_secure",
+      "focus": "Secure renegotiation",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 18,
+      "category": "HTTPS",
+      "source_class": "WebTlsRenegotiationClient",
+      "source_key": "renegotiation_client",
+      "focus": "Client-initiated renegotiation",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "informational",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 19,
+      "category": "HTTPS",
+      "source_class": "WebTlsCertTrust",
+      "source_key": "cert_trust",
+      "focus": "Certificate trust chain",
+      "wsb_candidate": [
+        "D04"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 20,
+      "category": "HTTPS",
+      "source_class": "WebTlsCertPubkey",
+      "source_key": "cert_pubkey",
+      "focus": "Certificate public key policy",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 21,
+      "category": "HTTPS",
+      "source_class": "WebTlsCertSignature",
+      "source_key": "cert_signature",
+      "focus": "Certificate signature policy",
+      "wsb_candidate": [
+        "D04"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 22,
+      "category": "HTTPS",
+      "source_class": "WebTlsCertHostmatch",
+      "source_key": "cert_hostmatch",
+      "focus": "Certificate hostname verification",
+      "wsb_candidate": [
+        "D03"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 23,
+      "category": "HTTPS",
+      "source_class": "WebCaa",
+      "source_key": "web_caa",
+      "focus": "CAA DNS policy",
+      "wsb_candidate": [
+        "B05"
+      ],
+      "source_level": "recommended",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 24,
+      "category": "HTTPS",
+      "source_class": "WebTlsDaneExists",
+      "source_key": "dane_exists",
+      "focus": "DANE TLSA presence",
+      "wsb_candidate": [
+        "D04"
+      ],
+      "source_level": "informational",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 25,
+      "category": "HTTPS",
+      "source_class": "WebTlsDaneValid",
+      "source_key": "dane_valid",
+      "focus": "DANE TLSA validity",
+      "wsb_candidate": [
+        "D04"
+      ],
+      "source_level": "recommended",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 26,
+      "category": "HTTPS",
+      "source_class": "WebTlsZeroRTT",
+      "source_key": "zero_rtt",
+      "focus": "0-RTT handling",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 27,
+      "category": "HTTPS",
+      "source_class": "WebTlsOCSPStapling",
+      "source_key": "ocsp_stapling",
+      "focus": "OCSP stapling",
+      "wsb_candidate": [
+        "D04"
+      ],
+      "source_level": "recommended",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 28,
+      "category": "HTTPS",
+      "source_class": "WebTlsKexHashFunc",
+      "source_key": "kex_hash_func",
+      "focus": "Key exchange hash function",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 29,
+      "category": "HTTPS",
+      "source_class": "WebTLSExtendedMasterSecret",
+      "source_key": "extended_master_secret",
+      "focus": "TLS extended master secret",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "required",
+      "disposition": "reference-standard-observation",
+      "rationale": "Narrow standards-compliance evidence only."
+    },
+    {
+      "index": 30,
+      "category": "HTTPS",
+      "source_class": "WebTlsPqKexSupport",
+      "source_key": "pq_kex_support",
+      "focus": "Post-quantum key exchange support",
+      "wsb_candidate": [
+        "D06"
+      ],
+      "source_level": "recommended",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 31,
+      "category": "Security options",
+      "source_class": "WebAppsecprivHttpXFrame",
+      "source_key": "http_x_frame",
+      "focus": "X-Frame-Options",
+      "wsb_candidate": [
+        "E02"
+      ],
+      "source_level": "informational",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 32,
+      "category": "Security options",
+      "source_class": "WebAppsecprivHttpReferrerPolicy",
+      "source_key": "http_referrer_policy",
+      "focus": "Referrer policy",
+      "wsb_candidate": [
+        "E04"
+      ],
+      "source_level": "recommended",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 33,
+      "category": "Security options",
+      "source_class": "WebAppsecprivHttpCsp",
+      "source_key": "http_csp",
+      "focus": "Content Security Policy",
+      "wsb_candidate": [
+        "E01"
+      ],
+      "source_level": "recommended",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 34,
+      "category": "Security options",
+      "source_class": "WebAppsecprivHttpXContentType",
+      "source_key": "http_x_content_type",
+      "focus": "X-Content-Type-Options",
+      "wsb_candidate": [
+        "E03"
+      ],
+      "source_level": "recommended",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 35,
+      "category": "Security options",
+      "source_class": "WebAppsecprivSecuritytxt",
+      "source_key": "http_securitytxt",
+      "focus": "Security contact disclosure",
+      "wsb_candidate": [
+        "A06"
+      ],
+      "source_level": "recommended",
+      "disposition": "advisory-observation",
+      "rationale": "May be useful context; source scoring and WSB priority are independent."
+    },
+    {
+      "index": 36,
+      "category": "RPKI",
+      "source_class": "WebRpkiExists",
+      "source_key": "web_rpki_exists",
+      "focus": "ROA presence for website route",
+      "wsb_candidate": [],
+      "source_level": "required",
+      "disposition": "feature-or-infrastructure-conditional",
+      "rationale": "Site owner may rely on hosting provider for routing; not direct proof of application security."
+    },
+    {
+      "index": 37,
+      "category": "RPKI",
+      "source_class": "WebRpkiValid",
+      "source_key": "web_rpki_valid",
+      "focus": "ROA validity for website route",
+      "wsb_candidate": [],
+      "source_level": "required",
+      "disposition": "feature-or-infrastructure-conditional",
+      "rationale": "Site owner may rely on hosting provider for routing; not direct proof of application security."
+    },
+    {
+      "index": 38,
+      "category": "RPKI",
+      "source_class": "NsRpkiExists",
+      "source_key": "ns_rpki_exists",
+      "focus": "ROA presence for DNS server route",
+      "wsb_candidate": [],
+      "source_level": "required",
+      "disposition": "feature-or-infrastructure-conditional",
+      "rationale": "Site owner may rely on hosting provider for routing; not direct proof of application security."
+    },
+    {
+      "index": 39,
+      "category": "RPKI",
+      "source_class": "NsRpkiValid",
+      "source_key": "ns_rpki_valid",
+      "focus": "ROA validity for DNS server route",
+      "wsb_candidate": [],
+      "source_level": "required",
+      "disposition": "feature-or-infrastructure-conditional",
+      "rationale": "Site owner may rely on hosting provider for routing; not direct proof of application security."
+    }
+  ]
+}

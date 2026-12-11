@@ -1,0 +1,192 @@
+{
+  "schema_version": "0.1",
+  "review_date": "2026-12-12",
+  "scope": "All 23 controls without a direct forward-catalog reference in the reverse index; explicit source or WSB-extension rationale. Linked-outcome does not certify exact source equivalence.",
+  "status": "all-23-answered",
+  "decisions": [
+    {
+      "control_id": "A07",
+      "source": "MOZ",
+      "pointer": "Risk assessment and security review",
+      "decision": "linked-outcome",
+      "rationale": "Pre-release accountability is distinct from asset risk classification (A04) and recurring review (P07).",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "A08",
+      "source": "MOZ",
+      "pointer": "Privacy policy and security review",
+      "decision": "linked-outcome",
+      "rationale": "Formal obligations register is independently needed where jurisdictions and suppliers vary.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "A10",
+      "source": "CAN",
+      "pointer": "9.4 Promote Security Awareness",
+      "decision": "linked-outcome",
+      "rationale": "Staff awareness is an operational control distinct from tool hardening.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "B06",
+      "source": "AUS",
+      "pointer": "Understand the threats",
+      "decision": "WSB-derived",
+      "rationale": "Reputation checks are supplemental threat-intelligence context, not proof a domain is safe.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "B08",
+      "source": "AUS",
+      "pointer": "Secure your domain",
+      "decision": "merge-into-B02",
+      "rationale": "B02 already requires domain ownership and renewal. Add continuity evidence during R3; do not create a duplicate canonical control.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "C03",
+      "source": "CAN",
+      "pointer": "Infrastructure/network segregation §§3.1–3.4",
+      "decision": "WSB-derived",
+      "rationale": "Public database restriction is a concrete implementation outcome derived from minimum exposure; not a verbatim source clause.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "D08",
+      "source": "ASVS",
+      "pointer": "v5.0.0-12.2.1",
+      "decision": "WSB-derived",
+      "rationale": "Mixed content is a client resource security implication, not directly equivalent to generic TLS connectivity.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "E09",
+      "source": "OSH",
+      "pointer": "Header guidance (policy minimization)",
+      "decision": "WSB-derived",
+      "rationale": "Removing version banners may modestly reduce disclosure; low-priority defense-in-depth rather than exploit prevention.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "G01",
+      "source": "AUS",
+      "pointer": "Threat: Malware; Review your website",
+      "decision": "linked-outcome",
+      "rationale": "Site reputation and malware detection are operational observations; never assert absence from a negative scan alone.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "G02",
+      "source": "IPA-D",
+      "pointer": "2.4 Phishing risks",
+      "decision": "linked-outcome",
+      "rationale": "Prevent hosting phishing or misleading transitions; absence of evidence is UNKNOWN rather than PASS.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "G04",
+      "source": "AUS",
+      "pointer": "Website defacement and malicious content",
+      "decision": "WSB-derived",
+      "rationale": "Third-party advertising/script integrity is an expanded risk case rather than a named mandatory ASD control.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "G05",
+      "source": "AUS",
+      "pointer": "Website defacement",
+      "decision": "linked-outcome",
+      "rationale": "Content integrity and approval evidence.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "G06",
+      "source": "AUS",
+      "pointer": "Website defacement / Review your website",
+      "decision": "WSB-derived",
+      "rationale": "SEO spam and injected hidden content extend the general defacement threat description.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "G07",
+      "source": "ASVS",
+      "pointer": "v5.0.0-3.6.1",
+      "decision": "WSB-derived",
+      "rationale": "External resources are conditional and need trusted origin/integrity controls.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "G08",
+      "source": "AUS",
+      "pointer": "Review your website",
+      "decision": "WSB-derived",
+      "rationale": "File-integrity monitoring is one possible implementation, not uniquely prescribed by ASD.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "H08",
+      "source": "CAN",
+      "pointer": "Secure architecture and development lifecycle",
+      "decision": "WSB-derived",
+      "rationale": "Production-developer segregation derived from safe configuration; require owner-side evidence.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "J07",
+      "source": "ASVS",
+      "pointer": "v5.0.0-16.3.2",
+      "decision": "WSB-derived",
+      "rationale": "Audit important privilege changes; source clause concerns authorization decision logs, not exact role-change evidence.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "J08",
+      "source": "AUS",
+      "pointer": "Manage administrative privileges",
+      "decision": "linked-outcome",
+      "rationale": "Periodic recertification is independent of timely revocation J06.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "L06",
+      "source": "ASVS",
+      "pointer": "v5.0.0-13.2.1",
+      "decision": "WSB-derived",
+      "rationale": "Webhook signature/replay verification is an integration-specific extension beyond generic backend authentication.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "M08",
+      "source": "IPA-O",
+      "pointer": "Operational checklist item 1",
+      "decision": "WSB-derived",
+      "rationale": "Post-disclosure clean-up/response operationalization; do not claim IPA explicitly prescribes this exact process.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "O08",
+      "source": "CAN",
+      "pointer": "3.3 Redundancy",
+      "decision": "linked-outcome",
+      "rationale": "Business criticality and recovery objectives are distinct from mere rollback O07.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "P10",
+      "source": "CAN",
+      "pointer": "9.1 Monitoring",
+      "decision": "linked-outcome",
+      "rationale": "Periodic review of collected evidence separate from log retention P02.",
+      "requires_r3_validation": true
+    },
+    {
+      "control_id": "P11",
+      "source": "AUS",
+      "pointer": "Report and recover",
+      "decision": "linked-outcome",
+      "rationale": "Notification applicability is jurisdictional; do not treat every incident as universally reportable.",
+      "requires_r3_validation": true
+    }
+  ]
+}

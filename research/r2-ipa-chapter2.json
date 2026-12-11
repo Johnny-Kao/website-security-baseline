@@ -1,0 +1,330 @@
+{
+  "source": "IPA 安全なウェブサイトの作り方 改訂第7版 第4刷 (2021-03-31)",
+  "pdf": "https://www.ipa.go.jp/security/vuln/websecurity/ug65p900000197iq-att/000017316.pdf",
+  "source_chapter": "2.1–2.7",
+  "source_review_status": "all seven sections reviewed; 24 independently summarized topics; historic guidance explicitly separated",
+  "clauses": [
+    {
+      "id": "2.1.1",
+      "chapter": "2.1",
+      "kind": "numbered guidance",
+      "focus": "Track OS and server security advisories and remediate known issues",
+      "control_candidates": [
+        "H01",
+        "H02",
+        "P06",
+        "N09"
+      ],
+      "disposition": "covered",
+      "reason": "Security lifecycle is already in host/operations controls.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.1.2",
+      "chapter": "2.1",
+      "kind": "numbered guidance",
+      "focus": "Evaluate stronger remote administration authentication",
+      "control_candidates": [
+        "C04",
+        "I01"
+      ],
+      "disposition": "partial",
+      "reason": "Authentication for management interfaces; do not require a particular product.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.1.3",
+      "chapter": "2.1",
+      "kind": "numbered guidance",
+      "focus": "Protect any password-based server administration",
+      "control_candidates": [
+        "C04",
+        "I02"
+      ],
+      "disposition": "covered",
+      "reason": "Apply current password/MFA guidance rather than historical complexity-only advice.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.1.4",
+      "chapter": "2.1",
+      "kind": "numbered guidance",
+      "focus": "Remove unnecessary services and accounts",
+      "control_candidates": [
+        "C01",
+        "H05",
+        "H07"
+      ],
+      "disposition": "covered",
+      "reason": "Least privilege and asset minimization.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.1.5",
+      "chapter": "2.1",
+      "kind": "numbered guidance",
+      "focus": "Do not place private files in public web roots",
+      "control_candidates": [
+        "F01",
+        "F03",
+        "F04"
+      ],
+      "disposition": "covered",
+      "reason": "Direct access may bypass link visibility.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.2.1",
+      "chapter": "2.2",
+      "kind": "numbered guidance",
+      "focus": "Review authoritative domain and name-server registration records",
+      "control_candidates": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "disposition": "covered",
+      "reason": "DNS ownership and configuration management.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.2.2",
+      "chapter": "2.2",
+      "kind": "numbered guidance",
+      "focus": "Maintain and secure DNS software and delegated DNS providers",
+      "control_candidates": [
+        "B03",
+        "B07",
+        "H02",
+        "A09"
+      ],
+      "disposition": "partial",
+      "reason": "Managed DNS needs supplier evidence; DNS software patching does not alone demonstrate full provider security.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.3.1",
+      "chapter": "2.3",
+      "kind": "numbered guidance",
+      "focus": "Use HTTPS end-to-end for pages and authenticated sessions; protect cookies",
+      "control_candidates": [
+        "D01",
+        "D02",
+        "D07",
+        "I07"
+      ],
+      "disposition": "covered",
+      "reason": "Use current TLS policy; do not adopt outdated partial-HTTPS practices.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.3.2",
+      "chapter": "2.3",
+      "kind": "numbered guidance",
+      "focus": "Disclose sensitive user information via authenticated encrypted pages, not unprotected email",
+      "control_candidates": [
+        "M03",
+        "M06",
+        "F02"
+      ],
+      "disposition": "partial",
+      "reason": "Email delivery requirements are conditional on service type and local privacy obligations.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.4.1",
+      "chapter": "2.4",
+      "kind": "numbered guidance",
+      "focus": "Consider EV certificate to distinguish site operator",
+      "control_candidates": [
+        "D03"
+      ],
+      "disposition": "deprecated",
+      "reason": "Legacy green browser organization UI described in the 2021 source is not a reliable present-day security criterion; no independent WSB mandatory control.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.4.2",
+      "chapter": "2.4",
+      "kind": "numbered guidance",
+      "focus": "Do not construct embedded frame destination directly from untrusted parameters",
+      "control_candidates": [
+        "E02",
+        "K10"
+      ],
+      "disposition": "covered",
+      "reason": "Framing and embedding content trust.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.4.3",
+      "chapter": "2.4",
+      "kind": "numbered guidance",
+      "focus": "Restrict dynamic post-login redirect destinations to trusted domains",
+      "control_candidates": [
+        "G03",
+        "K10"
+      ],
+      "disposition": "covered",
+      "reason": "No open redirect policy.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.5.1",
+      "chapter": "2.5",
+      "kind": "numbered guidance",
+      "focus": "Issue unpredictable initial password or activation secret",
+      "control_candidates": [
+        "I05",
+        "I02"
+      ],
+      "disposition": "covered",
+      "reason": "ASVS v5.0.0 strengthens expiry and non-persistence.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.5.2",
+      "chapter": "2.5",
+      "kind": "numbered guidance",
+      "focus": "Require appropriate reauthentication for password changes",
+      "control_candidates": [
+        "I10",
+        "I05"
+      ],
+      "disposition": "covered",
+      "reason": "Consider account recovery and IdP roles.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.5.3",
+      "chapter": "2.5",
+      "kind": "numbered guidance",
+      "focus": "Avoid authentication error responses that enumerate accounts",
+      "control_candidates": [
+        "I04",
+        "F06"
+      ],
+      "disposition": "partial",
+      "reason": "Use neutral behavior and consider response differences beyond text.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.5.4",
+      "chapter": "2.5",
+      "kind": "numbered guidance",
+      "focus": "Mask password entry using appropriate browser input controls",
+      "control_candidates": [
+        "I02"
+      ],
+      "disposition": "covered",
+      "reason": "No restriction on user-controlled reveal and paste features.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.5.5",
+      "chapter": "2.5",
+      "kind": "numbered guidance",
+      "focus": "Store passwords using suitable salted slow password hashes",
+      "control_candidates": [
+        "I03"
+      ],
+      "disposition": "covered",
+      "reason": "Prefer modern approved password-hashing KDF rather than generic hash alone.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.6.scope",
+      "chapter": "2.6",
+      "kind": "implementation discussion",
+      "focus": "WAF is a conditional compensating protection, not a root-cause remediation",
+      "control_candidates": [
+        "C06",
+        "N09"
+      ],
+      "disposition": "conditional",
+      "reason": "A WAF must not justify claiming a vulnerable application is fixed.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.6.limitations",
+      "chapter": "2.6",
+      "kind": "implementation discussion",
+      "focus": "Consider WAF false positives, false negatives and parser discrepancies",
+      "control_candidates": [
+        "C06",
+        "P04"
+      ],
+      "disposition": "conditional",
+      "reason": "Rules require service-aware tuning and monitoring; independent application verification remains necessary.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.6.rollout",
+      "chapter": "2.6",
+      "kind": "implementation discussion",
+      "focus": "Review monitoring-first or staged WAF deployment where justified",
+      "control_candidates": [
+        "C06",
+        "O03"
+      ],
+      "disposition": "conditional",
+      "reason": "Deployment-specific operational guidance, not universal mandatory WAF use.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.7.1",
+      "chapter": "2.7",
+      "kind": "section",
+      "focus": "Avoid obsolete mobile-cookie/session workarounds",
+      "control_candidates": [
+        "I06",
+        "I07",
+        "P12"
+      ],
+      "disposition": "historical",
+      "reason": "Historic Japanese feature-phone limitations should not become modern acceptance requirements.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.7.2",
+      "chapter": "2.7",
+      "kind": "section",
+      "focus": "Apply XSS defenses regardless of client device category",
+      "control_candidates": [
+        "K03"
+      ],
+      "disposition": "covered",
+      "reason": "Client-side capability determines threat, not device name.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.7.3",
+      "chapter": "2.7",
+      "kind": "section",
+      "focus": "Do not treat carrier-issued device IDs as reliable standalone identity",
+      "control_candidates": [
+        "I01",
+        "I04"
+      ],
+      "disposition": "historical",
+      "reason": "Legacy carrier IDs are historical; general untrusted identifier principle remains.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    },
+    {
+      "id": "2.7.4",
+      "chapter": "2.7",
+      "kind": "section",
+      "focus": "Use robust authentication secrets and appropriate session lifetime on mobile",
+      "control_candidates": [
+        "I02",
+        "I06",
+        "I08"
+      ],
+      "disposition": "covered",
+      "reason": "Current browser/mobile features and ASVS criteria supersede older carrier-specific practices.",
+      "source": "IPA seventh edition fourth printing, printed Chapter 2 pp.48–65"
+    }
+  ],
+  "implementation_alternatives_note": "Chapter 1's 47 option records remain in the existing r2-ipa-internetnl-index.json; alternative paths and supplemental mitigations are not additional universal requirements.",
+  "legacy_guidance_note": "EV green address bar and Japanese feature phone assumptions are out of date; keep evidence, do not make mandatory."
+}
