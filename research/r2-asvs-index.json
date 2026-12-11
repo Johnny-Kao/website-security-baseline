@@ -1,0 +1,3753 @@
+{
+  "source": "OWASP ASVS v5.0.0",
+  "source_url": "https://asvs.owasp.org/downloads/",
+  "blob_sha": "184cf3b04a8fe1809dbed8b6e73be7a6fbaf8689",
+  "license": "CC BY-SA 4.0",
+  "attribution": "OWASP ASVS Project; ID references and independent WSB candidate associations, not source text. Treat adapted ASVS mapping material as CC BY-SA 4.0.",
+  "status": "partial-semantic-review",
+  "notes": "All IDs indexed. L1 individually read and associated by control intent, not verified equivalence. L2/L3 candidate associations inherited from section, not independent clause review. Feature applicability remains to be assessed. No test procedures.",
+  "records": [
+    {
+      "id": "v5.0.0-1.1.1",
+      "level": 2,
+      "section": "V1.1",
+      "controls": [
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.1.2",
+      "level": 2,
+      "section": "V1.1",
+      "controls": [
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.2.1",
+      "level": 1,
+      "section": "V1.2",
+      "controls": [
+        "K10",
+        "K07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.2.2",
+      "level": 1,
+      "section": "V1.2",
+      "controls": [
+        "K10",
+        "G03"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.2.3",
+      "level": 1,
+      "section": "V1.2",
+      "controls": [
+        "K03",
+        "K10"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.2.4",
+      "level": 1,
+      "section": "V1.2",
+      "controls": [
+        "K01"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.2.5",
+      "level": 1,
+      "section": "V1.2",
+      "controls": [
+        "K02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.2.6",
+      "level": 2,
+      "section": "V1.2",
+      "controls": [
+        "K01",
+        "K02",
+        "K03",
+        "K07",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.2.7",
+      "level": 2,
+      "section": "V1.2",
+      "controls": [
+        "K01",
+        "K02",
+        "K03",
+        "K07",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.2.8",
+      "level": 2,
+      "section": "V1.2",
+      "controls": [
+        "K01",
+        "K02",
+        "K03",
+        "K07",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.2.9",
+      "level": 2,
+      "section": "V1.2",
+      "controls": [
+        "K01",
+        "K02",
+        "K03",
+        "K07",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.2.10",
+      "level": 3,
+      "section": "V1.2",
+      "controls": [
+        "K01",
+        "K02",
+        "K03",
+        "K07",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.1",
+      "level": 1,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K10"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.2",
+      "level": 1,
+      "section": "V1.3",
+      "controls": [
+        "K09",
+        "K10"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.3",
+      "level": 2,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K09",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.4",
+      "level": 2,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K09",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.5",
+      "level": 2,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K09",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.6",
+      "level": 2,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K09",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.7",
+      "level": 2,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K09",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.8",
+      "level": 2,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K09",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.9",
+      "level": 2,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K09",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.10",
+      "level": 2,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K09",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.11",
+      "level": 2,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K09",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.3.12",
+      "level": 3,
+      "section": "V1.3",
+      "controls": [
+        "K03",
+        "K09",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.4.1",
+      "level": 2,
+      "section": "V1.4",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.4.2",
+      "level": 2,
+      "section": "V1.4",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.4.3",
+      "level": 2,
+      "section": "V1.4",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.5.1",
+      "level": 1,
+      "section": "V1.5",
+      "controls": [
+        "K08",
+        "K06"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.5.2",
+      "level": 2,
+      "section": "V1.5",
+      "controls": [
+        "K08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-1.5.3",
+      "level": 3,
+      "section": "V1.5",
+      "controls": [
+        "K08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.1.1",
+      "level": 1,
+      "section": "V2.1",
+      "controls": [
+        "K10"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.1.2",
+      "level": 2,
+      "section": "V2.1",
+      "controls": [
+        "K10",
+        "K12"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.1.3",
+      "level": 2,
+      "section": "V2.1",
+      "controls": [
+        "K10",
+        "K12"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.2.1",
+      "level": 1,
+      "section": "V2.2",
+      "controls": [
+        "K10",
+        "K12"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.2.2",
+      "level": 1,
+      "section": "V2.2",
+      "controls": [
+        "K10"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.2.3",
+      "level": 2,
+      "section": "V2.2",
+      "controls": [
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.3.1",
+      "level": 1,
+      "section": "V2.3",
+      "controls": [
+        "K12"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.3.2",
+      "level": 2,
+      "section": "V2.3",
+      "controls": [
+        "K12"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.3.3",
+      "level": 2,
+      "section": "V2.3",
+      "controls": [
+        "K12"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.3.4",
+      "level": 2,
+      "section": "V2.3",
+      "controls": [
+        "K12"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.3.5",
+      "level": 3,
+      "section": "V2.3",
+      "controls": [
+        "K12"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.4.1",
+      "level": 2,
+      "section": "V2.4",
+      "controls": [
+        "I04",
+        "O02"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-2.4.2",
+      "level": 3,
+      "section": "V2.4",
+      "controls": [
+        "I04",
+        "O02"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.1.1",
+      "level": 3,
+      "section": "V3.1",
+      "controls": [
+        "E01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.2.1",
+      "level": 1,
+      "section": "V3.2",
+      "controls": [
+        "E07",
+        "K11"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.2.2",
+      "level": 1,
+      "section": "V3.2",
+      "controls": [
+        "K03"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.2.3",
+      "level": 3,
+      "section": "V3.2",
+      "controls": [
+        "E07",
+        "K03",
+        "K11"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.3.1",
+      "level": 1,
+      "section": "V3.3",
+      "controls": [
+        "I07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.3.2",
+      "level": 2,
+      "section": "V3.3",
+      "controls": [
+        "I07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.3.3",
+      "level": 2,
+      "section": "V3.3",
+      "controls": [
+        "I07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.3.4",
+      "level": 2,
+      "section": "V3.3",
+      "controls": [
+        "I07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.3.5",
+      "level": 3,
+      "section": "V3.3",
+      "controls": [
+        "I07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.4.1",
+      "level": 1,
+      "section": "V3.4",
+      "controls": [
+        "D07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.4.2",
+      "level": 1,
+      "section": "V3.4",
+      "controls": [
+        "E06"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.4.3",
+      "level": 2,
+      "section": "V3.4",
+      "controls": [
+        "D07",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.4.4",
+      "level": 2,
+      "section": "V3.4",
+      "controls": [
+        "D07",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.4.5",
+      "level": 2,
+      "section": "V3.4",
+      "controls": [
+        "D07",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.4.6",
+      "level": 2,
+      "section": "V3.4",
+      "controls": [
+        "D07",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.4.7",
+      "level": 3,
+      "section": "V3.4",
+      "controls": [
+        "D07",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.4.8",
+      "level": 3,
+      "section": "V3.4",
+      "controls": [
+        "D07",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.5.1",
+      "level": 1,
+      "section": "V3.5",
+      "controls": [
+        "K04"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.5.2",
+      "level": 1,
+      "section": "V3.5",
+      "controls": [
+        "K04",
+        "E06"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.5.3",
+      "level": 1,
+      "section": "V3.5",
+      "controls": [
+        "K04",
+        "K12"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.5.4",
+      "level": 2,
+      "section": "V3.5",
+      "controls": [
+        "E06",
+        "E10",
+        "K04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.5.5",
+      "level": 2,
+      "section": "V3.5",
+      "controls": [
+        "E06",
+        "E10",
+        "K04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.5.6",
+      "level": 3,
+      "section": "V3.5",
+      "controls": [
+        "E06",
+        "E10",
+        "K04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.5.7",
+      "level": 3,
+      "section": "V3.5",
+      "controls": [
+        "E06",
+        "E10",
+        "K04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.5.8",
+      "level": 3,
+      "section": "V3.5",
+      "controls": [
+        "E06",
+        "E10",
+        "K04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.6.1",
+      "level": 3,
+      "section": "V3.6",
+      "controls": [
+        "N04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.7.1",
+      "level": 2,
+      "section": "V3.7",
+      "controls": [
+        "E10",
+        "K03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.7.2",
+      "level": 2,
+      "section": "V3.7",
+      "controls": [
+        "E10",
+        "K03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.7.3",
+      "level": 3,
+      "section": "V3.7",
+      "controls": [
+        "E10",
+        "K03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.7.4",
+      "level": 3,
+      "section": "V3.7",
+      "controls": [
+        "E10",
+        "K03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-3.7.5",
+      "level": 3,
+      "section": "V3.7",
+      "controls": [
+        "E10",
+        "K03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.1.1",
+      "level": 1,
+      "section": "V4.1",
+      "controls": [
+        "E07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.1.2",
+      "level": 2,
+      "section": "V4.1",
+      "controls": [
+        "E07",
+        "L03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.1.3",
+      "level": 2,
+      "section": "V4.1",
+      "controls": [
+        "E07",
+        "L03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.1.4",
+      "level": 3,
+      "section": "V4.1",
+      "controls": [
+        "E07",
+        "L03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.1.5",
+      "level": 3,
+      "section": "V4.1",
+      "controls": [
+        "E07",
+        "L03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.2.1",
+      "level": 2,
+      "section": "V4.2",
+      "controls": [
+        "L03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.2.2",
+      "level": 3,
+      "section": "V4.2",
+      "controls": [
+        "L03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.2.3",
+      "level": 3,
+      "section": "V4.2",
+      "controls": [
+        "L03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.2.4",
+      "level": 3,
+      "section": "V4.2",
+      "controls": [
+        "L03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.2.5",
+      "level": 3,
+      "section": "V4.2",
+      "controls": [
+        "L03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.3.1",
+      "level": 2,
+      "section": "V4.3",
+      "controls": [
+        "L01",
+        "L02",
+        "L03",
+        "L05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.3.2",
+      "level": 2,
+      "section": "V4.3",
+      "controls": [
+        "L01",
+        "L02",
+        "L03",
+        "L05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.4.1",
+      "level": 1,
+      "section": "V4.4",
+      "controls": [
+        "M03"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.4.2",
+      "level": 2,
+      "section": "V4.4",
+      "controls": [
+        "L01",
+        "L02",
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.4.3",
+      "level": 2,
+      "section": "V4.4",
+      "controls": [
+        "L01",
+        "L02",
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-4.4.4",
+      "level": 2,
+      "section": "V4.4",
+      "controls": [
+        "L01",
+        "L02",
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.1.1",
+      "level": 2,
+      "section": "V5.1",
+      "controls": [
+        "K11"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.2.1",
+      "level": 1,
+      "section": "V5.2",
+      "controls": [
+        "K11",
+        "O01"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.2.2",
+      "level": 1,
+      "section": "V5.2",
+      "controls": [
+        "K11"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.2.3",
+      "level": 2,
+      "section": "V5.2",
+      "controls": [
+        "K11",
+        "O01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.2.4",
+      "level": 3,
+      "section": "V5.2",
+      "controls": [
+        "K11",
+        "O01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.2.5",
+      "level": 3,
+      "section": "V5.2",
+      "controls": [
+        "K11",
+        "O01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.2.6",
+      "level": 3,
+      "section": "V5.2",
+      "controls": [
+        "K11",
+        "O01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.3.1",
+      "level": 1,
+      "section": "V5.3",
+      "controls": [
+        "K11"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.3.2",
+      "level": 1,
+      "section": "V5.3",
+      "controls": [
+        "K05",
+        "K11"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.3.3",
+      "level": 3,
+      "section": "V5.3",
+      "controls": [
+        "K05",
+        "K11",
+        "F03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.4.1",
+      "level": 2,
+      "section": "V5.4",
+      "controls": [
+        "K11",
+        "J02"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.4.2",
+      "level": 2,
+      "section": "V5.4",
+      "controls": [
+        "K11",
+        "J02"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-5.4.3",
+      "level": 2,
+      "section": "V5.4",
+      "controls": [
+        "K11",
+        "J02"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.1.1",
+      "level": 1,
+      "section": "V6.1",
+      "controls": [
+        "I04"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.1.2",
+      "level": 2,
+      "section": "V6.1",
+      "controls": [
+        "I04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.1.3",
+      "level": 2,
+      "section": "V6.1",
+      "controls": [
+        "I04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.1",
+      "level": 1,
+      "section": "V6.2",
+      "controls": [
+        "I02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.2",
+      "level": 1,
+      "section": "V6.2",
+      "controls": [
+        "I02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.3",
+      "level": 1,
+      "section": "V6.2",
+      "controls": [
+        "I10"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.4",
+      "level": 1,
+      "section": "V6.2",
+      "controls": [
+        "I02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.5",
+      "level": 1,
+      "section": "V6.2",
+      "controls": [
+        "I02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.6",
+      "level": 1,
+      "section": "V6.2",
+      "controls": [
+        "I02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.7",
+      "level": 1,
+      "section": "V6.2",
+      "controls": [
+        "I02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.8",
+      "level": 1,
+      "section": "V6.2",
+      "controls": [
+        "I02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.9",
+      "level": 2,
+      "section": "V6.2",
+      "controls": [
+        "I02",
+        "I03",
+        "I05",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.10",
+      "level": 2,
+      "section": "V6.2",
+      "controls": [
+        "I02",
+        "I03",
+        "I05",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.11",
+      "level": 2,
+      "section": "V6.2",
+      "controls": [
+        "I02",
+        "I03",
+        "I05",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.2.12",
+      "level": 2,
+      "section": "V6.2",
+      "controls": [
+        "I02",
+        "I03",
+        "I05",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.3.1",
+      "level": 1,
+      "section": "V6.3",
+      "controls": [
+        "I04"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.3.2",
+      "level": 1,
+      "section": "V6.3",
+      "controls": [
+        "H07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.3.3",
+      "level": 2,
+      "section": "V6.3",
+      "controls": [
+        "I04",
+        "H07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.3.4",
+      "level": 2,
+      "section": "V6.3",
+      "controls": [
+        "I04",
+        "H07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.3.5",
+      "level": 3,
+      "section": "V6.3",
+      "controls": [
+        "I04",
+        "H07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.3.6",
+      "level": 3,
+      "section": "V6.3",
+      "controls": [
+        "I04",
+        "H07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.3.7",
+      "level": 3,
+      "section": "V6.3",
+      "controls": [
+        "I04",
+        "H07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.3.8",
+      "level": 3,
+      "section": "V6.3",
+      "controls": [
+        "I04",
+        "H07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.4.1",
+      "level": 1,
+      "section": "V6.4",
+      "controls": [
+        "I05"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.4.2",
+      "level": 1,
+      "section": "V6.4",
+      "controls": [
+        "I05"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.4.3",
+      "level": 2,
+      "section": "V6.4",
+      "controls": [
+        "I05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.4.4",
+      "level": 2,
+      "section": "V6.4",
+      "controls": [
+        "I05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.4.5",
+      "level": 3,
+      "section": "V6.4",
+      "controls": [
+        "I05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.4.6",
+      "level": 3,
+      "section": "V6.4",
+      "controls": [
+        "I05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.5.1",
+      "level": 2,
+      "section": "V6.5",
+      "controls": [
+        "I01",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.5.2",
+      "level": 2,
+      "section": "V6.5",
+      "controls": [
+        "I01",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.5.3",
+      "level": 2,
+      "section": "V6.5",
+      "controls": [
+        "I01",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.5.4",
+      "level": 2,
+      "section": "V6.5",
+      "controls": [
+        "I01",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.5.5",
+      "level": 2,
+      "section": "V6.5",
+      "controls": [
+        "I01",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.5.6",
+      "level": 3,
+      "section": "V6.5",
+      "controls": [
+        "I01",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.5.7",
+      "level": 3,
+      "section": "V6.5",
+      "controls": [
+        "I01",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.5.8",
+      "level": 3,
+      "section": "V6.5",
+      "controls": [
+        "I01",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.6.1",
+      "level": 2,
+      "section": "V6.6",
+      "controls": [
+        "I05",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.6.2",
+      "level": 2,
+      "section": "V6.6",
+      "controls": [
+        "I05",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.6.3",
+      "level": 2,
+      "section": "V6.6",
+      "controls": [
+        "I05",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.6.4",
+      "level": 3,
+      "section": "V6.6",
+      "controls": [
+        "I05",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.7.1",
+      "level": 3,
+      "section": "V6.7",
+      "controls": [
+        "I01",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.7.2",
+      "level": 3,
+      "section": "V6.7",
+      "controls": [
+        "I01",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.8.1",
+      "level": 2,
+      "section": "V6.8",
+      "controls": [
+        "I01",
+        "I05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.8.2",
+      "level": 2,
+      "section": "V6.8",
+      "controls": [
+        "I01",
+        "I05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.8.3",
+      "level": 2,
+      "section": "V6.8",
+      "controls": [
+        "I01",
+        "I05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-6.8.4",
+      "level": 2,
+      "section": "V6.8",
+      "controls": [
+        "I01",
+        "I05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.1.1",
+      "level": 2,
+      "section": "V7.1",
+      "controls": [
+        "I06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.1.2",
+      "level": 2,
+      "section": "V7.1",
+      "controls": [
+        "I06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.1.3",
+      "level": 2,
+      "section": "V7.1",
+      "controls": [
+        "I06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.2.1",
+      "level": 1,
+      "section": "V7.2",
+      "controls": [
+        "I06"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.2.2",
+      "level": 1,
+      "section": "V7.2",
+      "controls": [
+        "I06"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.2.3",
+      "level": 1,
+      "section": "V7.2",
+      "controls": [
+        "I06"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.2.4",
+      "level": 1,
+      "section": "V7.2",
+      "controls": [
+        "I06"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.3.1",
+      "level": 2,
+      "section": "V7.3",
+      "controls": [
+        "I08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.3.2",
+      "level": 2,
+      "section": "V7.3",
+      "controls": [
+        "I08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.4.1",
+      "level": 1,
+      "section": "V7.4",
+      "controls": [
+        "I09"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.4.2",
+      "level": 1,
+      "section": "V7.4",
+      "controls": [
+        "I09",
+        "J06"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.4.3",
+      "level": 2,
+      "section": "V7.4",
+      "controls": [
+        "I09",
+        "J06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.4.4",
+      "level": 2,
+      "section": "V7.4",
+      "controls": [
+        "I09",
+        "J06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.4.5",
+      "level": 2,
+      "section": "V7.4",
+      "controls": [
+        "I09",
+        "J06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.5.1",
+      "level": 2,
+      "section": "V7.5",
+      "controls": [
+        "I06",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.5.2",
+      "level": 2,
+      "section": "V7.5",
+      "controls": [
+        "I06",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.5.3",
+      "level": 3,
+      "section": "V7.5",
+      "controls": [
+        "I06",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.6.1",
+      "level": 2,
+      "section": "V7.6",
+      "controls": [
+        "I08",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-7.6.2",
+      "level": 2,
+      "section": "V7.6",
+      "controls": [
+        "I08",
+        "I10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.1.1",
+      "level": 1,
+      "section": "V8.1",
+      "controls": [
+        "J01",
+        "J02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.1.2",
+      "level": 2,
+      "section": "V8.1",
+      "controls": [
+        "J01",
+        "J02",
+        "J03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.1.3",
+      "level": 3,
+      "section": "V8.1",
+      "controls": [
+        "J01",
+        "J02",
+        "J03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.1.4",
+      "level": 3,
+      "section": "V8.1",
+      "controls": [
+        "J01",
+        "J02",
+        "J03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.2.1",
+      "level": 1,
+      "section": "V8.2",
+      "controls": [
+        "J01"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.2.2",
+      "level": 1,
+      "section": "V8.2",
+      "controls": [
+        "J02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.2.3",
+      "level": 2,
+      "section": "V8.2",
+      "controls": [
+        "J01",
+        "J02",
+        "J03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.2.4",
+      "level": 3,
+      "section": "V8.2",
+      "controls": [
+        "J01",
+        "J02",
+        "J03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.3.1",
+      "level": 1,
+      "section": "V8.3",
+      "controls": [
+        "J01"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.3.2",
+      "level": 3,
+      "section": "V8.3",
+      "controls": [
+        "J01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.3.3",
+      "level": 3,
+      "section": "V8.3",
+      "controls": [
+        "J01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.4.1",
+      "level": 2,
+      "section": "V8.4",
+      "controls": [
+        "J04",
+        "J05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-8.4.2",
+      "level": 3,
+      "section": "V8.4",
+      "controls": [
+        "J04",
+        "J05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-9.1.1",
+      "level": 1,
+      "section": "V9.1",
+      "controls": [
+        "L07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-9.1.2",
+      "level": 1,
+      "section": "V9.1",
+      "controls": [
+        "L07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-9.1.3",
+      "level": 1,
+      "section": "V9.1",
+      "controls": [
+        "L07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-9.2.1",
+      "level": 1,
+      "section": "V9.2",
+      "controls": [
+        "L07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-9.2.2",
+      "level": 2,
+      "section": "V9.2",
+      "controls": [
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-9.2.3",
+      "level": 2,
+      "section": "V9.2",
+      "controls": [
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-9.2.4",
+      "level": 2,
+      "section": "V9.2",
+      "controls": [
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.1.1",
+      "level": 2,
+      "section": "V10.1",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.1.2",
+      "level": 2,
+      "section": "V10.1",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.2.1",
+      "level": 2,
+      "section": "V10.2",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.2.2",
+      "level": 2,
+      "section": "V10.2",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.2.3",
+      "level": 3,
+      "section": "V10.2",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.3.1",
+      "level": 2,
+      "section": "V10.3",
+      "controls": [
+        "L01",
+        "L02",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.3.2",
+      "level": 2,
+      "section": "V10.3",
+      "controls": [
+        "L01",
+        "L02",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.3.3",
+      "level": 2,
+      "section": "V10.3",
+      "controls": [
+        "L01",
+        "L02",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.3.4",
+      "level": 2,
+      "section": "V10.3",
+      "controls": [
+        "L01",
+        "L02",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.3.5",
+      "level": 3,
+      "section": "V10.3",
+      "controls": [
+        "L01",
+        "L02",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.1",
+      "level": 1,
+      "section": "V10.4",
+      "controls": [
+        "L01"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.2",
+      "level": 1,
+      "section": "V10.4",
+      "controls": [
+        "L07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.3",
+      "level": 1,
+      "section": "V10.4",
+      "controls": [
+        "L07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.4",
+      "level": 1,
+      "section": "V10.4",
+      "controls": [
+        "L01"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.5",
+      "level": 1,
+      "section": "V10.4",
+      "controls": [
+        "L07"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.6",
+      "level": 2,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.7",
+      "level": 2,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.8",
+      "level": 2,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.9",
+      "level": 2,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.10",
+      "level": 2,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.11",
+      "level": 2,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.12",
+      "level": 3,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.13",
+      "level": 3,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.14",
+      "level": 3,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.15",
+      "level": 3,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.4.16",
+      "level": 3,
+      "section": "V10.4",
+      "controls": [
+        "L01",
+        "L07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.5.1",
+      "level": 2,
+      "section": "V10.5",
+      "controls": [
+        "L01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.5.2",
+      "level": 2,
+      "section": "V10.5",
+      "controls": [
+        "L01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.5.3",
+      "level": 2,
+      "section": "V10.5",
+      "controls": [
+        "L01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.5.4",
+      "level": 2,
+      "section": "V10.5",
+      "controls": [
+        "L01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.5.5",
+      "level": 2,
+      "section": "V10.5",
+      "controls": [
+        "L01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.6.1",
+      "level": 2,
+      "section": "V10.6",
+      "controls": [
+        "L01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.6.2",
+      "level": 2,
+      "section": "V10.6",
+      "controls": [
+        "L01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.7.1",
+      "level": 2,
+      "section": "V10.7",
+      "controls": [
+        "M02",
+        "M06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.7.2",
+      "level": 2,
+      "section": "V10.7",
+      "controls": [
+        "M02",
+        "M06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-10.7.3",
+      "level": 2,
+      "section": "V10.7",
+      "controls": [
+        "M02",
+        "M06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.1.1",
+      "level": 2,
+      "section": "V11.1",
+      "controls": [
+        "M01",
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.1.2",
+      "level": 2,
+      "section": "V11.1",
+      "controls": [
+        "M01",
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.1.3",
+      "level": 3,
+      "section": "V11.1",
+      "controls": [
+        "M01",
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.1.4",
+      "level": 3,
+      "section": "V11.1",
+      "controls": [
+        "M01",
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.2.1",
+      "level": 2,
+      "section": "V11.2",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.2.2",
+      "level": 2,
+      "section": "V11.2",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.2.3",
+      "level": 2,
+      "section": "V11.2",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.2.4",
+      "level": 3,
+      "section": "V11.2",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.2.5",
+      "level": 3,
+      "section": "V11.2",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.3.1",
+      "level": 1,
+      "section": "V11.3",
+      "controls": [
+        "M01"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.3.2",
+      "level": 1,
+      "section": "V11.3",
+      "controls": [
+        "M01"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.3.3",
+      "level": 2,
+      "section": "V11.3",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.3.4",
+      "level": 3,
+      "section": "V11.3",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.3.5",
+      "level": 3,
+      "section": "V11.3",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.4.1",
+      "level": 1,
+      "section": "V11.4",
+      "controls": [
+        "M01"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.4.2",
+      "level": 2,
+      "section": "V11.4",
+      "controls": [
+        "I03",
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.4.3",
+      "level": 2,
+      "section": "V11.4",
+      "controls": [
+        "I03",
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.4.4",
+      "level": 2,
+      "section": "V11.4",
+      "controls": [
+        "I03",
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.5.1",
+      "level": 2,
+      "section": "V11.5",
+      "controls": [
+        "I06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.5.2",
+      "level": 3,
+      "section": "V11.5",
+      "controls": [
+        "I06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.6.1",
+      "level": 2,
+      "section": "V11.6",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.6.2",
+      "level": 3,
+      "section": "V11.6",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.7.1",
+      "level": 3,
+      "section": "V11.7",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-11.7.2",
+      "level": 3,
+      "section": "V11.7",
+      "controls": [
+        "M01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.1.1",
+      "level": 1,
+      "section": "V12.1",
+      "controls": [
+        "D05"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.1.2",
+      "level": 2,
+      "section": "V12.1",
+      "controls": [
+        "D05",
+        "D06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.1.3",
+      "level": 2,
+      "section": "V12.1",
+      "controls": [
+        "D05",
+        "D06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.1.4",
+      "level": 3,
+      "section": "V12.1",
+      "controls": [
+        "D05",
+        "D06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.1.5",
+      "level": 3,
+      "section": "V12.1",
+      "controls": [
+        "D05",
+        "D06"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.2.1",
+      "level": 1,
+      "section": "V12.2",
+      "controls": [
+        "D01"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.2.2",
+      "level": 1,
+      "section": "V12.2",
+      "controls": [
+        "D03",
+        "D04"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.3.1",
+      "level": 2,
+      "section": "V12.3",
+      "controls": [
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.3.2",
+      "level": 2,
+      "section": "V12.3",
+      "controls": [
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.3.3",
+      "level": 2,
+      "section": "V12.3",
+      "controls": [
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.3.4",
+      "level": 2,
+      "section": "V12.3",
+      "controls": [
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-12.3.5",
+      "level": 3,
+      "section": "V12.3",
+      "controls": [
+        "M03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.1.1",
+      "level": 2,
+      "section": "V13.1",
+      "controls": [
+        "A01",
+        "H08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.1.2",
+      "level": 3,
+      "section": "V13.1",
+      "controls": [
+        "A01",
+        "H08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.1.3",
+      "level": 3,
+      "section": "V13.1",
+      "controls": [
+        "A01",
+        "H08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.1.4",
+      "level": 3,
+      "section": "V13.1",
+      "controls": [
+        "A01",
+        "H08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.2.1",
+      "level": 2,
+      "section": "V13.2",
+      "controls": [
+        "C05",
+        "J05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.2.2",
+      "level": 2,
+      "section": "V13.2",
+      "controls": [
+        "C05",
+        "J05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.2.3",
+      "level": 2,
+      "section": "V13.2",
+      "controls": [
+        "C05",
+        "J05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.2.4",
+      "level": 2,
+      "section": "V13.2",
+      "controls": [
+        "C05",
+        "J05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.2.5",
+      "level": 2,
+      "section": "V13.2",
+      "controls": [
+        "C05",
+        "J05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.2.6",
+      "level": 3,
+      "section": "V13.2",
+      "controls": [
+        "C05",
+        "J05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.3.1",
+      "level": 2,
+      "section": "V13.3",
+      "controls": [
+        "F02",
+        "N05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.3.2",
+      "level": 2,
+      "section": "V13.3",
+      "controls": [
+        "F02",
+        "N05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.3.3",
+      "level": 3,
+      "section": "V13.3",
+      "controls": [
+        "F02",
+        "N05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.3.4",
+      "level": 3,
+      "section": "V13.3",
+      "controls": [
+        "F02",
+        "N05"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.4.1",
+      "level": 1,
+      "section": "V13.4",
+      "controls": [
+        "F04"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.4.2",
+      "level": 2,
+      "section": "V13.4",
+      "controls": [
+        "F04",
+        "F05",
+        "F06",
+        "F08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.4.3",
+      "level": 2,
+      "section": "V13.4",
+      "controls": [
+        "F04",
+        "F05",
+        "F06",
+        "F08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.4.4",
+      "level": 2,
+      "section": "V13.4",
+      "controls": [
+        "F04",
+        "F05",
+        "F06",
+        "F08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.4.5",
+      "level": 2,
+      "section": "V13.4",
+      "controls": [
+        "F04",
+        "F05",
+        "F06",
+        "F08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.4.6",
+      "level": 3,
+      "section": "V13.4",
+      "controls": [
+        "F04",
+        "F05",
+        "F06",
+        "F08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-13.4.7",
+      "level": 3,
+      "section": "V13.4",
+      "controls": [
+        "F04",
+        "F05",
+        "F06",
+        "F08"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.1.1",
+      "level": 2,
+      "section": "V14.1",
+      "controls": [
+        "A04",
+        "M02"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.1.2",
+      "level": 2,
+      "section": "V14.1",
+      "controls": [
+        "A04",
+        "M02"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.2.1",
+      "level": 1,
+      "section": "V14.2",
+      "controls": [
+        "M03",
+        "F02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.2.2",
+      "level": 2,
+      "section": "V14.2",
+      "controls": [
+        "M01",
+        "M03",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.2.3",
+      "level": 2,
+      "section": "V14.2",
+      "controls": [
+        "M01",
+        "M03",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.2.4",
+      "level": 2,
+      "section": "V14.2",
+      "controls": [
+        "M01",
+        "M03",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.2.5",
+      "level": 3,
+      "section": "V14.2",
+      "controls": [
+        "M01",
+        "M03",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.2.6",
+      "level": 3,
+      "section": "V14.2",
+      "controls": [
+        "M01",
+        "M03",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.2.7",
+      "level": 3,
+      "section": "V14.2",
+      "controls": [
+        "M01",
+        "M03",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.2.8",
+      "level": 3,
+      "section": "V14.2",
+      "controls": [
+        "M01",
+        "M03",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.3.1",
+      "level": 1,
+      "section": "V14.3",
+      "controls": [
+        "I09",
+        "E08"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.3.2",
+      "level": 2,
+      "section": "V14.3",
+      "controls": [
+        "E08",
+        "I09"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-14.3.3",
+      "level": 2,
+      "section": "V14.3",
+      "controls": [
+        "E08",
+        "I09"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.1.1",
+      "level": 1,
+      "section": "V15.1",
+      "controls": [
+        "N02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.1.2",
+      "level": 2,
+      "section": "V15.1",
+      "controls": [
+        "N02",
+        "N07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.1.3",
+      "level": 2,
+      "section": "V15.1",
+      "controls": [
+        "N02",
+        "N07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.1.4",
+      "level": 3,
+      "section": "V15.1",
+      "controls": [
+        "N02",
+        "N07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.1.5",
+      "level": 3,
+      "section": "V15.1",
+      "controls": [
+        "N02",
+        "N07"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.2.1",
+      "level": 1,
+      "section": "V15.2",
+      "controls": [
+        "N02"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.2.2",
+      "level": 2,
+      "section": "V15.2",
+      "controls": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.2.3",
+      "level": 2,
+      "section": "V15.2",
+      "controls": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.2.4",
+      "level": 3,
+      "section": "V15.2",
+      "controls": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.2.5",
+      "level": 3,
+      "section": "V15.2",
+      "controls": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.3.1",
+      "level": 1,
+      "section": "V15.3",
+      "controls": [
+        "L04"
+      ],
+      "review": "individual-intent-reviewed",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.3.2",
+      "level": 2,
+      "section": "V15.3",
+      "controls": [
+        "L04",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.3.3",
+      "level": 2,
+      "section": "V15.3",
+      "controls": [
+        "L04",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.3.4",
+      "level": 2,
+      "section": "V15.3",
+      "controls": [
+        "L04",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.3.5",
+      "level": 2,
+      "section": "V15.3",
+      "controls": [
+        "L04",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.3.6",
+      "level": 2,
+      "section": "V15.3",
+      "controls": [
+        "L04",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.3.7",
+      "level": 2,
+      "section": "V15.3",
+      "controls": [
+        "L04",
+        "K10"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.4.1",
+      "level": 3,
+      "section": "V15.4",
+      "controls": [
+        "K12"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.4.2",
+      "level": 3,
+      "section": "V15.4",
+      "controls": [
+        "K12"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.4.3",
+      "level": 3,
+      "section": "V15.4",
+      "controls": [
+        "K12"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-15.4.4",
+      "level": 3,
+      "section": "V15.4",
+      "controls": [
+        "K12"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.1.1",
+      "level": 2,
+      "section": "V16.1",
+      "controls": [
+        "P01",
+        "P02"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.2.1",
+      "level": 2,
+      "section": "V16.2",
+      "controls": [
+        "P01",
+        "P02",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.2.2",
+      "level": 2,
+      "section": "V16.2",
+      "controls": [
+        "P01",
+        "P02",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.2.3",
+      "level": 2,
+      "section": "V16.2",
+      "controls": [
+        "P01",
+        "P02",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.2.4",
+      "level": 2,
+      "section": "V16.2",
+      "controls": [
+        "P01",
+        "P02",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.2.5",
+      "level": 2,
+      "section": "V16.2",
+      "controls": [
+        "P01",
+        "P02",
+        "M04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.3.1",
+      "level": 2,
+      "section": "V16.3",
+      "controls": [
+        "P01",
+        "P04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.3.2",
+      "level": 2,
+      "section": "V16.3",
+      "controls": [
+        "P01",
+        "P04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.3.3",
+      "level": 2,
+      "section": "V16.3",
+      "controls": [
+        "P01",
+        "P04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.3.4",
+      "level": 2,
+      "section": "V16.3",
+      "controls": [
+        "P01",
+        "P04"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.4.1",
+      "level": 2,
+      "section": "V16.4",
+      "controls": [
+        "P03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.4.2",
+      "level": 2,
+      "section": "V16.4",
+      "controls": [
+        "P03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.4.3",
+      "level": 2,
+      "section": "V16.4",
+      "controls": [
+        "P03"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.5.1",
+      "level": 2,
+      "section": "V16.5",
+      "controls": [
+        "F06",
+        "P01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.5.2",
+      "level": 2,
+      "section": "V16.5",
+      "controls": [
+        "F06",
+        "P01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.5.3",
+      "level": 2,
+      "section": "V16.5",
+      "controls": [
+        "F06",
+        "P01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-16.5.4",
+      "level": 3,
+      "section": "V16.5",
+      "controls": [
+        "F06",
+        "P01"
+      ],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.1.1",
+      "level": 2,
+      "section": "V17.1",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.1.2",
+      "level": 3,
+      "section": "V17.1",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.2.1",
+      "level": 2,
+      "section": "V17.2",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.2.2",
+      "level": 2,
+      "section": "V17.2",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.2.3",
+      "level": 2,
+      "section": "V17.2",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.2.4",
+      "level": 2,
+      "section": "V17.2",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.2.5",
+      "level": 3,
+      "section": "V17.2",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.2.6",
+      "level": 3,
+      "section": "V17.2",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.2.7",
+      "level": 3,
+      "section": "V17.2",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.2.8",
+      "level": 3,
+      "section": "V17.2",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.3.1",
+      "level": 2,
+      "section": "V17.3",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    },
+    {
+      "id": "v5.0.0-17.3.2",
+      "level": 2,
+      "section": "V17.3",
+      "controls": [],
+      "review": "section-candidate-only",
+      "disposition": "pending-equivalence-and-applicability"
+    }
+  ]
+}

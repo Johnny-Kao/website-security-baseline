@@ -1,0 +1,922 @@
+{
+  "review_date": "2026-12-12",
+  "ipa": {
+    "version": "7th edition, 4th printing, 2021-03-31",
+    "source": "https://www.ipa.go.jp/security/vuln/websecurity/about.html",
+    "pdf": "https://www.ipa.go.jp/security/vuln/websecurity/ug65p900000197iq-att/000017316.pdf",
+    "pages": "printed pp. 105–108; table of contents p.1",
+    "checklist_rows": [
+      {
+        "source_id": "1-i-a",
+        "control_candidates": [
+          "K01",
+          "F06",
+          "J05"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b are alternatives; iii–iv supporting"
+      },
+      {
+        "source_id": "1-i-b",
+        "control_candidates": [
+          "K01",
+          "F06",
+          "J05"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b are alternatives; iii–iv supporting"
+      },
+      {
+        "source_id": "1-ii",
+        "control_candidates": [
+          "K01",
+          "F06",
+          "J05"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b are alternatives; iii–iv supporting"
+      },
+      {
+        "source_id": "1-iii",
+        "control_candidates": [
+          "K01",
+          "F06",
+          "J05"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b are alternatives; iii–iv supporting"
+      },
+      {
+        "source_id": "1-iv",
+        "control_candidates": [
+          "K01",
+          "F06",
+          "J05"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b are alternatives; iii–iv supporting"
+      },
+      {
+        "source_id": "2-i",
+        "control_candidates": [
+          "K02"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "ii supporting"
+      },
+      {
+        "source_id": "2-ii",
+        "control_candidates": [
+          "K02"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "ii supporting"
+      },
+      {
+        "source_id": "3-i-a",
+        "control_candidates": [
+          "K05",
+          "H06",
+          "K10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b are alternatives; ii–iii supporting"
+      },
+      {
+        "source_id": "3-i-b",
+        "control_candidates": [
+          "K05",
+          "H06",
+          "K10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b are alternatives; ii–iii supporting"
+      },
+      {
+        "source_id": "3-ii",
+        "control_candidates": [
+          "K05",
+          "H06",
+          "K10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b are alternatives; ii–iii supporting"
+      },
+      {
+        "source_id": "3-iii",
+        "control_candidates": [
+          "K05",
+          "H06",
+          "K10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b are alternatives; ii–iii supporting"
+      },
+      {
+        "source_id": "4-i",
+        "control_candidates": [
+          "I06",
+          "I07",
+          "I08"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "iv-a/iv-b alternatives; v–vi supporting"
+      },
+      {
+        "source_id": "4-ii",
+        "control_candidates": [
+          "I06",
+          "I07",
+          "I08"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "iv-a/iv-b alternatives; v–vi supporting"
+      },
+      {
+        "source_id": "4-iii",
+        "control_candidates": [
+          "I06",
+          "I07",
+          "I08"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "iv-a/iv-b alternatives; v–vi supporting"
+      },
+      {
+        "source_id": "4-iv-a",
+        "control_candidates": [
+          "I06",
+          "I07",
+          "I08"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "iv-a/iv-b alternatives; v–vi supporting"
+      },
+      {
+        "source_id": "4-iv-b",
+        "control_candidates": [
+          "I06",
+          "I07",
+          "I08"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "iv-a/iv-b alternatives; v–vi supporting"
+      },
+      {
+        "source_id": "4-v",
+        "control_candidates": [
+          "I06",
+          "I07",
+          "I08"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "iv-a/iv-b alternatives; v–vi supporting"
+      },
+      {
+        "source_id": "4-vi",
+        "control_candidates": [
+          "I06",
+          "I07",
+          "I08"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "iv-a/iv-b alternatives; v–vi supporting"
+      },
+      {
+        "source_id": "5-i",
+        "control_candidates": [
+          "K03",
+          "K10",
+          "E07",
+          "I07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "v, vii, ix, x supporting; legacy policies need currency review"
+      },
+      {
+        "source_id": "5-ii",
+        "control_candidates": [
+          "K03",
+          "K10",
+          "E07",
+          "I07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "v, vii, ix, x supporting; legacy policies need currency review"
+      },
+      {
+        "source_id": "5-iii",
+        "control_candidates": [
+          "K03",
+          "K10",
+          "E07",
+          "I07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "v, vii, ix, x supporting; legacy policies need currency review"
+      },
+      {
+        "source_id": "5-iv",
+        "control_candidates": [
+          "K03",
+          "K10",
+          "E07",
+          "I07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "v, vii, ix, x supporting; legacy policies need currency review"
+      },
+      {
+        "source_id": "5-v",
+        "control_candidates": [
+          "K03",
+          "K10",
+          "E07",
+          "I07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "v, vii, ix, x supporting; legacy policies need currency review"
+      },
+      {
+        "source_id": "5-vi",
+        "control_candidates": [
+          "K03",
+          "K10",
+          "E07",
+          "I07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "v, vii, ix, x supporting; legacy policies need currency review"
+      },
+      {
+        "source_id": "5-vii",
+        "control_candidates": [
+          "K03",
+          "K10",
+          "E07",
+          "I07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "v, vii, ix, x supporting; legacy policies need currency review"
+      },
+      {
+        "source_id": "5-viii",
+        "control_candidates": [
+          "K03",
+          "K10",
+          "E07",
+          "I07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "v, vii, ix, x supporting; legacy policies need currency review"
+      },
+      {
+        "source_id": "5-ix",
+        "control_candidates": [
+          "K03",
+          "K10",
+          "E07",
+          "I07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "v, vii, ix, x supporting; legacy policies need currency review"
+      },
+      {
+        "source_id": "5-x",
+        "control_candidates": [
+          "K03",
+          "K10",
+          "E07",
+          "I07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "v, vii, ix, x supporting; legacy policies need currency review"
+      },
+      {
+        "source_id": "6-i-a",
+        "control_candidates": [
+          "K04",
+          "I10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b/i-c source alternatives; ii supporting; reassess legacy alternatives against modern requirements"
+      },
+      {
+        "source_id": "6-i-b",
+        "control_candidates": [
+          "K04",
+          "I10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b/i-c source alternatives; ii supporting; reassess legacy alternatives against modern requirements"
+      },
+      {
+        "source_id": "6-i-c",
+        "control_candidates": [
+          "K04",
+          "I10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b/i-c source alternatives; ii supporting; reassess legacy alternatives against modern requirements"
+      },
+      {
+        "source_id": "6-ii",
+        "control_candidates": [
+          "K04",
+          "I10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b/i-c source alternatives; ii supporting; reassess legacy alternatives against modern requirements"
+      },
+      {
+        "source_id": "7-i-a",
+        "control_candidates": [
+          "K07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; ii supporting"
+      },
+      {
+        "source_id": "7-i-b",
+        "control_candidates": [
+          "K07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; ii supporting"
+      },
+      {
+        "source_id": "7-ii",
+        "control_candidates": [
+          "K07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; ii supporting"
+      },
+      {
+        "source_id": "8-i-a",
+        "control_candidates": [
+          "K07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; iii supporting"
+      },
+      {
+        "source_id": "8-i-b",
+        "control_candidates": [
+          "K07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; iii supporting"
+      },
+      {
+        "source_id": "8-ii",
+        "control_candidates": [
+          "K07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; iii supporting"
+      },
+      {
+        "source_id": "8-iii",
+        "control_candidates": [
+          "K07"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; iii supporting"
+      },
+      {
+        "source_id": "9-i-a",
+        "control_candidates": [
+          "E02",
+          "I10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; ii supporting; not necessarily equivalent modern controls"
+      },
+      {
+        "source_id": "9-i-b",
+        "control_candidates": [
+          "E02",
+          "I10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; ii supporting; not necessarily equivalent modern controls"
+      },
+      {
+        "source_id": "9-ii",
+        "control_candidates": [
+          "E02",
+          "I10"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; ii supporting; not necessarily equivalent modern controls"
+      },
+      {
+        "source_id": "10-i-a",
+        "control_candidates": [
+          "N02"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; native code memory safety gap"
+      },
+      {
+        "source_id": "10-i-b",
+        "control_candidates": [
+          "N02"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; native code memory safety gap"
+      },
+      {
+        "source_id": "10-ii",
+        "control_candidates": [
+          "N02"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "i-a/i-b alternatives; native code memory safety gap"
+      },
+      {
+        "source_id": "11-i",
+        "control_candidates": [
+          "J01",
+          "J02",
+          "I01"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "Authentication and authorization separate; I01 administrator MFA is not equivalent"
+      },
+      {
+        "source_id": "11-ii",
+        "control_candidates": [
+          "J01",
+          "J02",
+          "I01"
+        ],
+        "review": "checklist-row indexed; group intent association",
+        "group_note": "Authentication and authorization separate; I01 administrator MFA is not equivalent"
+      }
+    ],
+    "chapter2": [
+      {
+        "id": "2.1",
+        "controls": [
+          "C01",
+          "H01",
+          "H02",
+          "H07"
+        ],
+        "note": "Server governance",
+        "status": "section-title association"
+      },
+      {
+        "id": "2.2",
+        "controls": [
+          "B01",
+          "B03",
+          "B04"
+        ],
+        "note": "DNS governance",
+        "status": "section-title association"
+      },
+      {
+        "id": "2.3",
+        "controls": [
+          "D01",
+          "D05",
+          "M03"
+        ],
+        "note": "Communication confidentiality",
+        "status": "section-title association"
+      },
+      {
+        "id": "2.4",
+        "controls": [
+          "G02",
+          "G03"
+        ],
+        "note": "Phishing prevention policy",
+        "status": "section-title association"
+      },
+      {
+        "id": "2.5",
+        "controls": [
+          "I02",
+          "I03",
+          "I05"
+        ],
+        "note": "Password policy",
+        "status": "section-title association"
+      },
+      {
+        "id": "2.6",
+        "controls": [
+          "C06"
+        ],
+        "note": "Risk-dependent complementary protection",
+        "status": "section-title association"
+      },
+      {
+        "id": "2.7",
+        "controls": [
+          "E01",
+          "I06",
+          "M03"
+        ],
+        "note": "Conditional legacy/mobile compatibility; review current relevance",
+        "status": "section-title association"
+      }
+    ],
+    "chapter3": "illustrative cases, not additional independent controls; excluded from independent requirement count",
+    "status": "complete row reference inventory; individual equivalence and Chapter 2 detailed review unresolved"
+  },
+  "internetnl": {
+    "source": "User-provided Internet.nl report snapshot, 2026-12-11 11:51 UTC",
+    "permalink": "https://internet.nl/site/internet.nl/4482505/",
+    "source_scope": "39 observed report headings; not canonical exhaustive version specification",
+    "records": [
+      {
+        "snapshot_index": 1,
+        "category": "IPv6",
+        "name": "IPv6 addresses for name servers",
+        "control_candidates": [
+          "B07"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Connectivity and security policy are distinct."
+      },
+      {
+        "snapshot_index": 2,
+        "category": "IPv6",
+        "name": "IPv6 reachability of name servers",
+        "control_candidates": [
+          "B07"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Connectivity and security policy are distinct."
+      },
+      {
+        "snapshot_index": 3,
+        "category": "IPv6",
+        "name": "IPv6 addresses for web server",
+        "control_candidates": [
+          "C08"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Connectivity and security policy are distinct."
+      },
+      {
+        "snapshot_index": 4,
+        "category": "IPv6",
+        "name": "IPv6 reachability of web server",
+        "control_candidates": [
+          "C08"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Connectivity and security policy are distinct."
+      },
+      {
+        "snapshot_index": 5,
+        "category": "IPv6",
+        "name": "Same website on IPv6 and IPv4",
+        "control_candidates": [
+          "C08"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Connectivity and security policy are distinct."
+      },
+      {
+        "snapshot_index": 6,
+        "category": "DNSSEC",
+        "name": "DNSSEC existence",
+        "control_candidates": [
+          "B04"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 7,
+        "category": "DNSSEC",
+        "name": "DNSSEC validity",
+        "control_candidates": [
+          "B04"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 8,
+        "category": "HTTPS",
+        "name": "HTTPS available",
+        "control_candidates": [
+          "D01"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 9,
+        "category": "HTTPS",
+        "name": "HTTPS redirect",
+        "control_candidates": [
+          "D02"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 10,
+        "category": "HTTPS",
+        "name": "HTTP compression",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Policy and risk dependent; do not infer mandatory WSB control."
+      },
+      {
+        "snapshot_index": 11,
+        "category": "HTTPS",
+        "name": "HSTS",
+        "control_candidates": [
+          "D07"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 12,
+        "category": "HTTPS",
+        "name": "TLS version",
+        "control_candidates": [
+          "D05"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 13,
+        "category": "HTTPS",
+        "name": "Cipher suites",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 14,
+        "category": "HTTPS",
+        "name": "Cipher suite order",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 15,
+        "category": "HTTPS",
+        "name": "Parameters for key exchange",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 16,
+        "category": "HTTPS",
+        "name": "Hash function for key exchange",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 17,
+        "category": "HTTPS",
+        "name": "TLS compression",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 18,
+        "category": "HTTPS",
+        "name": "Secure renegotiation",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 19,
+        "category": "HTTPS",
+        "name": "Client-initiated renegotiation",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 20,
+        "category": "HTTPS",
+        "name": "0-RTT",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 21,
+        "category": "HTTPS",
+        "name": "OCSP stapling",
+        "control_candidates": [
+          "D04"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 22,
+        "category": "HTTPS",
+        "name": "Extended Master Secret (EMS)",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 23,
+        "category": "HTTPS",
+        "name": "Quantum-safe key exchange",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Policy and risk dependent; do not infer mandatory WSB control."
+      },
+      {
+        "snapshot_index": 24,
+        "category": "HTTPS",
+        "name": "Trust chain of certificate",
+        "control_candidates": [
+          "D04"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 25,
+        "category": "HTTPS",
+        "name": "Public key of certificate",
+        "control_candidates": [
+          "D06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 26,
+        "category": "HTTPS",
+        "name": "Signature on certificate",
+        "control_candidates": [
+          "D04"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 27,
+        "category": "HTTPS",
+        "name": "Domain name on certificate",
+        "control_candidates": [
+          "D03"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 28,
+        "category": "HTTPS",
+        "name": "CAA for domain",
+        "control_candidates": [
+          "B05"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 29,
+        "category": "HTTPS",
+        "name": "DANE existence",
+        "control_candidates": [
+          "D04"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Policy and risk dependent; do not infer mandatory WSB control."
+      },
+      {
+        "snapshot_index": 30,
+        "category": "HTTPS",
+        "name": "DANE validity",
+        "control_candidates": [
+          "D04"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Policy and risk dependent; do not infer mandatory WSB control."
+      },
+      {
+        "snapshot_index": 31,
+        "category": "Security options",
+        "name": "X-Frame-Options",
+        "control_candidates": [
+          "E02"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 32,
+        "category": "Security options",
+        "name": "X-Content-Type-Options",
+        "control_candidates": [
+          "E03"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 33,
+        "category": "Security options",
+        "name": "Content-Security-Policy",
+        "control_candidates": [
+          "E01"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 34,
+        "category": "Security options",
+        "name": "Referrer-Policy",
+        "control_candidates": [
+          "E04"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 35,
+        "category": "Security options",
+        "name": "security.txt",
+        "control_candidates": [
+          "A06"
+        ],
+        "status": "observed report heading; candidate association",
+        "note": "Report observation, not proof of underlying control."
+      },
+      {
+        "snapshot_index": 36,
+        "category": "RPKI",
+        "name": "Route Origin Authorisation existence",
+        "control_candidates": [],
+        "status": "observed report heading; candidate association",
+        "note": "Conditional routing assurance; repeated headings retained."
+      },
+      {
+        "snapshot_index": 37,
+        "category": "RPKI",
+        "name": "Route announcement validity",
+        "control_candidates": [],
+        "status": "observed report heading; candidate association",
+        "note": "Conditional routing assurance; repeated headings retained."
+      },
+      {
+        "snapshot_index": 38,
+        "category": "RPKI",
+        "name": "Route Origin Authorisation existence",
+        "control_candidates": [],
+        "status": "observed report heading; candidate association",
+        "note": "Conditional routing assurance; repeated headings retained."
+      },
+      {
+        "snapshot_index": 39,
+        "category": "RPKI",
+        "name": "Route announcement validity",
+        "control_candidates": [],
+        "status": "observed report heading; candidate association",
+        "note": "Conditional routing assurance; repeated headings retained."
+      }
+    ],
+    "status": "snapshot inventory only"
+  }
+}
