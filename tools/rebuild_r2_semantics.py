@@ -87,6 +87,7 @@ def generate(check: bool):
     proposed = load("controls/r2-governance-extension.json")["controls"]
     control_ids = {row["id"] for row in controls + proposed}
     official_section_names = load("research/r2-asvs-source-sections.json")["section_names"]
+    digests = {r["id"]: r for r in load("research/r2-asvs-source-hashes.json")["items"]}
     scopes = scope_rows()
     expected_sections = {r["section"] for r in authoritative.values()}
     if (set(scopes) != expected_sections or set(official_section_names) != expected_sections
@@ -95,6 +96,8 @@ def generate(check: bool):
             f"Applicability scope mismatch: missing {sorted(expected_sections - set(scopes))}, "
             f"extra {sorted(set(scopes) - expected_sections)}"
         )
+    if set(digests) != set(authoritative):
+        raise AssertionError("ASVS official source digest inventory differs from pinned IDs")
     result = []
     for identifier, source in authoritative.items():
         short_id = identifier.replace("v5.0.0-", "V", 1)
@@ -103,24 +106,29 @@ def generate(check: bool):
             raise AssertionError(f"Invalid WSB control on {identifier}")
         scope = scopes[source["section"]]["scope_feature"]
         applicability = scopes[source["section"]]["applicability_rule"]
-        if not mapping["wsb_candidates"]:
-            disposition = "explicit_source_gap"
-        elif applicability.startswith("Only "):
-            disposition = "feature_conditional"
-        elif source["level"] == 3:
-            disposition = "enhanced_assurance_reference"
-        else:
-            disposition = "baseline_objective_related"
+        digest = digests[identifier]
+        if digest["level"] != source["level"] or digest["section"] != source["section"]:
+            raise AssertionError(f"Source hash identity mismatch: {identifier}")
+        # These are intentionally orthogonal dimensions: L3 can also be conditional
+        # and can have no sufficiently specific WSB control.
+        disposition = "explicit_source_gap" if not mapping["wsb_candidates"] else "conceptual_association"
+        feature_gate = ("feature_prerequisite_declared" if applicability.startswith("Only ")
+                        else "requires_target_scope_review")
         result.append({
             "id": identifier,
             "source_level": source["level"],
             "section": source["section"],
             "section_name": official_section_names[source["section"]],
             "source_uri": SOURCES["ASVS"],
+            "source_requirement_sha256": digest["description_sha256"],
             "focus": mapping["reason"],
             "wsb_candidates": mapping["wsb_candidates"],
             "scope_feature": scope,
             "applicability_rule": applicability,
+            "feature_gate": feature_gate,
+            "applicability_decision": "not_evaluated_without_target",
+            "assurance_tier": f"L{source['level']}",
+            "higher_than_level_1": source["level"] > 1,
             "disposition": disposition,
             "reason": mapping["reason"] +
                 (" — no sufficiently specific WSB control; keep ASVS as an independent requirement."
@@ -136,15 +144,19 @@ def generate(check: bool):
         })
 
     groups = collections.Counter(r["disposition"] for r in result)
+    features = collections.Counter(r["feature_gate"] for r in result)
+    levels = collections.Counter(r["assurance_tier"] for r in result)
     asvs = {
         "source": "OWASP ASVS v5.0.0",
         "source_release": "2025-05-30",
         "source_blob_sha": original["blob_sha"],
         "license": "CC BY-SA 4.0; © OWASP Foundation. Independent WSB summaries; original source text not republished.",
-        "status": "semantic-remap-complete; independent-ASVS-equivalence-not-established",
-        "review_method": "No keyword/topic auto-classification: exact ID and human-authored clause-specific WSB mapping notes; cross-reference to pinned ASVS requirement inventory. Any gap is explicit. Independent ASVS conformance is NOT asserted.",
+        "status": "semantic-research-draft; independent-ASVS-equivalence-not-established",
+        "review_method": "Exact source IDs and per-clause authored rationales; feature gate, assurance tier, relationship and target verification status are independent dimensions. Source wording is traceable by SHA256. Independent ASVS conformance is NOT asserted.",
         "total": 345,
         "by_disposition": dict(sorted(groups.items())),
+        "by_feature_gate": dict(sorted(features.items())),
+        "by_assurance_tier": dict(sorted(levels.items())),
         "records": result,
     }
     put(OUT1, asvs, check)

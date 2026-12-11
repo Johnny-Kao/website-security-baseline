@@ -43,13 +43,27 @@ def main():
     require(collections.Counter(r["source_level"] for r in a) == {1: 70, 2: 183, 3: 92},
             "ASVS level distribution")
     require(len({r["section"] for r in a}) == 80, "ASVS section count")
-    allowed = {"baseline_objective_related", "feature_conditional",
-               "enhanced_assurance_reference", "explicit_source_gap"}
+    allowed = {"conceptual_association", "explicit_source_gap"}
     require(all(r["disposition"] in allowed and r["applicability_rule"]
                 and r["reason"] and r["focus"] and not r["equivalence_verified"]
                 for r in a), "ASVS dispositions/limitations missing")
     require(all(set(r["wsb_candidates"]).issubset(control_ids) for r in a),
             "ASVS invalid WSB candidate")
+    fingerprints = {r["id"]: r for r in read("research/r2-asvs-source-hashes.json")["items"]}
+    require(set(fingerprints) == {r["id"] for r in a}, "Source digest IDs incomplete")
+    require(all(r["source_requirement_sha256"] == fingerprints[r["id"]]["description_sha256"]
+                and r["assurance_tier"] == f"L{r['source_level']}"
+                and r["higher_than_level_1"] == (r["source_level"] > 1)
+                and r["feature_gate"] in {"feature_prerequisite_declared", "requires_target_scope_review"}
+                and r["applicability_decision"] == "not_evaluated_without_target"
+                and (r["disposition"] == "explicit_source_gap") == (not r["wsb_candidates"])
+                for r in a), "ASVS provenance or orthogonal classification inconsistent")
+    require(collections.Counter(r["disposition"] for r in a) ==
+            current["by_disposition"], "ASVS relationship counters mismatch")
+    require(collections.Counter(r["feature_gate"] for r in a) ==
+            current["by_feature_gate"], "ASVS feature gate counters mismatch")
+    require(collections.Counter(r["assurance_tier"] for r in a) ==
+            current["by_assurance_tier"], "ASVS source level counters mismatch")
 
     ipa_old = read("research/r2-ipa-internetnl-index.json")["ipa"]
     ipa = read("research/r2-ipa-chapter2.json")["clauses"]

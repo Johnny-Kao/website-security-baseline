@@ -94,7 +94,7 @@ V10.3.1|L07|Validate OAuth access token audience on resource server
 V10.3.2|L02|Enforce delegated authorization claims
 V10.3.3|L01|Use stable issuer-scoped subject identity
 V10.3.4|I10|Validate token's claimed authentication strength and age
-V10.3.5|L07|Bind access token to sender to reduce replay
+V10.3.5|-|Proof-of-possession access token binding is not covered by token scope expiry and revocation
 V10.4.1|L01|Validate preregistered exact redirect URIs
 V10.4.2|L07|Enforce single-use authorization codes
 V10.4.3|L07|Constrain authorization code lifetime
@@ -107,10 +107,10 @@ V10.4.9|L07|Permit user revocation of granted refresh and reference tokens
 V10.4.10|L01|Authenticate confidential clients on backchannel
 V10.4.11|L01|Limit client-granted OAuth scopes
 V10.4.12|L01|Allowlist valid response modes per client
-V10.4.13|L01|Apply PAR for required authorization-server assurance
-V10.4.14|L07|Issue sender-constrained access tokens
-V10.4.15|L01|Preserve authorized details without user parameter tampering
-V10.4.16|L01|Use strong asymmetric client authentication
+V10.4.13|-|Pushed Authorization Requests mandatory grant combination is a specialized OAuth server requirement
+V10.4.14|-|Authorization-server sender-constrained token issuance is not equivalent to token lifecycle limits
+V10.4.15|-|Authorization-details integrity for server-side OAuth clients needs explicit protocol-level control
+V10.4.16|-|Asymmetric confidential-client authentication strength is not captured by generic API authentication
 V10.5.1|L01|Validate OIDC nonce to prevent ID-token replay
 V10.5.2|L01|Use stable subject identifier for the relying party
 V10.5.3|L01|Pin exact identity issuer in metadata

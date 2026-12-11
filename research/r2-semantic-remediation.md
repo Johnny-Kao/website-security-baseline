@@ -1,5 +1,7 @@
 # R2 Semantic Remediation — 2026-12-12
 
+> **Historical first-pass remediation record.** Counts below (101 positive anchors, 7 gaps) are superseded by the [second-pass audit](r2-second-pass-audit-2026-12-12.md): 97 positive anchors, 30 explicit gaps, source digests and orthogonal classification. The historical decisions remain useful for understanding how the original misclassification was fixed.
+
 ## Decision
 
 **R2 source enumeration: PASS. Explicit 345-item source-to-WSB semantic mapping: complete as a research draft, with a reproducible 101-anchor/80-section independent regression suite: PASS. Formal ASVS clause equivalence: NOT CLAIMED. R3 website evaluation: NOT STARTED.**

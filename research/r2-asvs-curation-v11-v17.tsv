@@ -6,8 +6,8 @@ V11.1.4|M07|Maintain migration planning for future cryptographic standards
 V11.2.1|M01|Use trustworthy validated cryptographic implementations
 V11.2.2|M07|Design crypto agility and algorithm or key replacement
 V11.2.3|M01|Enforce adequate cryptographic security strength
-V11.2.4|M01|Avoid timing side channels in cryptographic operations
-V11.2.5|M01|Fail securely on cryptographic errors
+V11.2.4|-|Constant-time cryptographic operations are not covered by sensitive-data storage protection
+V11.2.5|-|Padding-oracle and cryptographic failure semantics need a separate implementation-level assurance
 V11.3.1|M01|Reject weak encryption modes or padding
 V11.3.2|M01|Use approved authenticated encryption modes
 V11.3.3|M01|Protect encrypted-data integrity with authenticated encryption
@@ -25,7 +25,7 @@ V11.7.1|-|High-assurance in-use full-memory encryption lacks specific WSB object
 V11.7.2|M01|Minimize cleartext lifetime during processing
 V12.1.1|D05|Allow current secure TLS protocol versions
 V12.1.2|D06|Configure approved TLS cipher suites with appropriate preference
-V12.1.3|D04|Validate client certificates before mTLS identity decisions
+V12.1.3|-|mTLS client identity authorization cannot be inferred from public certificate-chain configuration
 V12.1.4|D04|Implement certificate revocation verification where appropriate
 V12.1.5|-|ECH support is a specialized conditional network privacy requirement
 V12.2.1|D01|Encrypt external HTTP-based connectivity without fallback
@@ -47,7 +47,7 @@ V13.2.5|K06|Enforce outbound allowlist for server resource loads
 V13.2.6|O01|Apply bounded concurrency and retries for service connections
 V13.3.1|F02,M07,N05|Manage backend secrets and keep secrets out of build artifacts
 V13.3.2|J05|Limit access to cryptographic and service secrets
-V13.3.3|M07|Isolate cryptographic material in designated security services
+V13.3.3|-|Cryptographic security module isolation is not established by asset lifecycle documentation
 V13.3.4|M07|Expire and rotate application secrets by policy
 V13.4.1|F04|Prevent exposure of VCS metadata in production
 V13.4.2|F05|Disable production debugging capabilities
@@ -84,8 +84,8 @@ V15.3.2|K06|Do not trust redirects when fetching external resources
 V15.3.3|J02,L04|Prevent mass assignment and write overposting
 V15.3.4|C06|Use validated proxy-provided client identity and IP
 V15.3.5|K10|Avoid security logic type confusion
-V15.3.6|K10|Prevent client JavaScript prototype pollution
-V15.3.7|L03|Resolve HTTP parameter pollution safely
+V15.3.6|-|Prototype pollution defenses require object model and property handling rules beyond generic input validation
+V15.3.7|-|HTTP parameter parsing ambiguity between framework and gateway lacks explicit WSB protocol rule
 V15.4.1|K12|Synchronize shared concurrent state
 V15.4.2|K12|Make checked-and-used resource transitions atomic
 V15.4.3|K12|Prevent inconsistent locking and deadlock
@@ -110,12 +110,12 @@ V16.5.4|P01|Define top-level exception handler with logging
 V17.1.1|C02|Prevent TURN relay access to reserved internal destinations
 V17.1.2|O01|Protect TURN relays against resource exhaustion
 V17.2.1|M07|Protect DTLS certificate keys in media services
-V17.2.2|D06|Apply secure DTLS-SRTP cipher policies
-V17.2.3|L01|Authenticate SRTP packets to prevent injection
+V17.2.2|-|DTLS-SRTP media protection profiles are not equivalent to ordinary HTTPS TLS cipher policy
+V17.2.3|-|SRTP media packet authentication is distinct from API identity verification
 V17.2.4|O01|Reject malformed SRTP without losing availability
 V17.2.5|O01|Sustain media processing under SRTP floods
 V17.2.6|K12|Address DTLS ClientHello race conditions
 V17.2.7|O01|Preserve media recording during SRTP abuse
-V17.2.8|D04|Verify SDP fingerprint against DTLS certificate
+V17.2.8|-|WebRTC SDP DTLS fingerprint binding is not public TLS certificate-chain validation
 V17.3.1|L05|Rate limit abusive signaling requests
 V17.3.2|L03|Handle malformed signaling safely

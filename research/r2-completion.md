@@ -1,6 +1,6 @@
 # R2 Closure — Source Traceability and Scope Disposition
 
-> **Historical snapshot, superseded.** This document contains the earlier structural PASS and earlier count of 23 source-origin exceptions. The [independent audit](r2-independent-review-2026-12-12.md) identified nine wrong semantic associations. Those were corrected with a new explicitly curated map and 101-anchor regression test, documented in the [current R2 remediation](r2-semantic-remediation.md); current count is 22 origin exceptions. All original tables below are preserved for historical traceability.
+> **Historical snapshot, superseded.** This document contains the earlier structural PASS and earlier count of 23 source-origin exceptions. The [independent audit](r2-independent-review-2026-12-12.md) identified nine wrong semantic associations. The [first remediation](r2-semantic-remediation.md) fixed those; the [second-pass audit](r2-second-pass-audit-2026-12-12.md) subsequently separated source-level from feature scope, verified source text digests, and documented 30 WSB source gaps. Current count is 22 origin exceptions. Original tables below are preserved for historical traceability.
 
 **Review date:** 2026-12-12 JST
 

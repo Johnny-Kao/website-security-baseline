@@ -24,7 +24,7 @@ V1.3.10|K10|Safe interpretation of format strings
 V1.3.11|K07|Sanitize mail protocol command inputs
 V1.3.12|K10,O01|Avoid catastrophic regex backtracking resource abuse
 V1.4.1|-|Native memory-safe string and buffer operations need a specialized code rule
-V1.4.2|K10|Native integer range and overflow validation
+V1.4.2|-|Memory-unsafe integer overflow handling requires native-specific safety assurance, beyond generic request validation
 V1.4.3|-|Lifetime-safe native resource and pointer handling is not explicitly modeled
 V1.5.1|K08|Harden XML parser to prevent unsafe entity resolution
 V1.5.2|K08|Reject unsafe untrusted object deserialization
@@ -42,7 +42,7 @@ V2.3.4|K12|Lock limited-quantity resources against double booking
 V2.3.5|K12|Multi-party approval for high-value state changes
 V2.4.1|O02,I04|Prevent high-volume automated abuse of costly workflows
 V2.4.2|O02|Limit implausibly rapid sensitive transaction execution
-V3.1.1|E01|Document browser security capability requirements
+V3.1.1|-|Browser capability support documentation is not equivalent to configuring CSP
 V3.2.1|E07,K11|Restrict unintended browser execution context for files and API data
 V3.2.2|K03|Render plain text without HTML interpretation
 V3.2.3|K03|Protect JavaScript DOM namespace against clobbering
@@ -72,21 +72,21 @@ V3.7.1|N03|Retire obsolete insecure client technologies
 V3.7.2|G03|Allowlist external redirect destinations
 V3.7.3|G03|Notify users of untrusted outbound navigation
 V3.7.4|D07|Evaluate HSTS preload for eligible domain
-V3.7.5|E01|Document behavior when browser security features are absent
+V3.7.5|-|Compatibility and fallback behavior for unsupported browser protections is not covered by CSP deployment
 V4.1.1|E07|Match content-type and charset to actual response body
 V4.1.2|D02|Distinguish browser HTTPS redirect from API transport assurance
 V4.1.3|C06,L03|Do not trust user-controlled reverse-proxy identity headers
 V4.1.4|L03|Restrict unsupported HTTP methods
 V4.1.5|M03|Sign high-sensitivity messages end-to-end where needed
-V4.2.1|L03|Prevent inconsistent HTTP request framing across intermediaries
-V4.2.2|L03|Generate unambiguous HTTP message framing
-V4.2.3|L03|Reject incompatible HTTP/2 and HTTP/3 connection headers
+V4.2.1|-|Cross-intermediary HTTP message boundary agreement is not API payload schema validation
+V4.2.2|-|Response framing and Content-Length consistency lack a dedicated WSB protocol control
+V4.2.3|-|HTTP2/HTTP3 forbidden connection header enforcement lacks a dedicated WSB protocol control
 V4.2.4|K07,L03|Reject malformed newline sequences in protocol headers
-V4.2.5|L03,O01|Bound constructed upstream URI and header size
+V4.2.5|-|Preventing malformed oversized generated upstream requests needs explicit message construction limits
 V4.3.1|L05|Bound GraphQL nested query cost
-V4.3.2|L03|Limit production GraphQL schema introspection
+V4.3.2|-|Production GraphQL introspection policy is not generic API schema validation
 V4.4.1|M03|Require WSS for WebSocket traffic
-V4.4.2|L01|Validate WebSocket handshake origin
+V4.4.2|-|WebSocket Origin allowlisting is distinct from API authentication and HTTP CORS
 V4.4.3|I06|Apply secure tokens for WebSocket sessions
 V4.4.4|I06|Bind WebSocket token transition to authenticated HTTPS session
 V5.1.1|K11|Document safe file types size and downloadable-file handling
