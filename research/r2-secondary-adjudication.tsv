@@ -1,0 +1,43 @@
+# ASVS exact ID | adjudication | revised WSB candidates or - | evidence-based decision rationale; model advice is not a human signoff
+V3.2.3|gap|-|DOM clobbering needs namespace-safe browser DOM access rules beyond generic XSS prevention.
+V3.3.5|gap|-|Cookie size and browser storage reliability are not covered by cookie security flags.
+V3.5.5|gap|-|postMessage origin and message validation require a message-specific trust-boundary control.
+V3.5.6|gap|-|JSONP removal is an explicit browser-origin behavior not required by generic cross-origin isolation.
+V4.1.2|retain_partial|D02|D02 concerns HTTPS upgrade or disabling HTTP; R3 clarifies user-facing redirects versus API transport behavior, still not full clause equivalence.
+V4.2.4|gap|-|HTTP2 and HTTP3 received-header CRLF parsing differs from output-header construction and API body schemas.
+V10.2.3|reassign|L07|Least-necessary OAuth client scope request is closer to L07 token scope governance than general API authentication; remains a partial conceptual link.
+V10.3.4|gap|-|Resource-server token authentication context strength and age is not covered by local sensitive-action reauthentication.
+V10.4.11|reassign|L07|OAuth server client scope assignment is closer to token scope governance; clause-specific proof remains required.
+V11.2.1|gap|-|Approved validated cryptographic implementations across all operations exceed sensitive-data-at-rest protection.
+V11.4.1|gap|-|Approved digest choices for HMAC signatures KDFs and random generation exceed storage protection.
+V11.4.3|gap|-|Signature and MAC digest collision resistance is a general cryptographic primitive check not a storage rule.
+V11.5.2|gap|-|Random generator reliability under load requires an explicit CSPRNG implementation criterion.
+V11.6.1|gap|-|Safe key generation and digital signature algorithms are not specifically data-at-rest control.
+V11.6.2|gap|-|Key exchange security and parameter validation require a protocol-specific cryptography check.
+V11.7.2|gap|-|Limiting plaintext lifetime during processing requires in-use data handling safeguards beyond storage encryption.
+V13.4.4|gap|-|HTTP TRACE method disablement does not follow from approving network service exposure.
+V13.4.6|reassign|E09|Unexpected version banners are closer to software-identifying header minimization; non-header disclosures still require separate evidence.
+V14.3.3|gap|-|Local browser storage of sensitive values is distinct from HTTP response caching.
+V15.1.5|gap|-|Dangerous code functionality inventory is not required by generic code review signoff.
+V15.3.3|gap|-|Mass assignment and writable field allowlists are not proven by user data isolation or response minimization.
+V16.2.2|gap|-|Synchronized UTC or explicit-offset log timestamps are distinct from log retention; R3 may absorb after review.
+V16.2.3|gap|-|Allowlisted logging destinations are not defined by log retention.
+V16.2.4|gap|-|Structured correlatable log formats are not established by retention windows.
+V16.4.1|gap|-|Log-entry injection neutralization during construction is separate from protecting stored logs.
+V16.5.2|gap|-|Secure behavior on dependency failure requires fallback and circuit breaking beyond resource limits.
+V17.2.4|gap|-|Malformed SRTP handling is protocol-specific media robustness not generic resource throttling.
+V17.2.6|gap|-|DTLS ClientHello race safety is not ordinary workflow state integrity.
+V6.3.6|gap|-|Disallowing email as an authentication factor is not implied by administrator MFA.
+V6.5.3|gap|-|MFA challenge seed and recovery secret CSPRNG quality is not guaranteed by merely requiring MFA.
+V6.5.4|gap|-|Out-of-band code entropy has an explicit threshold absent from administrator MFA policy.
+V6.5.8|gap|-|Trusted server-side time for TOTP checks is an MFA implementation requirement.
+V6.7.1|gap|-|Integrity protection for authentication assertion certificates is not general MFA presence.
+V6.8.1|gap|-|Cross-identity-provider issuer and subject separation is a federated identity integrity requirement.
+V6.8.2|gap|-|Signature validation of SAML or JWT identity assertions is not token expiry or MFA existence.
+V6.8.3|gap|-|Replay detection for SAML assertions requires a specialized federated-login control.
+V7.1.2|gap|-|Concurrent session limits and policy are distinct from unpredictable session identifiers.
+V7.2.1|gap|-|Trusted server token verification is not established by the secure identifier control label alone.
+V7.6.2|gap|-|Creation of a federated session requiring user action is not about session identifier randomness.
+V9.1.1|gap|-|Self-contained token MAC or signature verification is absent from token lifetime scope revocation.
+V9.1.2|gap|-|Token algorithm allowlisting and key confusion defenses require dedicated cryptographic validation.
+V9.1.3|gap|-|Trust-pinned issuer public keys and rejecting token-supplied key locations are not token lifecycle rules.

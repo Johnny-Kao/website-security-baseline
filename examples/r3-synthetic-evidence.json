@@ -1,0 +1,79 @@
+{
+  "assessment_id": "r3-synthetic-fixture",
+  "synthetic_or_authorized": "synthetic",
+  "scope": {
+    "asset_id": "synthetic-owned-fixture",
+    "release_id": "fixture-release-v1",
+    "authorized_by": "fixture-owner",
+    "assessed_at": "2026-12-12"
+  },
+  "evidence": [
+    {
+      "control_id": "D03",
+      "asset_id": "synthetic-owned-fixture",
+      "release_id": "fixture-release-v1",
+      "finding": "supports_pass",
+      "mode": "E",
+      "observed_at": "2026-12-12",
+      "reviewer_id": "fixture-reviewer",
+      "reviewer_attestation": true,
+      "evidence_current": true,
+      "scope_match": true,
+      "criteria_coverage": "complete",
+      "artifact_id": "synthetic-cert-observation"
+    },
+    {
+      "control_id": "D05",
+      "asset_id": "synthetic-owned-fixture",
+      "release_id": "fixture-release-v1",
+      "finding": "confirmed_fail",
+      "mode": "I",
+      "observed_at": "2026-12-12",
+      "reviewer_id": "fixture-reviewer",
+      "reviewer_attestation": true,
+      "evidence_current": true,
+      "scope_match": true,
+      "criteria_coverage": "complete",
+      "artifact_id": "synthetic-outdated-protocol"
+    },
+    {
+      "control_id": "G01",
+      "asset_id": "synthetic-owned-fixture",
+      "release_id": "fixture-release-v1",
+      "finding": "supports_pass",
+      "mode": "O",
+      "observed_at": "2026-12-12",
+      "reviewer_id": "fixture-reviewer",
+      "reviewer_attestation": true,
+      "evidence_current": true,
+      "scope_match": true,
+      "criteria_coverage": "complete",
+      "artifact_id": "synthetic-negative-single-check"
+    },
+    {
+      "control_id": "J04",
+      "asset_id": "synthetic-owned-fixture",
+      "release_id": "fixture-release-v1",
+      "finding": "feature_absent",
+      "mode": "I",
+      "observed_at": "2026-12-12",
+      "reviewer_id": "fixture-reviewer",
+      "reviewer_attestation": true,
+      "evidence_current": true,
+      "scope_match": true,
+      "owner_approved": true,
+      "absence_reason": "Synthetic architecture has a single tenant and owner-approved N/A",
+      "feature_inventory_id": "synthetic-architecture-manifest",
+      "artifact_id": "synthetic-feature-inventory"
+    },
+    {
+      "control_id": "I09",
+      "asset_id": "synthetic-owned-fixture",
+      "release_id": "fixture-release-v1",
+      "finding": "not_tested",
+      "mode": "A",
+      "observed_at": "2026-12-12",
+      "artifact_id": "fixture-only-schedule"
+    }
+  ]
+}

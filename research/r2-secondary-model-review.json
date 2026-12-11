@@ -1,0 +1,4021 @@
+{
+  "status": "independent_model_advisory_review; not human signoff or security certification",
+  "reviewer_type": "separate Codex CLI model sessions (read-only)",
+  "review_source": "ASVS v5.0.0 source CSV, SHA1 blob 184cf3b04a8fe1809dbed8b6e73be7a6fbaf8689",
+  "reviewed_ids": 345,
+  "all_source_ids_present": true,
+  "recomputed_verdict_counts": {
+    "BROAD": 161,
+    "GAP_OK": 30,
+    "RELATED": 112,
+    "WRONG": 42
+  },
+  "model_metadata_warnings": [
+    {
+      "batch": "v1-v4",
+      "kind": "misreported_batch_source_count",
+      "model_reported": 345,
+      "actual": 90
+    },
+    {
+      "batch": "v10-v13",
+      "kind": "model_summary_count_mismatch",
+      "verdict": "BROAD",
+      "model_reported": 44,
+      "actual": 43
+    },
+    {
+      "batch": "v10-v13",
+      "kind": "model_summary_count_mismatch",
+      "verdict": "WRONG",
+      "model_reported": 11,
+      "actual": 12
+    }
+  ],
+  "batches": [
+    {
+      "batch": "v1-v4",
+      "chapters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "coverage": 90,
+      "model_declared": {
+        "RELATED": 41,
+        "BROAD": 32,
+        "WRONG": 6,
+        "GAP_OK": 11
+      },
+      "recomputed": {
+        "BROAD": 32,
+        "GAP_OK": 11,
+        "WRONG": 6,
+        "RELATED": 41
+      },
+      "raw_path": "research/secondary-review/raw/wsb-second-review-v1-v4.json"
+    },
+    {
+      "batch": "v5-v9",
+      "chapters": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "coverage": 99,
+      "model_declared": {
+        "RELATED": 32,
+        "BROAD": 53,
+        "WRONG": 14,
+        "GAP_OK": 0
+      },
+      "recomputed": {
+        "BROAD": 53,
+        "WRONG": 14,
+        "RELATED": 32
+      },
+      "raw_path": "research/secondary-review/raw/wsb-second-review-v5-v9.json"
+    },
+    {
+      "batch": "v10-v13",
+      "chapters": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "coverage": 93,
+      "model_declared": {
+        "RELATED": 24,
+        "BROAD": 44,
+        "WRONG": 11,
+        "GAP_OK": 14
+      },
+      "recomputed": {
+        "BROAD": 43,
+        "WRONG": 12,
+        "GAP_OK": 14,
+        "RELATED": 24
+      },
+      "raw_path": "research/secondary-review/raw/wsb-second-review-v10-v13.json"
+    },
+    {
+      "batch": "v14-v17",
+      "chapters": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "coverage": 63,
+      "model_declared": {
+        "RELATED": 15,
+        "BROAD": 33,
+        "WRONG": 10,
+        "GAP_OK": 5
+      },
+      "recomputed": {
+        "BROAD": 33,
+        "WRONG": 10,
+        "GAP_OK": 5,
+        "RELATED": 15
+      },
+      "raw_path": "research/secondary-review/raw/wsb-second-review-v14-v17.json"
+    }
+  ],
+  "records": [
+    {
+      "id": "v5.0.0-1.1.1",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "K10 covers validation/encoding generally, but not single canonical decoding performed before later processing.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.1.2",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.2.1",
+      "source_level": 1,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.2.2",
+      "source_level": 1,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.2.3",
+      "source_level": 1,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.2.4",
+      "source_level": 1,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.2.5",
+      "source_level": 1,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.2.6",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Generic input handling is relevant, but there is no LDAP-query-specific injection outcome.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.2.7",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "K10 is relevant to input safety but does not address parameterized or precompiled XPath queries.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.2.8",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The clause is about safe LaTeX processor configuration and command allowlisting, absent from the generic control.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.2.9",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "K10 is generally relevant but does not call for regex metacharacter escaping.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.2.10",
+      "source_level": 3,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Generic validation/encoding does not cover CSV serialization rules or spreadsheet-formula neutralization.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.1",
+      "source_level": 1,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Safe browser rendering is relevant, but the needed outcome is trusted-library sanitization of author-supplied rich HTML.",
+      "existing_wsb": [
+        "K03"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.2",
+      "source_level": 1,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Template safety and input validation are relevant, but neither expressly prevents eval or other dynamic-code execution.",
+      "existing_wsb": [
+        "K09",
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.3",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "K10 is relevant but does not require context-specific sanitization and length restriction before dangerous sinks.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.4",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.5",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.6",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.7",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.8",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Generic input safety does not cover secure JNDI configuration and lookup-specific injection protection.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.9",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "K10 is relevant to untrusted input but does not address commands or data sent to memcache.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.10",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The generic control omits safe handling of attacker-influenced format strings.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.11",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Safe protocol-header construction is related, but does not specifically protect mail-system inputs from SMTP or IMAP injection.",
+      "existing_wsb": [
+        "K07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.3.12",
+      "source_level": 3,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Input and resource limits are relevant, but neither requires avoiding catastrophic regex backtracking.",
+      "existing_wsb": [
+        "K10",
+        "O01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.4.1",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control addresses memory-safe string handling, bounded copying, or pointer arithmetic in native code.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.4.2",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control addresses signedness, range, and overflow protections for native integer operations.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.4.3",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control covers freeing allocated resources and preventing dangling pointers or use-after-free.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.5.1",
+      "source_level": 1,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Safe deserialization is adjacent, but the clause requires restrictive XML parser settings and disabled external entities.",
+      "existing_wsb": [
+        "K08"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.5.2",
+      "source_level": 2,
+      "chapter": "V1",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-1.5.3",
+      "source_level": 3,
+      "chapter": "V1",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "K08 is parser-adjacent but does not require consistent parsing and character encoding across parsers.",
+      "existing_wsb": [
+        "K08"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.1.1",
+      "source_level": 1,
+      "chapter": "V2",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "K10 addresses implementation, not documented field structures and validation rules.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.1.2",
+      "source_level": 2,
+      "chapter": "V2",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Business-rule integrity is relevant, but the clause specifically requires documentation of cross-field contextual validation.",
+      "existing_wsb": [
+        "K12"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.1.3",
+      "source_level": 2,
+      "chapter": "V2",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "K12 is relevant, but does not require documented per-user and global business limits.",
+      "existing_wsb": [
+        "K12"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.2.1",
+      "source_level": 1,
+      "chapter": "V2",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.2.2",
+      "source_level": 1,
+      "chapter": "V2",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Input validation is covered generally, but server-side enforcement at a trusted service layer is not stated.",
+      "existing_wsb": [
+        "K10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.2.3",
+      "source_level": 2,
+      "chapter": "V2",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.3.1",
+      "source_level": 1,
+      "chapter": "V2",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.3.2",
+      "source_level": 2,
+      "chapter": "V2",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.3.3",
+      "source_level": 2,
+      "chapter": "V2",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.3.4",
+      "source_level": 2,
+      "chapter": "V2",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.3.5",
+      "source_level": 3,
+      "chapter": "V2",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "State-transition integrity is relevant, but there is no explicit multi-person approval outcome for high-value actions.",
+      "existing_wsb": [
+        "K12"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.4.1",
+      "source_level": 2,
+      "chapter": "V2",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-2.4.2",
+      "source_level": 3,
+      "chapter": "V2",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.1.1",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires documented browser security-feature dependencies and defined behavior when they are unavailable.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.2.1",
+      "source_level": 1,
+      "chapter": "V3",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Content types and file handling are relevant, but neither specifies preventing rendering in an unintended browser context through fetch metadata, sandboxing, or attachment handling.",
+      "existing_wsb": [
+        "E07",
+        "K11"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.2.2",
+      "source_level": 1,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.2.3",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Safe browser rendering does not address JavaScript DOM-clobbering defenses such as namespace isolation, strict typing, and avoiding document globals.",
+      "existing_wsb": [
+        "K03"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.3.1",
+      "source_level": 1,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.3.2",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.3.3",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.3.4",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.3.5",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Cookie attributes do not address the combined name-and-value size limit required for reliable browser storage.",
+      "existing_wsb": [
+        "I07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.4.1",
+      "source_level": 1,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.4.2",
+      "source_level": 1,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.4.3",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.4.4",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.4.5",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.4.6",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.4.7",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "CSP and alerting are relevant, but no control specifically requires CSP violation-report endpoints.",
+      "existing_wsb": [
+        "E01",
+        "P04"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.4.8",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.5.1",
+      "source_level": 1,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.5.2",
+      "source_level": 1,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.5.3",
+      "source_level": 1,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.5.4",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Cross-origin isolation is related, but the required hostname separation of distinct applications is not stated; database separation is a different boundary.",
+      "existing_wsb": [
+        "E10",
+        "C05"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.5.5",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Cross-origin isolation is not an outcome requiring postMessage origin and message-syntax validation.",
+      "existing_wsb": [
+        "E10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.5.6",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Cross-origin isolation does not require disabling JSONP and does not directly prevent script-inclusion behavior.",
+      "existing_wsb": [
+        "E10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.5.7",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.5.8",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Cross-origin and authorization controls are relevant, but neither explicitly limits unintended loading or embedding of authenticated subresources.",
+      "existing_wsb": [
+        "E10",
+        "J01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.6.1",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.7.1",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "An end-of-life replacement plan is relevant, but does not ensure currently used client-side technologies remain supported and secure.",
+      "existing_wsb": [
+        "N03"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.7.2",
+      "source_level": 2,
+      "chapter": "V3",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.7.3",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Destination approval does not provide the required user notice and cancellation option for uncontrolled redirects.",
+      "existing_wsb": [
+        "G03"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.7.4",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "An HSTS policy is relevant, but the narrow outcome is enrollment of the registrable domain in the browser preload list.",
+      "existing_wsb": [
+        "D07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-3.7.5",
+      "source_level": 3,
+      "chapter": "V3",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires the documented warning or access-blocking fallback when browser security features are unsupported.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.1.1",
+      "source_level": 1,
+      "chapter": "V4",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.1.2",
+      "source_level": 2,
+      "chapter": "V4",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "D02 applies HTTP-to-HTTPS upgrading without distinguishing user-facing browser endpoints from API or service endpoints; this conflicts with the clause's protocol-role boundary.",
+      "existing_wsb": [
+        "D02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.1.3",
+      "source_level": 2,
+      "chapter": "V4",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Proxy and request validation controls are relevant, but neither requires trusted intermediary headers to be protected from end-user override.",
+      "existing_wsb": [
+        "C06",
+        "L03"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.1.4",
+      "source_level": 3,
+      "chapter": "V4",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Request-schema validation is relevant, but does not expressly restrict HTTP methods to those supported by the application or API.",
+      "existing_wsb": [
+        "L03"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.1.5",
+      "source_level": 3,
+      "chapter": "V4",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Protected transmission is relevant, but does not require per-message signatures for sensitive or multi-hop transactions.",
+      "existing_wsb": [
+        "M03"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.2.1",
+      "source_level": 2,
+      "chapter": "V4",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires all HTTP components to apply version-appropriate message framing rules to prevent request smuggling.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.2.2",
+      "source_level": 3,
+      "chapter": "V4",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires generated Content-Length values to agree with HTTP message framing.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.2.3",
+      "source_level": 3,
+      "chapter": "V4",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control forbids connection-specific headers in HTTP/2 or HTTP/3 messages.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.2.4",
+      "source_level": 3,
+      "chapter": "V4",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "K07 concerns constructing protocol headers, while the clause concerns an HTTP/2-or-HTTP/3 receiver rejecting CR/LF-bearing fields; L03 does not establish this protocol-layer behavior.",
+      "existing_wsb": [
+        "K07",
+        "L03"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.2.5",
+      "source_level": 3,
+      "chapter": "V4",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control limits URI or header sizes when the application itself builds outbound HTTP requests.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.3.1",
+      "source_level": 2,
+      "chapter": "V4",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.3.2",
+      "source_level": 2,
+      "chapter": "V4",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control sets a production GraphQL introspection policy.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.4.1",
+      "source_level": 1,
+      "chapter": "V4",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.4.2",
+      "source_level": 2,
+      "chapter": "V4",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires allowlisting Origin during the initial WebSocket HTTP handshake.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.4.3",
+      "source_level": 2,
+      "chapter": "V4",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-4.4.4",
+      "source_level": 2,
+      "chapter": "V4",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Secure session identifiers are relevant, but the clause specifically binds initial or validated WebSocket tokens to an already authenticated HTTPS session.",
+      "existing_wsb": [
+        "I06"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.1.1",
+      "source_level": 2,
+      "chapter": "V5",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.2.1",
+      "source_level": 1,
+      "chapter": "V5",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.2.2",
+      "source_level": 1,
+      "chapter": "V5",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.2.3",
+      "source_level": 2,
+      "chapter": "V5",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.2.4",
+      "source_level": 3,
+      "chapter": "V5",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Per-user upload count and storage quotas are only generally covered by safe file handling and resource limits; neither states identity-bound quotas.",
+      "existing_wsb": [
+        "K11",
+        "O01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.2.5",
+      "source_level": 3,
+      "chapter": "V5",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Safe file upload/download is relevant, but does not specifically constrain symlinks embedded in uploaded archives.",
+      "existing_wsb": [
+        "K11"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.2.6",
+      "source_level": 3,
+      "chapter": "V5",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The controls generally address safe uploads and limits, not image pixel-dimension limits to prevent pixel-flood processing.",
+      "existing_wsb": [
+        "K11",
+        "O01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.3.1",
+      "source_level": 1,
+      "chapter": "V5",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.3.2",
+      "source_level": 1,
+      "chapter": "V5",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.3.3",
+      "source_level": 3,
+      "chapter": "V5",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.4.1",
+      "source_level": 2,
+      "chapter": "V5",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Safe file handling is relevant, but the focused safeguards are untrusted filename handling and a safe Content-Disposition response header; K07 should also be associated.",
+      "existing_wsb": [
+        "K11"
+      ],
+      "model_suggested_correction": [
+        "K07"
+      ],
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.4.2",
+      "source_level": 2,
+      "chapter": "V5",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-5.4.3",
+      "source_level": 2,
+      "chapter": "V5",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "These controls are generally relevant to malware and safe file handling, but neither specifically requires scanning files obtained from untrusted sources before serving them.",
+      "existing_wsb": [
+        "G01",
+        "K11"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.1.1",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.1.2",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "An appropriate password policy is relevant, but it does not specifically require an organization- and context-specific prohibited-word list.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.1.3",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Administrator MFA does not establish an inventory of every authentication path or consistent strength across all application users and paths.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.1",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy is relevant but does not state the minimum password-length outcome.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.2",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy is relevant but does not require users to be able to change their passwords.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.3",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Additional authentication for sensitive actions is relevant, but does not specifically require both the current and replacement password during password change.",
+      "existing_wsb": [
+        "I10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.4",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy is relevant but does not require checking new passwords against a sufficiently broad common-password set.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.5",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy does not specifically prohibit composition rules or arbitrary character restrictions.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.6",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy does not address masking password entry fields and controlled reveal behavior.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.7",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy does not require allowing paste, browser helpers, or external password managers.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.8",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy does not require exact password verification without truncation or normalization.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.9",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy does not require accepting long passwords.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.10",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy does not specifically prohibit routine password rotation absent compromise or user choice.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.11",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy is relevant, but does not require applying a documented context-specific prohibited-word list.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.2.12",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Password policy does not specifically require breached-password screening.",
+      "existing_wsb": [
+        "I02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.3.1",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.3.2",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.3.3",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "I01 applies only to administrators and does not establish MFA for application access generally, nor phishing-resistant hardware factors at the higher assurance level.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.3.4",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Administrator MFA is not a control for discovering undocumented authentication routes or ensuring consistent strength across all routes.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.3.5",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Security alerts are relevant, but do not specifically require user notification for suspicious successful, unsuccessful, or partial authentication events.",
+      "existing_wsb": [
+        "P04"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.3.6",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Administrator MFA does not prohibit use of email as an authentication factor; it could be implemented using email.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.3.7",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "I10 concerns extra verification before sensitive actions, not notices after credential changes. P04 is the nearer, but still generic, alerting control.",
+      "existing_wsb": [
+        "I10"
+      ],
+      "model_suggested_correction": [
+        "P04"
+      ],
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.3.8",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Login abuse safeguards are relevant, but do not specifically require indistinguishable failures and timing across login, registration, and recovery.",
+      "existing_wsb": [
+        "I04"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.4.1",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Secure recovery is relevant, but does not specify secure generation, short expiration or first-use invalidation of initial passwords and activation codes.",
+      "existing_wsb": [
+        "I05"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.4.2",
+      "source_level": 1,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Secure account recovery is relevant, but does not explicitly exclude password hints and knowledge-based questions.",
+      "existing_wsb": [
+        "I05"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.4.3",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Secure recovery is directly relevant but does not specifically preserve every enabled MFA requirement during password reset.",
+      "existing_wsb": [
+        "I05"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.4.4",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Secure recovery does not require identity proofing at the original enrollment assurance level when an MFA factor is replaced.",
+      "existing_wsb": [
+        "I05"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.4.5",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Secure recovery does not require timely renewal instructions and reminders for expiring authenticators.",
+      "existing_wsb": [
+        "I05"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.4.6",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Secure recovery does not specifically separate an administrator's ability to initiate reset from the ability to choose the user's new password.",
+      "existing_wsb": [
+        "I05"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.5.1",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Administrator MFA is relevant only at a high level and has the wrong role scope for general application users; it does not require one-time use of OTPs or lookup secrets.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.5.2",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The mapped administrator-MFA control does not cover backend protection of lookup secrets. I03 is the nearer control, but does not specify the entropy threshold and salted hashing treatment.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": [
+        "I03"
+      ],
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.5.3",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Administrator MFA does not require CSPRNG generation of lookup secrets, out-of-band codes, or TOTP seeds.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.5.4",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Administrator MFA does not impose a minimum entropy requirement for out-of-band authentication codes.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.5.5",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Administrator MFA is only generally related and has a narrower role scope; it does not define maximum lifetimes for out-of-band challenges or TOTPs.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.5.6",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Administrator MFA is generally related but does not require revocation of every lost or stolen authentication factor.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.5.7",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Administrator MFA is relevant in principle but neither covers all application users nor specifically constrains biometric factors to secondary use.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.5.8",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Administrator MFA does not require TOTP validation against trusted server time rather than client-provided time.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.6.1",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Administrator MFA does not define the restricted conditions, user-risk information, stronger alternatives, or high-assurance exclusion for SMS and phone OTP.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.6.2",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Administrator MFA does not bind an out-of-band challenge to its originating authentication request.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.6.3",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.6.4",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.7.1",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Administrator MFA does not protect the integrity of certificates used to validate cryptographic authentication assertions.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.7.2",
+      "source_level": 3,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Administrator MFA is only generally related and does not require a sufficiently large and unique cryptographic-authentication nonce.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.8.1",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Administrator MFA does not prevent identity collisions between multiple identity providers by namespacing issuer and subject.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.8.2",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "I01 concerns administrator MFA and L07 concerns token lifetime, scope, and revocation; neither requires rejecting unsigned or invalidly signed authentication assertions.",
+      "existing_wsb": [
+        "I01",
+        "L07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.8.3",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Administrator MFA does not require single-use processing of SAML assertions to prevent replay.",
+      "existing_wsb": [
+        "I01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-6.8.4",
+      "source_level": 2,
+      "chapter": "V6",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Step-up authentication is relevant, but does not require validating IdP-provided assurance, method, or recency claims and defining a fallback when they are absent.",
+      "existing_wsb": [
+        "I10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.1.1",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Session expiration is relevant, but I08 does not require documented idle and absolute lifetime decisions with justification for deviations.",
+      "existing_wsb": [
+        "I08"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.1.2",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Secure session identifiers do not define concurrent-session limits or behavior when the limit is reached.",
+      "existing_wsb": [
+        "I06"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.1.3",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The existing session-identifier mapping misses federation lifetime and termination coordination. I08 is nearer but still lacks federated-system documentation and coordination.",
+      "existing_wsb": [
+        "I06"
+      ],
+      "model_suggested_correction": [
+        "I08"
+      ],
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.2.1",
+      "source_level": 1,
+      "chapter": "V7",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Secure session identifiers do not require all session-token verification to be performed by a trusted backend.",
+      "existing_wsb": [
+        "I06"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.2.2",
+      "source_level": 1,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.2.3",
+      "source_level": 1,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.2.4",
+      "source_level": 1,
+      "chapter": "V7",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Secure session identifiers are relevant, but do not explicitly require token rotation and prior-token termination at authentication and reauthentication.",
+      "existing_wsb": [
+        "I06"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.3.1",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.3.2",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.4.1",
+      "source_level": 1,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.4.2",
+      "source_level": 1,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.4.3",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.4.4",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Session invalidation at logout is relevant, but does not require a plainly accessible logout affordance on every authenticated page.",
+      "existing_wsb": [
+        "I09"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.4.5",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.5.1",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.5.2",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.5.3",
+      "source_level": 3,
+      "chapter": "V7",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.6.1",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Session expiration is relevant, but does not require documented and coordinated relying-party and identity-provider lifetime and reauthentication behavior.",
+      "existing_wsb": [
+        "I08"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-7.6.2",
+      "source_level": 2,
+      "chapter": "V7",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Secure session identifiers do not require user consent or an explicit user action before a session is created.",
+      "existing_wsb": [
+        "I06"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.1.1",
+      "source_level": 1,
+      "chapter": "V8",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Server-side authorization and user-data isolation are relevant, but do not require documented function and resource authorization rules.",
+      "existing_wsb": [
+        "J01",
+        "J02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.1.2",
+      "source_level": 2,
+      "chapter": "V8",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "User-data isolation is relevant but does not define documented field-level read and write authorization rules.",
+      "existing_wsb": [
+        "J02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.1.3",
+      "source_level": 3,
+      "chapter": "V8",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Server-side authorization does not document the environmental and contextual attributes used in security decisions.",
+      "existing_wsb": [
+        "J01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.1.4",
+      "source_level": 3,
+      "chapter": "V8",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Authorization and additional authentication are relevant, but do not document contextual thresholds and allow, challenge, deny, or step-up decisions.",
+      "existing_wsb": [
+        "J01",
+        "I10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.2.1",
+      "source_level": 1,
+      "chapter": "V8",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.2.2",
+      "source_level": 1,
+      "chapter": "V8",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.2.3",
+      "source_level": 2,
+      "chapter": "V8",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "User-data isolation is relevant, but does not specifically establish field/property-level authorization for both read and write operations.",
+      "existing_wsb": [
+        "J02"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.2.4",
+      "source_level": 3,
+      "chapter": "V8",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Authorization is relevant, but neither candidate requires contextual adaptive controls at session start and throughout an active session; I10 is also relevant to the stated step-up outcome.",
+      "existing_wsb": [
+        "J01"
+      ],
+      "model_suggested_correction": [
+        "I10"
+      ],
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.3.1",
+      "source_level": 1,
+      "chapter": "V8",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.3.2",
+      "source_level": 3,
+      "chapter": "V8",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Server-side authorization is relevant, but does not require immediate application of authorization-input changes or safe handling of stale self-contained tokens.",
+      "existing_wsb": [
+        "J01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.3.3",
+      "source_level": 3,
+      "chapter": "V8",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Server-side authorization does not specifically require downstream services to decide using the originating subject rather than an intermediary's permissions.",
+      "existing_wsb": [
+        "J01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.4.1",
+      "source_level": 2,
+      "chapter": "V8",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-8.4.2",
+      "source_level": 3,
+      "chapter": "V8",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Restricted management interfaces and administrative privilege separation are relevant, but do not require continuous identity verification, device posture, and contextual risk checks for administration.",
+      "existing_wsb": [
+        "C04",
+        "J03"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-9.1.1",
+      "source_level": 1,
+      "chapter": "V9",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Token lifetime, scope, and revocation do not require signature or MAC verification before accepting self-contained token contents.",
+      "existing_wsb": [
+        "L07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-9.1.2",
+      "source_level": 1,
+      "chapter": "V9",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Token lifetime, scope, and revocation do not require an algorithm allowlist, rejection of none, or defenses against key confusion.",
+      "existing_wsb": [
+        "L07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-9.1.3",
+      "source_level": 1,
+      "chapter": "V9",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Token lifetime, scope, and revocation do not require trusted preconfigured issuer keys or allowlisting token-supplied key locations.",
+      "existing_wsb": [
+        "L07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-9.2.1",
+      "source_level": 1,
+      "chapter": "V9",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-9.2.2",
+      "source_level": 2,
+      "chapter": "V9",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-9.2.3",
+      "source_level": 2,
+      "chapter": "V9",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-9.2.4",
+      "source_level": 2,
+      "chapter": "V9",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.1.1",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.1.2",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Generic API authentication is relevant, but does not specifically bind an OAuth/OIDC response to the initiating browser session and transaction.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.2.1",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "API authentication does not specifically require PKCE or state validation to stop authorization-request CSRF.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.2.2",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The control is generally relevant to authentication, but lacks an OAuth client requirement to bind responses to the intended authorization server.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.2.3",
+      "source_level": 3,
+      "chapter": "V10",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "This is least-necessary OAuth scope requesting, not API authentication; L07 is the more relevant existing token-scope outcome, though it does not expressly govern requested scopes.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": [
+        "L07"
+      ],
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.3.1",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.3.2",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.3.3",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "API authentication is related, but it does not require resource servers to derive a stable issuer-scoped subject identity from token claims.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.3.4",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Step-up authentication for sensitive actions is not a resource-server check of token authentication strength, method, or recency claims.",
+      "existing_wsb": [
+        "I10"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.3.5",
+      "source_level": 3,
+      "chapter": "V10",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control specifically requires sender-constrained OAuth access tokens, mTLS binding, or DPoP replay resistance.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.1",
+      "source_level": 1,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Generic API authentication does not require an authorization server to exact-match redirect URIs against each client's registered allowlist.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.2",
+      "source_level": 1,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Credential lifecycle management is relevant, but L07 does not specifically enforce one-time authorization-code redemption and related token revocation.",
+      "existing_wsb": [
+        "L07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.3",
+      "source_level": 1,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "L07 is relevant to credential lifetimes but does not set a short authorization-code lifetime or ASVS level-dependent maximums.",
+      "existing_wsb": [
+        "L07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.4",
+      "source_level": 1,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "API authentication is too general to restrict OAuth grant types per client or prohibit implicit and password grants.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.5",
+      "source_level": 1,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Token revocation is relevant, but L07 does not require public-client refresh-token sender binding or replay-detection rotation behavior.",
+      "existing_wsb": [
+        "L07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.6",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The candidate does not require an authorization server to enforce PKCE challenge and verifier validation for code grants.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.7",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Generic API authentication does not cover dynamic client-registration metadata checks, user consent, or warnings for untrusted clients.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.8",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.9",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.10",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "L01 is relevant to backchannel authentication but does not specifically require confidential-client authentication for token, PAR, and revocation requests.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.11",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Per-client scope assignment is token-scope governance rather than API authentication; L07 is the closer existing outcome but remains nonspecific.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": [
+        "L07"
+      ],
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.12",
+      "source_level": 3,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The candidate does not require a per-client allowlist of OAuth response modes or use of PAR/JAR.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.13",
+      "source_level": 3,
+      "chapter": "V10",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires PAR whenever the authorization-code grant is used.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.14",
+      "source_level": 3,
+      "chapter": "V10",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires authorization servers to issue only proof-of-possession access tokens.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.15",
+      "source_level": 3,
+      "chapter": "V10",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB outcome preserves integrity of server-side OAuth authorization details through PAR or JAR.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.4.16",
+      "source_level": 3,
+      "chapter": "V10",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires replay-resistant public-key authentication of confidential OAuth clients.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.5.1",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "API authentication does not specifically require relying parties to validate the OIDC nonce against the authentication transaction.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.5.2",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The candidate lacks an ID-token requirement to use a non-reassignable subject identity.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.5.3",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Generic API authentication does not pin authorization-server metadata to the exact expected issuer.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.5.4",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The candidate does not require OIDC relying parties to validate the ID-token audience against their client ID.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.5.5",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "L01 does not define OIDC back-channel logout-token typing, event-claim, nonce-confusion, or forced-logout defenses.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.6.1",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The candidate does not restrict OpenID Provider response types or prohibit implicit-flow token responses.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.6.2",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Generic authentication does not require an OpenID Provider to obtain confirmation or validate logout-request parameters against forced logout.",
+      "existing_wsb": [
+        "L01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.7.1",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires authorization-server user consent for each authorization request, including unverified-client prompting.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.7.2",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB outcome requires a consent screen to clearly show client identity, authorization details, and authorization lifetime.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-10.7.3",
+      "source_level": 2,
+      "chapter": "V10",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control gives users an authorization-server facility to review, alter, and revoke granted consent.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.1.1",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.1.2",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.1.3",
+      "source_level": 3,
+      "chapter": "V11",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "A documented crypto lifecycle inventory is relevant, but M07 does not require active discovery of every deployed encryption, hashing, and signing use.",
+      "existing_wsb": [
+        "M07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.1.4",
+      "source_level": 3,
+      "chapter": "V11",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "M07 supports lifecycle planning but does not specifically require a migration plan for future cryptographic standards such as PQC.",
+      "existing_wsb": [
+        "M07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.2.1",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Sensitive-storage protection is not an outcome requiring industry-validated cryptographic libraries or hardware implementations across cryptographic operations.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.2.2",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Crypto lifecycle governance is relevant, but M07 does not require configurable algorithm, parameter, key, password, or re-encryption agility.",
+      "existing_wsb": [
+        "M07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.2.3",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The storage-protection outcome is relevant where encryption protects stored sensitive data, but it does not set a 128-bit cryptographic security-strength floor.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.2.4",
+      "source_level": 3,
+      "chapter": "V11",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires constant-time cryptographic operations or prevention of timing leakage from comparisons and calculations.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.2.5",
+      "source_level": 3,
+      "chapter": "V11",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB outcome specifically requires secure cryptographic failure handling or prevention of padding-oracle behavior.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.3.1",
+      "source_level": 1,
+      "chapter": "V11",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "M01 is relevant to encrypted storage, but does not prohibit ECB or weak padding schemes wherever cryptography is used.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.3.2",
+      "source_level": 1,
+      "chapter": "V11",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Sensitive-storage protection does not require approved ciphers, modes, or an AES-GCM-equivalent configuration.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.3.3",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.3.4",
+      "source_level": 3,
+      "chapter": "V11",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The candidate is relevant to protected encrypted storage but does not control nonce or IV uniqueness and algorithm-appropriate generation.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.3.5",
+      "source_level": 3,
+      "chapter": "V11",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "M01 does not require encrypt-then-MAC ordering when encryption and MAC are combined.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.4.1",
+      "source_level": 1,
+      "chapter": "V11",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Approved hash selection for signatures, HMAC, KDFs, and random generation is not a sensitive-storage-specific outcome.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.4.2",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.4.3",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Collision resistance and digest length for signatures or integrity authentication concern general cryptography, not sensitive storage.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.4.4",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Protected storage can depend on derived keys, but M01 does not require approved password KDFs or brute-force-resistant stretching parameters.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.5.1",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Secure session identifiers cover one important use, but the ASVS requirement covers every non-guessable value and requires a CSPRNG with sufficient entropy.",
+      "existing_wsb": [
+        "I06",
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.5.2",
+      "source_level": 3,
+      "chapter": "V11",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Sensitive storage does not address whether random-number generation remains secure under heavy demand.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.6.1",
+      "source_level": 2,
+      "chapter": "V11",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Key generation and digital-signature algorithm safety are not limited to protecting sensitive stored data.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.6.2",
+      "source_level": 3,
+      "chapter": "V11",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Secure key exchange and parameter selection prevent establishment attacks, an outcome not represented by sensitive-storage protection.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.7.1",
+      "source_level": 3,
+      "chapter": "V11",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires full-memory encryption to protect sensitive data while it is being processed.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-11.7.2",
+      "source_level": 3,
+      "chapter": "V11",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Storage protection does not govern data minimization during processing or immediate re-encryption after use.",
+      "existing_wsb": [
+        "M01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.1.1",
+      "source_level": 1,
+      "chapter": "V12",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.1.2",
+      "source_level": 2,
+      "chapter": "V12",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.1.3",
+      "source_level": 2,
+      "chapter": "V12",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires validation of mTLS client-certificate trust before using certificate identity for authentication or authorization.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.1.4",
+      "source_level": 3,
+      "chapter": "V12",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "A trusted certificate chain is relevant, but D04 does not specifically require certificate-status or revocation checking such as OCSP stapling.",
+      "existing_wsb": [
+        "D04"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.1.5",
+      "source_level": 3,
+      "chapter": "V12",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB outcome requires Encrypted Client Hello to conceal handshake metadata such as SNI.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.2.1",
+      "source_level": 1,
+      "chapter": "V12",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.2.2",
+      "source_level": 1,
+      "chapter": "V12",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.3.1",
+      "source_level": 2,
+      "chapter": "V12",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.3.2",
+      "source_level": 2,
+      "chapter": "V12",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.3.3",
+      "source_level": 2,
+      "chapter": "V12",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.3.4",
+      "source_level": 2,
+      "chapter": "V12",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-12.3.5",
+      "source_level": 3,
+      "chapter": "V12",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Architecture separation and protected transmission are relevant, but neither requires replay-resistant mutual endpoint authentication for internal services.",
+      "existing_wsb": [
+        "C05",
+        "M03"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.1.1",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Asset inventory is relevant, but does not document all application communication needs, external dependencies, and user-supplied destinations.",
+      "existing_wsb": [
+        "A01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.1.2",
+      "source_level": 3,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Resource limits are relevant, but O01 does not require service-by-service documentation of concurrent-connection ceilings and exhaustion behavior.",
+      "existing_wsb": [
+        "O01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.1.3",
+      "source_level": 3,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "O01 is relevant to resource exhaustion, but does not define documented cleanup, timeout, failure, retry, delay, and backoff strategies for every external service.",
+      "existing_wsb": [
+        "O01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.1.4",
+      "source_level": 3,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Cryptographic key lifecycle governance is relevant, but does not document all application-critical secrets and their threat-informed rotation schedule.",
+      "existing_wsb": [
+        "M07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.2.1",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "L01 is generic authentication and J05 concerns privilege, but neither requires backend service identities to use individual accounts, short-lived tokens, or certificates instead of static shared credentials.",
+      "existing_wsb": [
+        "L01",
+        "J05"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.2.2",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.2.3",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Removing default admin accounts is related, but does not prevent a service consumer from using default credentials.",
+      "existing_wsb": [
+        "H07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.2.4",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.2.5",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.2.6",
+      "source_level": 3,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Resource limits are relevant, but O01 does not require each inter-service connection to follow documented parallelism, exhaustion, timeout, and retry settings.",
+      "existing_wsb": [
+        "O01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.3.1",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.3.2",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Least-privilege service accounts are relevant, but secret assets can also be accessed by non-service identities and need an explicit secret-access authorization outcome.",
+      "existing_wsb": [
+        "J05"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.3.3",
+      "source_level": 3,
+      "chapter": "V13",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires all cryptographic operations to occur in an isolated vault, HSM, or comparable security module.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.3.4",
+      "source_level": 3,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "M07 governs cryptographic asset lifecycle, but does not require every application secret to expire and rotate according to documented policy.",
+      "existing_wsb": [
+        "M07"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.4.1",
+      "source_level": 1,
+      "chapter": "V13",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.4.2",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.4.3",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.4.4",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Approval of necessary network services does not control whether a production web server accepts the HTTP TRACE method.",
+      "existing_wsb": [
+        "C01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.4.5",
+      "source_level": 2,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Restricting development and debugging access is relevant, but does not explicitly prevent unintended public exposure of internal API documentation and monitoring endpoints.",
+      "existing_wsb": [
+        "F05"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.4.6",
+      "source_level": 3,
+      "chapter": "V13",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Safe error responses do not prevent backend version disclosure through ordinary headers, banners, pages, or other non-error responses.",
+      "existing_wsb": [
+        "F06"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-13.4.7",
+      "source_level": 3,
+      "chapter": "V13",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Private configuration protection is relevant to one leakage class, but does not require an explicit web-tier allowlist of served file extensions.",
+      "existing_wsb": [
+        "F01"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.1.1",
+      "source_level": 2,
+      "chapter": "V14",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "A04 covers classification generally, but not a complete inventory of all sensitive data processed or created, encoded data handling, or protection levels informed by applicable privacy obligations.",
+      "existing_wsb": [
+        "A04: Data sensitivity and business risk classification"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.1.2",
+      "source_level": 2,
+      "chapter": "V14",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "M01 addresses storage protection only. The clause requires documented, class-specific rules spanning integrity, retention, logging, log access, privacy, and other handling controls.",
+      "existing_wsb": [
+        "M01: Sensitive storage protection"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.2.1",
+      "source_level": 1,
+      "chapter": "V14",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "F02 is relevant to API keys and tokens but does not specifically require keeping all sensitive values out of URL paths and query strings.",
+      "existing_wsb": [
+        "F02: Secrets protected"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.2.2",
+      "source_level": 2,
+      "chapter": "V14",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.2.3",
+      "source_level": 2,
+      "chapter": "V14",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.2.4",
+      "source_level": 2,
+      "chapter": "V14",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Storage protection is one portion of the required implementation. The clause applies the documented classification rules across encryption, integrity, retention, logging, log access, and privacy controls.",
+      "existing_wsb": [
+        "M01: Sensitive storage protection"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.2.5",
+      "source_level": 3,
+      "chapter": "V14",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "E08 addresses the caching outcome, but does not specifically cover cache-deception defenses such as expected content-type handling and safe responses for nonexistent file-like paths.",
+      "existing_wsb": [
+        "E08: Sensitive responses protected from inappropriate caching"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.2.6",
+      "source_level": 3,
+      "chapter": "V14",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.2.7",
+      "source_level": 3,
+      "chapter": "V14",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.2.8",
+      "source_level": 3,
+      "chapter": "V14",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Minimization is relevant, but there is no WSB requirement specifically requiring removal of sensitive metadata from uploaded files unless retention is user-consented.",
+      "existing_wsb": [
+        "M02: Data collection minimization"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.3.1",
+      "source_level": 1,
+      "chapter": "V14",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Logout invalidation is relevant but does not require clearing authenticated material from browser storage and the DOM, including when the server is unreachable.",
+      "existing_wsb": [
+        "I09: Session invalidation at logout"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.3.2",
+      "source_level": 2,
+      "chapter": "V14",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-14.3.3",
+      "source_level": 2,
+      "chapter": "V14",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Response-cache protection is not a control over sensitive values placed in localStorage, sessionStorage, IndexedDB, or cookies. A browser-storage-specific control is missing.",
+      "existing_wsb": [
+        "E08: Sensitive responses protected from inappropriate caching"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.1.1",
+      "source_level": 1,
+      "chapter": "V15",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.1.2",
+      "source_level": 2,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "N01 supports a dependency inventory, but does not require an SBOM-quality inventory including trusted, predefined, and continually maintained component repositories.",
+      "existing_wsb": [
+        "N01: Dependency inventory"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.1.3",
+      "source_level": 2,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Resource limits are relevant, but the clause requires documentation identifying expensive functions and planned availability and consumer-timeout safeguards. O02 is closer to the operational safeguard, but neither control expresses that documentation outcome.",
+      "existing_wsb": [
+        "O01: Resource limits"
+      ],
+      "model_suggested_correction": "O02: High-cost operation abuse safeguards",
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.1.4",
+      "source_level": 3,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "An inventory does not require identification and documentation of third-party components deemed risky.",
+      "existing_wsb": [
+        "N01: Dependency inventory"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.1.5",
+      "source_level": 3,
+      "chapter": "V15",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Reviewing and testing changes does not identify or document where dangerous application functionality is used. No narrow WSB counterpart exists.",
+      "existing_wsb": [
+        "N07: Review and test changes"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.2.1",
+      "source_level": 1,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Addressing high-risk findings is relevant, but does not establish that every deployed component remains within documented update and remediation deadlines.",
+      "existing_wsb": [
+        "N02: High-risk dependency findings addressed"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.2.2",
+      "source_level": 2,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The candidate is a generic capacity outcome. The clause requires implementation of safeguards selected through documented decisions for expensive functionality; O02 is closer but still lacks the documented-strategy linkage.",
+      "existing_wsb": [
+        "O01: Resource limits"
+      ],
+      "model_suggested_correction": "O02: High-cost operation abuse safeguards",
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.2.3",
+      "source_level": 2,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "H05 covers unused extensions and services, but not the broader production exclusion of test code, samples, and development-only functionality.",
+      "existing_wsb": [
+        "H05: Unused extensions and services removed"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.2.4",
+      "source_level": 3,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Inventorying dependencies does not ensure transitive dependencies originate from the expected repository or prevent dependency-confusion resolution.",
+      "existing_wsb": [
+        "N01: Dependency inventory"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.2.5",
+      "source_level": 3,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Web/database separation is one possible isolation boundary, but the clause calls for extra protection around documented dangerous functions and risky components throughout the application.",
+      "existing_wsb": [
+        "C05: Appropriate web application and database separation"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.3.1",
+      "source_level": 1,
+      "chapter": "V15",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.3.2",
+      "source_level": 2,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Outbound-request restrictions are relevant, but do not specifically require backend URL clients to disable redirect following unless redirects are intentional.",
+      "existing_wsb": [
+        "K06: Restricted outbound requests"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.3.3",
+      "source_level": 2,
+      "chapter": "V15",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Authorization isolation and minimizing response fields do not enforce per-action allowlists for writable request fields. A mass-assignment control is missing.",
+      "existing_wsb": [
+        "J02: User data isolation",
+        "L04: Minimal response data"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.3.4",
+      "source_level": 2,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "A generic proxy or WAF outcome does not require a trustworthy original-client-IP chain, correct propagation through middleware, or use of that value in logs and rate limits.",
+      "existing_wsb": [
+        "C06: Risk-appropriate proxy or WAF controls"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.3.5",
+      "source_level": 2,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Input validation may constrain types at boundaries, but it does not require strict typing and comparison semantics throughout application logic to prevent type confusion.",
+      "existing_wsb": [
+        "K10: Input validation and output encoding"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.3.6",
+      "source_level": 2,
+      "chapter": "V15",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB requirement specifically covers JavaScript object-model and property-handling defenses against prototype pollution.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.3.7",
+      "source_level": 2,
+      "chapter": "V15",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB requirement specifically addresses disagreement among query, body, cookie, and header parameter parsers or HTTP parameter pollution.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.4.1",
+      "source_level": 3,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "State integrity is relevant, but does not require thread-safe shared-object access, synchronization, and protection from concurrent data corruption.",
+      "existing_wsb": [
+        "K12: Business rules and state transition integrity"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.4.2",
+      "source_level": 3,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The control is relevant to state changes, but does not require atomic check-and-use operations that prevent TOCTOU races on resources and permissions.",
+      "existing_wsb": [
+        "K12: Business rules and state transition integrity"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.4.3",
+      "source_level": 3,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "K12 does not specify consistent lock ordering, deadlock prevention, or keeping lock ownership with the resource-management code.",
+      "existing_wsb": [
+        "K12: Business rules and state transition integrity"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-15.4.4",
+      "source_level": 3,
+      "chapter": "V15",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Generic limits do not require fair allocation or scheduling that prevents lower-priority work from starvation under contention.",
+      "existing_wsb": [
+        "O01: Resource limits"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.1.1",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The candidates cover event logging and retention, while P03 adds a related access facet, but none requires a per-stack-layer log inventory covering events, format, storage, use, access control, and retention.",
+      "existing_wsb": [
+        "P01: Important security event logging",
+        "P02: Appropriate log retention"
+      ],
+      "model_suggested_correction": "P03: Log access and integrity protection",
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.2.1",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Important-event logging does not require the investigation metadata needed to reconstruct when, where, who, and what occurred.",
+      "existing_wsb": [
+        "P01: Important security event logging"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.2.2",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Log retention is unrelated to synchronized time sources and UTC or explicit-offset timestamps. A time-synchronization and timestamp-format control is missing.",
+      "existing_wsb": [
+        "P02: Appropriate log retention"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.2.3",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Retention duration does not restrict logging to documented files and services. A log-destination allowlisting control is missing.",
+      "existing_wsb": [
+        "P02: Appropriate log retention"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.2.4",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Retention does not make logs structured, readable, or correlatable by the deployed log processor. A log-format and correlation control is missing.",
+      "existing_wsb": [
+        "P02: Appropriate log retention"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.2.5",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.3.1",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "The control is relevant but does not explicitly require both successful and failed authentication events or capture the authentication method and factors.",
+      "existing_wsb": [
+        "P01: Important security event logging"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.3.2",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "P01 does not explicitly require failed authorization logging, all authorization decisions at higher assurance, or sensitive-data access events without recording the data.",
+      "existing_wsb": [
+        "P01: Important security event logging"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.3.3",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Important event logging is relevant, but does not require recording all documented security events and attempts to evade validation, business controls, and anti-automation defenses.",
+      "existing_wsb": [
+        "P01: Important security event logging"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.3.4",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "P01 does not explicitly require logging unexpected application errors and security-control failures such as failed backend TLS.",
+      "existing_wsb": [
+        "P01: Important security event logging"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.4.1",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Protecting stored logs from unauthorized access or modification does not require encoding untrusted log fields to prevent log injection during log construction.",
+      "existing_wsb": [
+        "P03: Log access and integrity protection"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.4.2",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.4.3",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "P03 is relevant to protection, but does not specifically require secure transmission to a logically separate analysis, detection, alerting, and escalation system.",
+      "existing_wsb": [
+        "P03: Log access and integrity protection"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.5.1",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.5.2",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Resource limits do not require secure continued operation when an external dependency fails, such as circuit breaking or deliberate graceful degradation.",
+      "existing_wsb": [
+        "O01: Resource limits"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.5.3",
+      "source_level": 2,
+      "chapter": "V16",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "State-transition integrity is relevant to avoiding invalid outcomes, but does not require secure failure handling for exceptions and prevention of fail-open behavior across security operations.",
+      "existing_wsb": [
+        "K12: Business rules and state transition integrity"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-16.5.4",
+      "source_level": 3,
+      "chapter": "V16",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Logging important events covers only one aspect. The clause requires a final exception handler that catches otherwise unhandled failures and preserves application availability.",
+      "existing_wsb": [
+        "P01: Important security event logging"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.1.1",
+      "source_level": 2,
+      "chapter": "V17",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.1.2",
+      "source_level": 3,
+      "chapter": "V17",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.2.1",
+      "source_level": 2,
+      "chapter": "V17",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "M07 covers key-management governance, but does not require the media service to protect and manage its DTLS certificate private key according to that policy.",
+      "existing_wsb": [
+        "M07: Document key ownership and cryptographic asset lifecycle responsibilities"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.2.2",
+      "source_level": 2,
+      "chapter": "V17",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control addresses DTLS-SRTP cipher suites and protection profiles at the media-server protocol role; ordinary HTTPS/TLS configuration is not an equivalent mapping.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.2.3",
+      "source_level": 2,
+      "chapter": "V17",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control requires SRTP authentication verification by a media server to prevent RTP injection.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.2.4",
+      "source_level": 2,
+      "chapter": "V17",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Generic resource limiting does not ensure that a media server safely processes malformed SRTP packets without losing availability. This needs protocol-parser robustness.",
+      "existing_wsb": [
+        "O01: Resource limits"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.2.5",
+      "source_level": 3,
+      "chapter": "V17",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.2.6",
+      "source_level": 3,
+      "chapter": "V17",
+      "secondary_model_verdict": "WRONG",
+      "model_reason": "Generic application state integrity neither assesses a media server for the DTLS ClientHello race nor mitigates that protocol-specific implementation vulnerability.",
+      "existing_wsb": [
+        "K12: Business rules and state transition integrity"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.2.7",
+      "source_level": 3,
+      "chapter": "V17",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.2.8",
+      "source_level": 3,
+      "chapter": "V17",
+      "secondary_model_verdict": "GAP_OK",
+      "model_reason": "No WSB control covers binding the DTLS certificate to the SDP fingerprint and terminating a WebRTC media stream on mismatch; public HTTPS certificate validation is a different protocol role.",
+      "existing_wsb": [],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.3.1",
+      "source_level": 2,
+      "chapter": "V17",
+      "secondary_model_verdict": "RELATED",
+      "model_reason": "Model reported conceptual relation without item-specific detailed rationale.",
+      "existing_wsb": null,
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    },
+    {
+      "id": "v5.0.0-17.3.2",
+      "source_level": 2,
+      "chapter": "V17",
+      "secondary_model_verdict": "BROAD",
+      "model_reason": "Schema validation can reject malformed signaling messages, but does not require robust signaling-server handling of parser faults, integer overflows, buffer overflows, and denial-of-service conditions.",
+      "existing_wsb": [
+        "L03: Request schema validation"
+      ],
+      "model_suggested_correction": null,
+      "adjudication_status": "not_independently_human_signed"
+    }
+  ]
+}

@@ -58,6 +58,30 @@ def curated_rows() -> dict[str, dict]:
     return result
 
 
+def secondary_adjudications() -> dict[str, dict]:
+    """Read explicit resolutions of the 42 model-flagged wrong mappings.
+
+    Preserve initial curation unchanged; never infer a replacement from model
+    suggestions without separately authored decision and rationale.
+    """
+    result = {}
+    path = "research/r2-secondary-adjudication.tsv"
+    for number, raw in enumerate((ROOT / path).read_text(encoding="utf-8").splitlines(), 1):
+        if not raw.strip() or raw.startswith("#"):
+            continue
+        cells = [x.strip() for x in raw.split("|")]
+        if len(cells) != 4 or not all(cells) or cells[0] in result:
+            raise ValueError(f"{path}:{number}: invalid or duplicate adjudication")
+        ident, decision, alternatives, reason = cells
+        if decision not in {"gap", "reassign", "retain_partial"}:
+            raise ValueError(f"{path}:{number}: unsupported decision")
+        if (decision == "gap") != (alternatives == "-"):
+            raise ValueError(f"{path}:{number}: gap and replacement conflict")
+        result[ident] = {"decision": decision, "controls": [] if alternatives == "-"
+                         else alternatives.split(","), "reason": reason}
+    return result
+
+
 def scope_rows() -> dict[str, dict]:
     source = "research/r2-asvs-applicability-v5.tsv"
     result = {}
@@ -76,12 +100,28 @@ def generate(check: bool):
     original = load("research/r2-asvs-index.json")
     authoritative = {r["id"]: r for r in original["records"]}
     explicit = curated_rows()
+    secondary_review = load("research/r2-secondary-model-review.json")
+    secondary = {r["id"].replace("v5.0.0-", "V", 1): r
+                 for r in secondary_review["records"]}
+    adjudicated = secondary_adjudications()
     expected = {sid.replace("v5.0.0-", "V", 1): row for sid, row in authoritative.items()}
     if set(expected) != set(explicit) or len(expected) != 345:
         raise AssertionError(
             f"ASVS inventory mismatch: missing {sorted(set(expected) - set(explicit))}, "
             f"extra {sorted(set(explicit) - set(expected))}"
         )
+    if set(secondary) != set(expected):
+        raise AssertionError("Independent model advisory review is not 345-ID complete")
+    flagged = {sid for sid, record in secondary.items()
+               if record["secondary_model_verdict"] == "WRONG"}
+    if set(adjudicated) != flagged or len(adjudicated) != 42:
+        raise AssertionError("Incorrect model-review mapping missing explicit adjudication")
+    for sid, correction in adjudicated.items():
+        current = explicit[sid]
+        if correction["decision"] == "retain_partial" and correction["controls"] != current["wsb_candidates"]:
+            raise AssertionError(f"{sid}: purported retained mapping differs from old")
+        explicit[sid] = {"wsb_candidates": correction["controls"],
+                         "reason": correction["reason"]}
 
     controls = load("controls/catalog.json")["controls"]
     proposed = load("controls/r2-governance-extension.json")["controls"]
@@ -135,6 +175,11 @@ def generate(check: bool):
                  if not mapping["wsb_candidates"] else
                  " — linked to WSB outcome, not accepted as independent ASVS equivalence."),
             "equivalence_verified": False,
+            "secondary_model_verdict": secondary[short_id]["secondary_model_verdict"],
+            "secondary_review_type": "advisory_second_model_not_human_signoff",
+            "secondary_adjudication": adjudicated.get(short_id, {}).get("decision",
+                                  "conceptual_review_requires_clausal_acceptance_evidence"),
+            "needs_source_specific_evidence": True,
             "review_granularity": "individually authored source-to-control mapping with no heuristic fallback",
             "curation_source": "research/r2-asvs-curation-v1-v5.tsv"
                 if int(source["section"].split(".")[0][1:]) <= 5

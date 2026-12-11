@@ -1,5 +1,7 @@
 # R2 Second-pass Audit — Source Integrity, Semantic Scope and Test-Guard Quality
 
+> Historical second-pass state (30 gaps). The [current third-pass review](r2-third-pass-model-audit.md) independently rechecked all 345 source IDs using separate model sessions and resolved 42 questioned links, resulting in 68 catalog gaps. Historical calculations below are intentionally preserved.
+
 Date: 2026-12-12 JST
 
 Baseline reviewed: `aa25cb0`

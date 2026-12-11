@@ -1,0 +1,356 @@
+{
+  "stage": "R3",
+  "status": "candidates_not_promoted",
+  "count": 13,
+  "potential_unique_additions": 12,
+  "merged_duplicate": {
+    "B08": "B02"
+  },
+  "rules": [
+    {
+      "id": "A07",
+      "category": "Governance",
+      "requirement": "Document risk assessment, residual risks and accountable release approval before material launches",
+      "priority": "P1",
+      "candidate_sources": [
+        "MOZ",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; material launches and changes",
+      "evidence_requirements": "Approved risk record and release decision, with unresolved exceptions assigned to owners",
+      "acceptance_criteria": "Documented approval and disposition of material risks; no unsupported signoff",
+      "applicability_question": "material launch or significant risk change",
+      "pass_condition": "Release risk review records open issues accountable approval and residual risk before production launch",
+      "fail_condition": "Material known P0 issue deployed without required risk signoff",
+      "required_evidence": "Risk register release gate owner approval and deployment identifier",
+      "evidence_modes": [
+        "O",
+        "I"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "A07",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "A08",
+      "category": "Governance",
+      "requirement": "Define applicable security, privacy and contractual obligations",
+      "priority": "P1",
+      "candidate_sources": [
+        "MOZ",
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; obligations depend on jurisdiction, data and service model",
+      "evidence_requirements": "Owner-approved obligations register",
+      "acceptance_criteria": "Applicable obligations identified and assigned; applicability uncertainty documented",
+      "applicability_question": "all sites with legal or contractual obligations",
+      "pass_condition": "Named owners maintain applicable security privacy accessibility and contractual obligations with dated applicability decisions",
+      "fail_condition": "Known applicable duty has no accountable owner or response process",
+      "required_evidence": "Compliance obligations register legal owner and scoped data flows",
+      "evidence_modes": [
+        "O"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "A08",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "A09",
+      "category": "Governance",
+      "requirement": "Review security assurance and data handling responsibilities of service providers",
+      "priority": "P1",
+      "candidate_sources": [
+        "AUS",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "Where hosting, managed services or subprocessors are used",
+      "evidence_requirements": "Supplier responsibility matrix, relevant contractual commitments and assurance records",
+      "acceptance_criteria": "Responsibilities, data location constraints and material assurance gaps documented",
+      "applicability_question": "supplier hosts or processes service data",
+      "pass_condition": "Supplier assurance responsibility boundaries and material data residency requirements recorded and reviewed",
+      "fail_condition": "Critical supplier control delegated without agreed responsibility or available assurance",
+      "required_evidence": "Supplier matrix service contract assurance and review cycle",
+      "evidence_modes": [
+        "O"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "A09",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "A10",
+      "category": "Governance",
+      "requirement": "Provide security awareness and role-specific training",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; personnel with operational, development or publishing responsibilities",
+      "evidence_requirements": "Training policy and completion records",
+      "acceptance_criteria": "Relevant personnel receive appropriate recurring training",
+      "applicability_question": "staff publish develop or operate systems",
+      "pass_condition": "Role-appropriate security training reaches relevant personnel under approved cadence",
+      "fail_condition": "Relevant privileged role lacks required current training",
+      "required_evidence": "Training roster role definition completion and exceptions",
+      "evidence_modes": [
+        "O"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "A10",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "B08",
+      "category": "Domain and DNS",
+      "requirement": "Maintain ownership continuity and renewal responsibility for critical domain and certificate assets",
+      "priority": "P1",
+      "candidate_sources": [
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles",
+      "evidence_requirements": "Asset lifecycle records and named owners",
+      "acceptance_criteria": "Renewal responsibilities and continuity arrangements are documented",
+      "applicability_question": "domain or certificate renewal managed",
+      "pass_condition": "Ownership continuity and renewal coverage recorded under existing B02 rather than separate scoring",
+      "fail_condition": "Approved B02 process lacks required continuity and expiry coverage",
+      "required_evidence": "B02 registrar lifecycle register and renewal alert record",
+      "evidence_modes": [
+        "O",
+        "I"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "merge_into_existing_control",
+      "scored": false,
+      "canonical_id": "B02",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "J08",
+      "category": "Authorization",
+      "requirement": "Periodically recertify account entitlements and delegated privileges",
+      "priority": "P1",
+      "candidate_sources": [
+        "AUS",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "Where accounts or delegated privileges exist",
+      "evidence_requirements": "Approved periodic entitlement review and remediation records",
+      "acceptance_criteria": "Unnecessary privileges identified and addressed; review overdue items reported",
+      "applicability_question": "privileged roles or delegated identities exist",
+      "pass_condition": "Periodic privilege recertification covers active grants and remediates unjustified exceptions",
+      "fail_condition": "Overdue unauthorized privilege remains active without accepted exception",
+      "required_evidence": "Access review campaign and remediated account record",
+      "evidence_modes": [
+        "O",
+        "I"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "J08",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "M07",
+      "category": "Data and privacy",
+      "requirement": "Document key ownership and cryptographic asset lifecycle responsibilities",
+      "priority": "P1",
+      "candidate_sources": [
+        "ASVS"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "Where organization controls cryptographic assets; supplier evidence otherwise",
+      "evidence_requirements": "Owner-approved key governance policy and lifecycle inventory, without key material",
+      "acceptance_criteria": "Responsibilities and lifecycle management documented",
+      "applicability_question": "cryptographic keys or certificates managed by owner or supplier",
+      "pass_condition": "Crypto asset register assigns key owner storage rotation retirement and incident response obligations",
+      "fail_condition": "Production key without owner or controlled lifecycle",
+      "required_evidence": "Key inventory metadata and key-management operating procedure without secret material",
+      "evidence_modes": [
+        "O",
+        "I"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "M07",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "M08",
+      "category": "Data and privacy",
+      "requirement": "Maintain an incident process for previously disclosed sensitive information",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "Where confidential or personal data is handled",
+      "evidence_requirements": "Incident process and redacted remediation records if relevant",
+      "acceptance_criteria": "Disclosure response, ownership and remediation decisions documented",
+      "applicability_question": "sensitive information can be disclosed",
+      "pass_condition": "Documented response handles historical public copies notifications and revocation when disclosure occurs",
+      "fail_condition": "Confirmed sensitive-data disclosure closed without required containment or owner decision",
+      "required_evidence": "Redacted incident runbook and prior case review",
+      "evidence_modes": [
+        "O"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "M08",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "N09",
+      "category": "Supply chain and deployment",
+      "requirement": "Define risk-based remediation timeframes and review exceptions",
+      "priority": "P1",
+      "candidate_sources": [
+        "ASVS",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; including managed-service obligations",
+      "evidence_requirements": "Remediation policy and exception register",
+      "acceptance_criteria": "Timeframes, exception ownership and expiry established",
+      "applicability_question": "vulnerable components and remediation workflow",
+      "pass_condition": "Risk-based remediation deadline escalation and time-limited exceptions defined for each severity",
+      "fail_condition": "Overdue high-risk flaw without assigned deadline or signed exception",
+      "required_evidence": "Vulnerability response policy tickets and escalation thresholds",
+      "evidence_modes": [
+        "O",
+        "I"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "N09",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "O08",
+      "category": "Availability and recovery",
+      "requirement": "Define recovery objectives and assess resilience requirements for business-critical services",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; redundancy depends on service criticality",
+      "evidence_requirements": "Business impact record and approved recovery objectives",
+      "acceptance_criteria": "Recovery objectives and residual availability risks documented",
+      "applicability_question": "business-critical service availability",
+      "pass_condition": "Approved recovery time and recovery point objectives match the impact assessment and have implementation owners",
+      "fail_condition": "Critical function has no approved recovery objective or unaddressed resilience gap",
+      "required_evidence": "Business impact analysis objective approval and architecture design",
+      "evidence_modes": [
+        "O",
+        "I"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "O08",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "P10",
+      "category": "Security operations",
+      "requirement": "Perform periodic review of security and operational records with assigned escalation",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "MOZ"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; owner or service provider supplies evidence",
+      "evidence_requirements": "Review and escalation records",
+      "acceptance_criteria": "Reviews occur at defined intervals and material events have dispositions",
+      "applicability_question": "operational or security logs retained",
+      "pass_condition": "Defined cadence reviews actionable events and records dispositions with accountable escalations",
+      "fail_condition": "Required log reviews repeatedly missed with material alerts untriaged",
+      "required_evidence": "Review schedule log review attestations and escalation queue",
+      "evidence_modes": [
+        "O"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "P10",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "P11",
+      "category": "Security operations",
+      "requirement": "Identify incident notification obligations and escalation responsibilities",
+      "priority": "P1",
+      "candidate_sources": [
+        "AUS",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; external notification depends on applicable obligations",
+      "evidence_requirements": "Incident response plan and responsibilities",
+      "acceptance_criteria": "Notification decision process and accountable contacts documented",
+      "applicability_question": "incident notification obligations may apply",
+      "pass_condition": "Response plan enumerates internal external and regulator notification decision criteria and owners",
+      "fail_condition": "Reportable incident lacks assigned obligation decision or accountable contact",
+      "required_evidence": "Notification decision tree legal applicability register and incident plan",
+      "evidence_modes": [
+        "O"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "P11",
+      "source_layer": "unapproved R2 extension"
+    },
+    {
+      "id": "P12",
+      "category": "Security operations",
+      "requirement": "Review the currency of security policies and retire obsolete practices",
+      "priority": "P1",
+      "candidate_sources": [
+        "OSH",
+        "INL"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles",
+      "evidence_requirements": "Policy revision record and exception register",
+      "acceptance_criteria": "Obsolete guidance assessed; retained exceptions have a rationale and owner",
+      "applicability_question": "security policy or supported configurations change",
+      "pass_condition": "Periodic review retires deprecated safeguards or signs bounded exceptions with owners",
+      "fail_condition": "Obsolete browser/TLS rule relied on as sole safety control after deprecation",
+      "required_evidence": "Policy version register review minutes and exception expiry list",
+      "evidence_modes": [
+        "O",
+        "I"
+      ],
+      "collection_plan": "owner_review",
+      "review_status": "candidate_not_promoted",
+      "scored": true,
+      "canonical_id": "P12",
+      "source_layer": "unapproved R2 extension"
+    }
+  ]
+}

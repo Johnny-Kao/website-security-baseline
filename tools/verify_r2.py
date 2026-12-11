@@ -109,7 +109,7 @@ def main():
     require(unresolved == set(reverse["unreferenced_controls"]),
             "Unreferenced controls inconsistent")
     origin = read("research/r2-origin-exceptions.json")["decisions"]
-    require(len(origin) == len({r["control_id"] for r in origin}) == len(unresolved) == 22
+    require(len(origin) == len({r["control_id"] for r in origin}) == len(unresolved) == 21
             and {r["control_id"] for r in origin} == unresolved,
             "Reverse-index exceptions incomplete")
     require(all(r["rationale"] and r["source"] and r["pointer"] and r["decision"]

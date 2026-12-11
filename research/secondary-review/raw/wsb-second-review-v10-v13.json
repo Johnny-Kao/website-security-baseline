@@ -1,0 +1,516 @@
+{
+  "chapters": ["V10", "V11", "V12", "V13"],
+  "source_count": 93,
+  "reviewed_count": 93,
+  "each_id_once": true,
+  "findings": [
+    {
+      "id": "V10.1.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic API authentication is relevant, but does not specifically bind an OAuth/OIDC response to the initiating browser session and transaction."
+    },
+    {
+      "id": "V10.2.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "API authentication does not specifically require PKCE or state validation to stop authorization-request CSRF."
+    },
+    {
+      "id": "V10.2.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "The control is generally relevant to authentication, but lacks an OAuth client requirement to bind responses to the intended authorization server."
+    },
+    {
+      "id": "V10.2.3",
+      "verdict": "WRONG",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": ["L07"],
+      "reason": "This is least-necessary OAuth scope requesting, not API authentication; L07 is the more relevant existing token-scope outcome, though it does not expressly govern requested scopes."
+    },
+    {
+      "id": "V10.3.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "API authentication is related, but it does not require resource servers to derive a stable issuer-scoped subject identity from token claims."
+    },
+    {
+      "id": "V10.3.4",
+      "verdict": "WRONG",
+      "wsb_existing": ["I10"],
+      "corrected_candidate_if_any": null,
+      "reason": "Step-up authentication for sensitive actions is not a resource-server check of token authentication strength, method, or recency claims."
+    },
+    {
+      "id": "V10.3.5",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control specifically requires sender-constrained OAuth access tokens, mTLS binding, or DPoP replay resistance."
+    },
+    {
+      "id": "V10.4.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic API authentication does not require an authorization server to exact-match redirect URIs against each client's registered allowlist."
+    },
+    {
+      "id": "V10.4.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["L07"],
+      "corrected_candidate_if_any": null,
+      "reason": "Credential lifecycle management is relevant, but L07 does not specifically enforce one-time authorization-code redemption and related token revocation."
+    },
+    {
+      "id": "V10.4.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["L07"],
+      "corrected_candidate_if_any": null,
+      "reason": "L07 is relevant to credential lifetimes but does not set a short authorization-code lifetime or ASVS level-dependent maximums."
+    },
+    {
+      "id": "V10.4.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "API authentication is too general to restrict OAuth grant types per client or prohibit implicit and password grants."
+    },
+    {
+      "id": "V10.4.5",
+      "verdict": "BROAD",
+      "wsb_existing": ["L07"],
+      "corrected_candidate_if_any": null,
+      "reason": "Token revocation is relevant, but L07 does not require public-client refresh-token sender binding or replay-detection rotation behavior."
+    },
+    {
+      "id": "V10.4.6",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "The candidate does not require an authorization server to enforce PKCE challenge and verifier validation for code grants."
+    },
+    {
+      "id": "V10.4.7",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic API authentication does not cover dynamic client-registration metadata checks, user consent, or warnings for untrusted clients."
+    },
+    {
+      "id": "V10.4.10",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "L01 is relevant to backchannel authentication but does not specifically require confidential-client authentication for token, PAR, and revocation requests."
+    },
+    {
+      "id": "V10.4.11",
+      "verdict": "WRONG",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": ["L07"],
+      "reason": "Per-client scope assignment is token-scope governance rather than API authentication; L07 is the closer existing outcome but remains nonspecific."
+    },
+    {
+      "id": "V10.4.12",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "The candidate does not require a per-client allowlist of OAuth response modes or use of PAR/JAR."
+    },
+    {
+      "id": "V10.4.13",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires PAR whenever the authorization-code grant is used."
+    },
+    {
+      "id": "V10.4.14",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires authorization servers to issue only proof-of-possession access tokens."
+    },
+    {
+      "id": "V10.4.15",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB outcome preserves integrity of server-side OAuth authorization details through PAR or JAR."
+    },
+    {
+      "id": "V10.4.16",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires replay-resistant public-key authentication of confidential OAuth clients."
+    },
+    {
+      "id": "V10.5.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "API authentication does not specifically require relying parties to validate the OIDC nonce against the authentication transaction."
+    },
+    {
+      "id": "V10.5.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "The candidate lacks an ID-token requirement to use a non-reassignable subject identity."
+    },
+    {
+      "id": "V10.5.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic API authentication does not pin authorization-server metadata to the exact expected issuer."
+    },
+    {
+      "id": "V10.5.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "The candidate does not require OIDC relying parties to validate the ID-token audience against their client ID."
+    },
+    {
+      "id": "V10.5.5",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "L01 does not define OIDC back-channel logout-token typing, event-claim, nonce-confusion, or forced-logout defenses."
+    },
+    {
+      "id": "V10.6.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "The candidate does not restrict OpenID Provider response types or prohibit implicit-flow token responses."
+    },
+    {
+      "id": "V10.6.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic authentication does not require an OpenID Provider to obtain confirmation or validate logout-request parameters against forced logout."
+    },
+    {
+      "id": "V10.7.1",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires authorization-server user consent for each authorization request, including unverified-client prompting."
+    },
+    {
+      "id": "V10.7.2",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB outcome requires a consent screen to clearly show client identity, authorization details, and authorization lifetime."
+    },
+    {
+      "id": "V10.7.3",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control gives users an authorization-server facility to review, alter, and revoke granted consent."
+    },
+    {
+      "id": "V11.1.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["M07"],
+      "corrected_candidate_if_any": null,
+      "reason": "A documented crypto lifecycle inventory is relevant, but M07 does not require active discovery of every deployed encryption, hashing, and signing use."
+    },
+    {
+      "id": "V11.1.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["M07"],
+      "corrected_candidate_if_any": null,
+      "reason": "M07 supports lifecycle planning but does not specifically require a migration plan for future cryptographic standards such as PQC."
+    },
+    {
+      "id": "V11.2.1",
+      "verdict": "WRONG",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Sensitive-storage protection is not an outcome requiring industry-validated cryptographic libraries or hardware implementations across cryptographic operations."
+    },
+    {
+      "id": "V11.2.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["M07"],
+      "corrected_candidate_if_any": null,
+      "reason": "Crypto lifecycle governance is relevant, but M07 does not require configurable algorithm, parameter, key, password, or re-encryption agility."
+    },
+    {
+      "id": "V11.2.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "The storage-protection outcome is relevant where encryption protects stored sensitive data, but it does not set a 128-bit cryptographic security-strength floor."
+    },
+    {
+      "id": "V11.2.4",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires constant-time cryptographic operations or prevention of timing leakage from comparisons and calculations."
+    },
+    {
+      "id": "V11.2.5",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB outcome specifically requires secure cryptographic failure handling or prevention of padding-oracle behavior."
+    },
+    {
+      "id": "V11.3.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "M01 is relevant to encrypted storage, but does not prohibit ECB or weak padding schemes wherever cryptography is used."
+    },
+    {
+      "id": "V11.3.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Sensitive-storage protection does not require approved ciphers, modes, or an AES-GCM-equivalent configuration."
+    },
+    {
+      "id": "V11.3.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "The candidate is relevant to protected encrypted storage but does not control nonce or IV uniqueness and algorithm-appropriate generation."
+    },
+    {
+      "id": "V11.3.5",
+      "verdict": "BROAD",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "M01 does not require encrypt-then-MAC ordering when encryption and MAC are combined."
+    },
+    {
+      "id": "V11.4.1",
+      "verdict": "WRONG",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Approved hash selection for signatures, HMAC, KDFs, and random generation is not a sensitive-storage-specific outcome."
+    },
+    {
+      "id": "V11.4.3",
+      "verdict": "WRONG",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Collision resistance and digest length for signatures or integrity authentication concern general cryptography, not sensitive storage."
+    },
+    {
+      "id": "V11.4.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Protected storage can depend on derived keys, but M01 does not require approved password KDFs or brute-force-resistant stretching parameters."
+    },
+    {
+      "id": "V11.5.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["I06", "M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Secure session identifiers cover one important use, but the ASVS requirement covers every non-guessable value and requires a CSPRNG with sufficient entropy."
+    },
+    {
+      "id": "V11.5.2",
+      "verdict": "WRONG",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Sensitive storage does not address whether random-number generation remains secure under heavy demand."
+    },
+    {
+      "id": "V11.6.1",
+      "verdict": "WRONG",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Key generation and digital-signature algorithm safety are not limited to protecting sensitive stored data."
+    },
+    {
+      "id": "V11.6.2",
+      "verdict": "WRONG",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Secure key exchange and parameter selection prevent establishment attacks, an outcome not represented by sensitive-storage protection."
+    },
+    {
+      "id": "V11.7.1",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires full-memory encryption to protect sensitive data while it is being processed."
+    },
+    {
+      "id": "V11.7.2",
+      "verdict": "WRONG",
+      "wsb_existing": ["M01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Storage protection does not govern data minimization during processing or immediate re-encryption after use."
+    },
+    {
+      "id": "V12.1.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["D04"],
+      "corrected_candidate_if_any": null,
+      "reason": "A trusted certificate chain is relevant, but D04 does not specifically require certificate-status or revocation checking such as OCSP stapling."
+    },
+    {
+      "id": "V12.1.3",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires validation of mTLS client-certificate trust before using certificate identity for authentication or authorization."
+    },
+    {
+      "id": "V12.1.5",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB outcome requires Encrypted Client Hello to conceal handshake metadata such as SNI."
+    },
+    {
+      "id": "V12.3.5",
+      "verdict": "BROAD",
+      "wsb_existing": ["C05", "M03"],
+      "corrected_candidate_if_any": null,
+      "reason": "Architecture separation and protected transmission are relevant, but neither requires replay-resistant mutual endpoint authentication for internal services."
+    },
+    {
+      "id": "V13.1.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["A01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Asset inventory is relevant, but does not document all application communication needs, external dependencies, and user-supplied destinations."
+    },
+    {
+      "id": "V13.1.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["O01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Resource limits are relevant, but O01 does not require service-by-service documentation of concurrent-connection ceilings and exhaustion behavior."
+    },
+    {
+      "id": "V13.1.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["O01"],
+      "corrected_candidate_if_any": null,
+      "reason": "O01 is relevant to resource exhaustion, but does not define documented cleanup, timeout, failure, retry, delay, and backoff strategies for every external service."
+    },
+    {
+      "id": "V13.1.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["M07"],
+      "corrected_candidate_if_any": null,
+      "reason": "Cryptographic key lifecycle governance is relevant, but does not document all application-critical secrets and their threat-informed rotation schedule."
+    },
+    {
+      "id": "V13.2.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["L01", "J05"],
+      "corrected_candidate_if_any": null,
+      "reason": "L01 is generic authentication and J05 concerns privilege, but neither requires backend service identities to use individual accounts, short-lived tokens, or certificates instead of static shared credentials."
+    },
+    {
+      "id": "V13.2.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["H07"],
+      "corrected_candidate_if_any": null,
+      "reason": "Removing default admin accounts is related, but does not prevent a service consumer from using default credentials."
+    },
+    {
+      "id": "V13.2.6",
+      "verdict": "BROAD",
+      "wsb_existing": ["O01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Resource limits are relevant, but O01 does not require each inter-service connection to follow documented parallelism, exhaustion, timeout, and retry settings."
+    },
+    {
+      "id": "V13.3.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["J05"],
+      "corrected_candidate_if_any": null,
+      "reason": "Least-privilege service accounts are relevant, but secret assets can also be accessed by non-service identities and need an explicit secret-access authorization outcome."
+    },
+    {
+      "id": "V13.3.3",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires all cryptographic operations to occur in an isolated vault, HSM, or comparable security module."
+    },
+    {
+      "id": "V13.3.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["M07"],
+      "corrected_candidate_if_any": null,
+      "reason": "M07 governs cryptographic asset lifecycle, but does not require every application secret to expire and rotate according to documented policy."
+    },
+    {
+      "id": "V13.4.4",
+      "verdict": "WRONG",
+      "wsb_existing": ["C01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Approval of necessary network services does not control whether a production web server accepts the HTTP TRACE method."
+    },
+    {
+      "id": "V13.4.5",
+      "verdict": "BROAD",
+      "wsb_existing": ["F05"],
+      "corrected_candidate_if_any": null,
+      "reason": "Restricting development and debugging access is relevant, but does not explicitly prevent unintended public exposure of internal API documentation and monitoring endpoints."
+    },
+    {
+      "id": "V13.4.6",
+      "verdict": "WRONG",
+      "wsb_existing": ["F06"],
+      "corrected_candidate_if_any": null,
+      "reason": "Safe error responses do not prevent backend version disclosure through ordinary headers, banners, pages, or other non-error responses."
+    },
+    {
+      "id": "V13.4.7",
+      "verdict": "BROAD",
+      "wsb_existing": ["F01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Private configuration protection is relevant to one leakage class, but does not require an explicit web-tier allowlist of served file extensions."
+    }
+  ],
+  "summary": {
+    "RELATED": 24,
+    "BROAD": 44,
+    "WRONG": 11,
+    "GAP_OK": 14
+  },
+  "coverage_ids": [
+    "V10.1.1", "V10.1.2", "V10.2.1", "V10.2.2", "V10.2.3",
+    "V10.3.1", "V10.3.2", "V10.3.3", "V10.3.4", "V10.3.5",
+    "V10.4.1", "V10.4.2", "V10.4.3", "V10.4.4", "V10.4.5", "V10.4.6", "V10.4.7", "V10.4.8", "V10.4.9", "V10.4.10", "V10.4.11", "V10.4.12", "V10.4.13", "V10.4.14", "V10.4.15", "V10.4.16",
+    "V10.5.1", "V10.5.2", "V10.5.3", "V10.5.4", "V10.5.5",
+    "V10.6.1", "V10.6.2", "V10.7.1", "V10.7.2", "V10.7.3",
+    "V11.1.1", "V11.1.2", "V11.1.3", "V11.1.4",
+    "V11.2.1", "V11.2.2", "V11.2.3", "V11.2.4", "V11.2.5",
+    "V11.3.1", "V11.3.2", "V11.3.3", "V11.3.4", "V11.3.5",
+    "V11.4.1", "V11.4.2", "V11.4.3", "V11.4.4",
+    "V11.5.1", "V11.5.2", "V11.6.1", "V11.6.2", "V11.7.1", "V11.7.2",
+    "V12.1.1", "V12.1.2", "V12.1.3", "V12.1.4", "V12.1.5",
+    "V12.2.1", "V12.2.2",
+    "V12.3.1", "V12.3.2", "V12.3.3", "V12.3.4", "V12.3.5",
+    "V13.1.1", "V13.1.2", "V13.1.3", "V13.1.4",
+    "V13.2.1", "V13.2.2", "V13.2.3", "V13.2.4", "V13.2.5", "V13.2.6",
+    "V13.3.1", "V13.3.2", "V13.3.3", "V13.3.4",
+    "V13.4.1", "V13.4.2", "V13.4.3", "V13.4.4", "V13.4.5", "V13.4.6", "V13.4.7"
+  ]
+}

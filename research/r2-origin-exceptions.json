@@ -1,8 +1,8 @@
 {
   "schema_version": "0.1",
   "review_date": "2026-12-12",
-  "scope": "All 22 controls without a direct source-index reference after ASVS remapping; explicit source or WSB-extension rationale. Linked-outcome is not verified source equivalence.",
-  "status": "all-22-answered",
+  "scope": "All 21 controls without a direct source-index reference after the independent model review; explicit source or WSB-extension rationale. Linked-outcome is not verified source equivalence.",
+  "status": "all-21-answered",
   "decisions": [
     {
       "control_id": "A07",
@@ -58,14 +58,6 @@
       "pointer": "v5.0.0-12.2.1",
       "decision": "WSB-derived",
       "rationale": "Mixed content is a client resource security implication, not directly equivalent to generic TLS connectivity.",
-      "requires_r3_validation": true
-    },
-    {
-      "control_id": "E09",
-      "source": "OSH",
-      "pointer": "Header guidance (policy minimization)",
-      "decision": "WSB-derived",
-      "rationale": "Removing version banners may modestly reduce disclosure; low-priority defense-in-depth rather than exploit prevention.",
       "requires_r3_validation": true
     },
     {

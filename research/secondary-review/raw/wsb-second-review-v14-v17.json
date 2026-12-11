@@ -1,0 +1,415 @@
+{
+  "chapters": ["V14", "V15", "V16", "V17"],
+  "source_count": 63,
+  "reviewed_count": 63,
+  "each_id_once": true,
+  "findings": [
+    {
+      "id": "V14.1.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["A04: Data sensitivity and business risk classification"],
+      "corrected_candidate_if_any": null,
+      "reason": "A04 covers classification generally, but not a complete inventory of all sensitive data processed or created, encoded data handling, or protection levels informed by applicable privacy obligations."
+    },
+    {
+      "id": "V14.1.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["M01: Sensitive storage protection"],
+      "corrected_candidate_if_any": null,
+      "reason": "M01 addresses storage protection only. The clause requires documented, class-specific rules spanning integrity, retention, logging, log access, privacy, and other handling controls."
+    },
+    {
+      "id": "V14.2.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["F02: Secrets protected"],
+      "corrected_candidate_if_any": null,
+      "reason": "F02 is relevant to API keys and tokens but does not specifically require keeping all sensitive values out of URL paths and query strings."
+    },
+    {
+      "id": "V14.2.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["M01: Sensitive storage protection"],
+      "corrected_candidate_if_any": null,
+      "reason": "Storage protection is one portion of the required implementation. The clause applies the documented classification rules across encryption, integrity, retention, logging, log access, and privacy controls."
+    },
+    {
+      "id": "V14.2.5",
+      "verdict": "BROAD",
+      "wsb_existing": ["E08: Sensitive responses protected from inappropriate caching"],
+      "corrected_candidate_if_any": null,
+      "reason": "E08 addresses the caching outcome, but does not specifically cover cache-deception defenses such as expected content-type handling and safe responses for nonexistent file-like paths."
+    },
+    {
+      "id": "V14.2.8",
+      "verdict": "BROAD",
+      "wsb_existing": ["M02: Data collection minimization"],
+      "corrected_candidate_if_any": null,
+      "reason": "Minimization is relevant, but there is no WSB requirement specifically requiring removal of sensitive metadata from uploaded files unless retention is user-consented."
+    },
+    {
+      "id": "V14.3.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["I09: Session invalidation at logout"],
+      "corrected_candidate_if_any": null,
+      "reason": "Logout invalidation is relevant but does not require clearing authenticated material from browser storage and the DOM, including when the server is unreachable."
+    },
+    {
+      "id": "V14.3.3",
+      "verdict": "WRONG",
+      "wsb_existing": ["E08: Sensitive responses protected from inappropriate caching"],
+      "corrected_candidate_if_any": null,
+      "reason": "Response-cache protection is not a control over sensitive values placed in localStorage, sessionStorage, IndexedDB, or cookies. A browser-storage-specific control is missing."
+    },
+    {
+      "id": "V15.1.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["N01: Dependency inventory"],
+      "corrected_candidate_if_any": null,
+      "reason": "N01 supports a dependency inventory, but does not require an SBOM-quality inventory including trusted, predefined, and continually maintained component repositories."
+    },
+    {
+      "id": "V15.1.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["O01: Resource limits"],
+      "corrected_candidate_if_any": "O02: High-cost operation abuse safeguards",
+      "reason": "Resource limits are relevant, but the clause requires documentation identifying expensive functions and planned availability and consumer-timeout safeguards. O02 is closer to the operational safeguard, but neither control expresses that documentation outcome."
+    },
+    {
+      "id": "V15.1.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["N01: Dependency inventory"],
+      "corrected_candidate_if_any": null,
+      "reason": "An inventory does not require identification and documentation of third-party components deemed risky."
+    },
+    {
+      "id": "V15.1.5",
+      "verdict": "WRONG",
+      "wsb_existing": ["N07: Review and test changes"],
+      "corrected_candidate_if_any": null,
+      "reason": "Reviewing and testing changes does not identify or document where dangerous application functionality is used. No narrow WSB counterpart exists."
+    },
+    {
+      "id": "V15.2.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["N02: High-risk dependency findings addressed"],
+      "corrected_candidate_if_any": null,
+      "reason": "Addressing high-risk findings is relevant, but does not establish that every deployed component remains within documented update and remediation deadlines."
+    },
+    {
+      "id": "V15.2.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["O01: Resource limits"],
+      "corrected_candidate_if_any": "O02: High-cost operation abuse safeguards",
+      "reason": "The candidate is a generic capacity outcome. The clause requires implementation of safeguards selected through documented decisions for expensive functionality; O02 is closer but still lacks the documented-strategy linkage."
+    },
+    {
+      "id": "V15.2.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["H05: Unused extensions and services removed"],
+      "corrected_candidate_if_any": null,
+      "reason": "H05 covers unused extensions and services, but not the broader production exclusion of test code, samples, and development-only functionality."
+    },
+    {
+      "id": "V15.2.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["N01: Dependency inventory"],
+      "corrected_candidate_if_any": null,
+      "reason": "Inventorying dependencies does not ensure transitive dependencies originate from the expected repository or prevent dependency-confusion resolution."
+    },
+    {
+      "id": "V15.2.5",
+      "verdict": "BROAD",
+      "wsb_existing": ["C05: Appropriate web application and database separation"],
+      "corrected_candidate_if_any": null,
+      "reason": "Web/database separation is one possible isolation boundary, but the clause calls for extra protection around documented dangerous functions and risky components throughout the application."
+    },
+    {
+      "id": "V15.3.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["K06: Restricted outbound requests"],
+      "corrected_candidate_if_any": null,
+      "reason": "Outbound-request restrictions are relevant, but do not specifically require backend URL clients to disable redirect following unless redirects are intentional."
+    },
+    {
+      "id": "V15.3.3",
+      "verdict": "WRONG",
+      "wsb_existing": ["J02: User data isolation", "L04: Minimal response data"],
+      "corrected_candidate_if_any": null,
+      "reason": "Authorization isolation and minimizing response fields do not enforce per-action allowlists for writable request fields. A mass-assignment control is missing."
+    },
+    {
+      "id": "V15.3.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["C06: Risk-appropriate proxy or WAF controls"],
+      "corrected_candidate_if_any": null,
+      "reason": "A generic proxy or WAF outcome does not require a trustworthy original-client-IP chain, correct propagation through middleware, or use of that value in logs and rate limits."
+    },
+    {
+      "id": "V15.3.5",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10: Input validation and output encoding"],
+      "corrected_candidate_if_any": null,
+      "reason": "Input validation may constrain types at boundaries, but it does not require strict typing and comparison semantics throughout application logic to prevent type confusion."
+    },
+    {
+      "id": "V15.3.6",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB requirement specifically covers JavaScript object-model and property-handling defenses against prototype pollution."
+    },
+    {
+      "id": "V15.3.7",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB requirement specifically addresses disagreement among query, body, cookie, and header parameter parsers or HTTP parameter pollution."
+    },
+    {
+      "id": "V15.4.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["K12: Business rules and state transition integrity"],
+      "corrected_candidate_if_any": null,
+      "reason": "State integrity is relevant, but does not require thread-safe shared-object access, synchronization, and protection from concurrent data corruption."
+    },
+    {
+      "id": "V15.4.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["K12: Business rules and state transition integrity"],
+      "corrected_candidate_if_any": null,
+      "reason": "The control is relevant to state changes, but does not require atomic check-and-use operations that prevent TOCTOU races on resources and permissions."
+    },
+    {
+      "id": "V15.4.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["K12: Business rules and state transition integrity"],
+      "corrected_candidate_if_any": null,
+      "reason": "K12 does not specify consistent lock ordering, deadlock prevention, or keeping lock ownership with the resource-management code."
+    },
+    {
+      "id": "V15.4.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["O01: Resource limits"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic limits do not require fair allocation or scheduling that prevents lower-priority work from starvation under contention."
+    },
+    {
+      "id": "V16.1.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["P01: Important security event logging", "P02: Appropriate log retention"],
+      "corrected_candidate_if_any": "P03: Log access and integrity protection",
+      "reason": "The candidates cover event logging and retention, while P03 adds a related access facet, but none requires a per-stack-layer log inventory covering events, format, storage, use, access control, and retention."
+    },
+    {
+      "id": "V16.2.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["P01: Important security event logging"],
+      "corrected_candidate_if_any": null,
+      "reason": "Important-event logging does not require the investigation metadata needed to reconstruct when, where, who, and what occurred."
+    },
+    {
+      "id": "V16.2.2",
+      "verdict": "WRONG",
+      "wsb_existing": ["P02: Appropriate log retention"],
+      "corrected_candidate_if_any": null,
+      "reason": "Log retention is unrelated to synchronized time sources and UTC or explicit-offset timestamps. A time-synchronization and timestamp-format control is missing."
+    },
+    {
+      "id": "V16.2.3",
+      "verdict": "WRONG",
+      "wsb_existing": ["P02: Appropriate log retention"],
+      "corrected_candidate_if_any": null,
+      "reason": "Retention duration does not restrict logging to documented files and services. A log-destination allowlisting control is missing."
+    },
+    {
+      "id": "V16.2.4",
+      "verdict": "WRONG",
+      "wsb_existing": ["P02: Appropriate log retention"],
+      "corrected_candidate_if_any": null,
+      "reason": "Retention does not make logs structured, readable, or correlatable by the deployed log processor. A log-format and correlation control is missing."
+    },
+    {
+      "id": "V16.3.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["P01: Important security event logging"],
+      "corrected_candidate_if_any": null,
+      "reason": "The control is relevant but does not explicitly require both successful and failed authentication events or capture the authentication method and factors."
+    },
+    {
+      "id": "V16.3.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["P01: Important security event logging"],
+      "corrected_candidate_if_any": null,
+      "reason": "P01 does not explicitly require failed authorization logging, all authorization decisions at higher assurance, or sensitive-data access events without recording the data."
+    },
+    {
+      "id": "V16.3.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["P01: Important security event logging"],
+      "corrected_candidate_if_any": null,
+      "reason": "Important event logging is relevant, but does not require recording all documented security events and attempts to evade validation, business controls, and anti-automation defenses."
+    },
+    {
+      "id": "V16.3.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["P01: Important security event logging"],
+      "corrected_candidate_if_any": null,
+      "reason": "P01 does not explicitly require logging unexpected application errors and security-control failures such as failed backend TLS."
+    },
+    {
+      "id": "V16.4.1",
+      "verdict": "WRONG",
+      "wsb_existing": ["P03: Log access and integrity protection"],
+      "corrected_candidate_if_any": null,
+      "reason": "Protecting stored logs from unauthorized access or modification does not require encoding untrusted log fields to prevent log injection during log construction."
+    },
+    {
+      "id": "V16.4.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["P03: Log access and integrity protection"],
+      "corrected_candidate_if_any": null,
+      "reason": "P03 is relevant to protection, but does not specifically require secure transmission to a logically separate analysis, detection, alerting, and escalation system."
+    },
+    {
+      "id": "V16.5.2",
+      "verdict": "WRONG",
+      "wsb_existing": ["O01: Resource limits"],
+      "corrected_candidate_if_any": null,
+      "reason": "Resource limits do not require secure continued operation when an external dependency fails, such as circuit breaking or deliberate graceful degradation."
+    },
+    {
+      "id": "V16.5.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["K12: Business rules and state transition integrity"],
+      "corrected_candidate_if_any": null,
+      "reason": "State-transition integrity is relevant to avoiding invalid outcomes, but does not require secure failure handling for exceptions and prevention of fail-open behavior across security operations."
+    },
+    {
+      "id": "V16.5.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["P01: Important security event logging"],
+      "corrected_candidate_if_any": null,
+      "reason": "Logging important events covers only one aspect. The clause requires a final exception handler that catches otherwise unhandled failures and preserves application availability."
+    },
+    {
+      "id": "V17.2.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["M07: Document key ownership and cryptographic asset lifecycle responsibilities"],
+      "corrected_candidate_if_any": null,
+      "reason": "M07 covers key-management governance, but does not require the media service to protect and manage its DTLS certificate private key according to that policy."
+    },
+    {
+      "id": "V17.2.2",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control addresses DTLS-SRTP cipher suites and protection profiles at the media-server protocol role; ordinary HTTPS/TLS configuration is not an equivalent mapping."
+    },
+    {
+      "id": "V17.2.3",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires SRTP authentication verification by a media server to prevent RTP injection."
+    },
+    {
+      "id": "V17.2.4",
+      "verdict": "WRONG",
+      "wsb_existing": ["O01: Resource limits"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic resource limiting does not ensure that a media server safely processes malformed SRTP packets without losing availability. This needs protocol-parser robustness."
+    },
+    {
+      "id": "V17.2.6",
+      "verdict": "WRONG",
+      "wsb_existing": ["K12: Business rules and state transition integrity"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic application state integrity neither assesses a media server for the DTLS ClientHello race nor mitigates that protocol-specific implementation vulnerability."
+    },
+    {
+      "id": "V17.2.8",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control covers binding the DTLS certificate to the SDP fingerprint and terminating a WebRTC media stream on mismatch; public HTTPS certificate validation is a different protocol role."
+    },
+    {
+      "id": "V17.3.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["L03: Request schema validation"],
+      "corrected_candidate_if_any": null,
+      "reason": "Schema validation can reject malformed signaling messages, but does not require robust signaling-server handling of parser faults, integer overflows, buffer overflows, and denial-of-service conditions."
+    }
+  ],
+  "summary": {
+    "RELATED": 15,
+    "BROAD": 33,
+    "WRONG": 10,
+    "GAP_OK": 5
+  },
+  "coverage_ids": [
+    "V14.1.1",
+    "V14.1.2",
+    "V14.2.1",
+    "V14.2.2",
+    "V14.2.3",
+    "V14.2.4",
+    "V14.2.5",
+    "V14.2.6",
+    "V14.2.7",
+    "V14.2.8",
+    "V14.3.1",
+    "V14.3.2",
+    "V14.3.3",
+    "V15.1.1",
+    "V15.1.2",
+    "V15.1.3",
+    "V15.1.4",
+    "V15.1.5",
+    "V15.2.1",
+    "V15.2.2",
+    "V15.2.3",
+    "V15.2.4",
+    "V15.2.5",
+    "V15.3.1",
+    "V15.3.2",
+    "V15.3.3",
+    "V15.3.4",
+    "V15.3.5",
+    "V15.3.6",
+    "V15.3.7",
+    "V15.4.1",
+    "V15.4.2",
+    "V15.4.3",
+    "V15.4.4",
+    "V16.1.1",
+    "V16.2.1",
+    "V16.2.2",
+    "V16.2.3",
+    "V16.2.4",
+    "V16.2.5",
+    "V16.3.1",
+    "V16.3.2",
+    "V16.3.3",
+    "V16.3.4",
+    "V16.4.1",
+    "V16.4.2",
+    "V16.4.3",
+    "V16.5.1",
+    "V16.5.2",
+    "V16.5.3",
+    "V16.5.4",
+    "V17.1.1",
+    "V17.1.2",
+    "V17.2.1",
+    "V17.2.2",
+    "V17.2.3",
+    "V17.2.4",
+    "V17.2.5",
+    "V17.2.6",
+    "V17.2.7",
+    "V17.2.8",
+    "V17.3.1",
+    "V17.3.2"
+  ]
+}

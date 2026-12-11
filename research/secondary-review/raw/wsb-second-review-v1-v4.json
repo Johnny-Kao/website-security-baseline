@@ -1,0 +1,449 @@
+{
+  "chapters": ["V1", "V2", "V3", "V4"],
+  "source_count": 345,
+  "reviewed_count": 90,
+  "each_id_once": true,
+  "findings": [
+    {
+      "id": "V1.1.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "K10 covers validation/encoding generally, but not single canonical decoding performed before later processing."
+    },
+    {
+      "id": "V1.2.6",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic input handling is relevant, but there is no LDAP-query-specific injection outcome."
+    },
+    {
+      "id": "V1.2.7",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "K10 is relevant to input safety but does not address parameterized or precompiled XPath queries."
+    },
+    {
+      "id": "V1.2.8",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "The clause is about safe LaTeX processor configuration and command allowlisting, absent from the generic control."
+    },
+    {
+      "id": "V1.2.9",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "K10 is generally relevant but does not call for regex metacharacter escaping."
+    },
+    {
+      "id": "V1.2.10",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic validation/encoding does not cover CSV serialization rules or spreadsheet-formula neutralization."
+    },
+    {
+      "id": "V1.3.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["K03"],
+      "corrected_candidate_if_any": null,
+      "reason": "Safe browser rendering is relevant, but the needed outcome is trusted-library sanitization of author-supplied rich HTML."
+    },
+    {
+      "id": "V1.3.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["K09", "K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "Template safety and input validation are relevant, but neither expressly prevents eval or other dynamic-code execution."
+    },
+    {
+      "id": "V1.3.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "K10 is relevant but does not require context-specific sanitization and length restriction before dangerous sinks."
+    },
+    {
+      "id": "V1.3.8",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "Generic input safety does not cover secure JNDI configuration and lookup-specific injection protection."
+    },
+    {
+      "id": "V1.3.9",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "K10 is relevant to untrusted input but does not address commands or data sent to memcache."
+    },
+    {
+      "id": "V1.3.10",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "The generic control omits safe handling of attacker-influenced format strings."
+    },
+    {
+      "id": "V1.3.11",
+      "verdict": "BROAD",
+      "wsb_existing": ["K07"],
+      "corrected_candidate_if_any": null,
+      "reason": "Safe protocol-header construction is related, but does not specifically protect mail-system inputs from SMTP or IMAP injection."
+    },
+    {
+      "id": "V1.3.12",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10", "O01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Input and resource limits are relevant, but neither requires avoiding catastrophic regex backtracking."
+    },
+    {
+      "id": "V1.4.1",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control addresses memory-safe string handling, bounded copying, or pointer arithmetic in native code."
+    },
+    {
+      "id": "V1.4.2",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control addresses signedness, range, and overflow protections for native integer operations."
+    },
+    {
+      "id": "V1.4.3",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control covers freeing allocated resources and preventing dangling pointers or use-after-free."
+    },
+    {
+      "id": "V1.5.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["K08"],
+      "corrected_candidate_if_any": null,
+      "reason": "Safe deserialization is adjacent, but the clause requires restrictive XML parser settings and disabled external entities."
+    },
+    {
+      "id": "V1.5.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["K08"],
+      "corrected_candidate_if_any": null,
+      "reason": "K08 is parser-adjacent but does not require consistent parsing and character encoding across parsers."
+    },
+    {
+      "id": "V2.1.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "K10 addresses implementation, not documented field structures and validation rules."
+    },
+    {
+      "id": "V2.1.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["K12"],
+      "corrected_candidate_if_any": null,
+      "reason": "Business-rule integrity is relevant, but the clause specifically requires documentation of cross-field contextual validation."
+    },
+    {
+      "id": "V2.1.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["K12"],
+      "corrected_candidate_if_any": null,
+      "reason": "K12 is relevant, but does not require documented per-user and global business limits."
+    },
+    {
+      "id": "V2.2.2",
+      "verdict": "BROAD",
+      "wsb_existing": ["K10"],
+      "corrected_candidate_if_any": null,
+      "reason": "Input validation is covered generally, but server-side enforcement at a trusted service layer is not stated."
+    },
+    {
+      "id": "V2.3.5",
+      "verdict": "BROAD",
+      "wsb_existing": ["K12"],
+      "corrected_candidate_if_any": null,
+      "reason": "State-transition integrity is relevant, but there is no explicit multi-person approval outcome for high-value actions."
+    },
+    {
+      "id": "V3.1.1",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires documented browser security-feature dependencies and defined behavior when they are unavailable."
+    },
+    {
+      "id": "V3.2.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["E07", "K11"],
+      "corrected_candidate_if_any": null,
+      "reason": "Content types and file handling are relevant, but neither specifies preventing rendering in an unintended browser context through fetch metadata, sandboxing, or attachment handling."
+    },
+    {
+      "id": "V3.2.3",
+      "verdict": "WRONG",
+      "wsb_existing": ["K03"],
+      "corrected_candidate_if_any": null,
+      "reason": "Safe browser rendering does not address JavaScript DOM-clobbering defenses such as namespace isolation, strict typing, and avoiding document globals."
+    },
+    {
+      "id": "V3.3.5",
+      "verdict": "WRONG",
+      "wsb_existing": ["I07"],
+      "corrected_candidate_if_any": null,
+      "reason": "Cookie attributes do not address the combined name-and-value size limit required for reliable browser storage."
+    },
+    {
+      "id": "V3.4.7",
+      "verdict": "BROAD",
+      "wsb_existing": ["E01", "P04"],
+      "corrected_candidate_if_any": null,
+      "reason": "CSP and alerting are relevant, but no control specifically requires CSP violation-report endpoints."
+    },
+    {
+      "id": "V3.5.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["E10", "C05"],
+      "corrected_candidate_if_any": null,
+      "reason": "Cross-origin isolation is related, but the required hostname separation of distinct applications is not stated; database separation is a different boundary."
+    },
+    {
+      "id": "V3.5.5",
+      "verdict": "WRONG",
+      "wsb_existing": ["E10"],
+      "corrected_candidate_if_any": null,
+      "reason": "Cross-origin isolation is not an outcome requiring postMessage origin and message-syntax validation."
+    },
+    {
+      "id": "V3.5.6",
+      "verdict": "WRONG",
+      "wsb_existing": ["E10"],
+      "corrected_candidate_if_any": null,
+      "reason": "Cross-origin isolation does not require disabling JSONP and does not directly prevent script-inclusion behavior."
+    },
+    {
+      "id": "V3.5.8",
+      "verdict": "BROAD",
+      "wsb_existing": ["E10", "J01"],
+      "corrected_candidate_if_any": null,
+      "reason": "Cross-origin and authorization controls are relevant, but neither explicitly limits unintended loading or embedding of authenticated subresources."
+    },
+    {
+      "id": "V3.7.1",
+      "verdict": "BROAD",
+      "wsb_existing": ["N03"],
+      "corrected_candidate_if_any": null,
+      "reason": "An end-of-life replacement plan is relevant, but does not ensure currently used client-side technologies remain supported and secure."
+    },
+    {
+      "id": "V3.7.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["G03"],
+      "corrected_candidate_if_any": null,
+      "reason": "Destination approval does not provide the required user notice and cancellation option for uncontrolled redirects."
+    },
+    {
+      "id": "V3.7.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["D07"],
+      "corrected_candidate_if_any": null,
+      "reason": "An HSTS policy is relevant, but the narrow outcome is enrollment of the registrable domain in the browser preload list."
+    },
+    {
+      "id": "V3.7.5",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires the documented warning or access-blocking fallback when browser security features are unsupported."
+    },
+    {
+      "id": "V4.1.2",
+      "verdict": "WRONG",
+      "wsb_existing": ["D02"],
+      "corrected_candidate_if_any": null,
+      "reason": "D02 applies HTTP-to-HTTPS upgrading without distinguishing user-facing browser endpoints from API or service endpoints; this conflicts with the clause's protocol-role boundary."
+    },
+    {
+      "id": "V4.1.3",
+      "verdict": "BROAD",
+      "wsb_existing": ["C06", "L03"],
+      "corrected_candidate_if_any": null,
+      "reason": "Proxy and request validation controls are relevant, but neither requires trusted intermediary headers to be protected from end-user override."
+    },
+    {
+      "id": "V4.1.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["L03"],
+      "corrected_candidate_if_any": null,
+      "reason": "Request-schema validation is relevant, but does not expressly restrict HTTP methods to those supported by the application or API."
+    },
+    {
+      "id": "V4.1.5",
+      "verdict": "BROAD",
+      "wsb_existing": ["M03"],
+      "corrected_candidate_if_any": null,
+      "reason": "Protected transmission is relevant, but does not require per-message signatures for sensitive or multi-hop transactions."
+    },
+    {
+      "id": "V4.2.1",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires all HTTP components to apply version-appropriate message framing rules to prevent request smuggling."
+    },
+    {
+      "id": "V4.2.2",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires generated Content-Length values to agree with HTTP message framing."
+    },
+    {
+      "id": "V4.2.3",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control forbids connection-specific headers in HTTP/2 or HTTP/3 messages."
+    },
+    {
+      "id": "V4.2.4",
+      "verdict": "WRONG",
+      "wsb_existing": ["K07", "L03"],
+      "corrected_candidate_if_any": null,
+      "reason": "K07 concerns constructing protocol headers, while the clause concerns an HTTP/2-or-HTTP/3 receiver rejecting CR/LF-bearing fields; L03 does not establish this protocol-layer behavior."
+    },
+    {
+      "id": "V4.2.5",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control limits URI or header sizes when the application itself builds outbound HTTP requests."
+    },
+    {
+      "id": "V4.3.2",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control sets a production GraphQL introspection policy."
+    },
+    {
+      "id": "V4.4.2",
+      "verdict": "GAP_OK",
+      "wsb_existing": [],
+      "corrected_candidate_if_any": null,
+      "reason": "No WSB control requires allowlisting Origin during the initial WebSocket HTTP handshake."
+    },
+    {
+      "id": "V4.4.4",
+      "verdict": "BROAD",
+      "wsb_existing": ["I06"],
+      "corrected_candidate_if_any": null,
+      "reason": "Secure session identifiers are relevant, but the clause specifically binds initial or validated WebSocket tokens to an already authenticated HTTPS session."
+    }
+  ],
+  "summary": {
+    "RELATED": 41,
+    "BROAD": 32,
+    "WRONG": 6,
+    "GAP_OK": 11
+  },
+  "coverage_ids": [
+    "V1.1.1",
+    "V1.1.2",
+    "V1.2.1",
+    "V1.2.2",
+    "V1.2.3",
+    "V1.2.4",
+    "V1.2.5",
+    "V1.2.6",
+    "V1.2.7",
+    "V1.2.8",
+    "V1.2.9",
+    "V1.2.10",
+    "V1.3.1",
+    "V1.3.2",
+    "V1.3.3",
+    "V1.3.4",
+    "V1.3.5",
+    "V1.3.6",
+    "V1.3.7",
+    "V1.3.8",
+    "V1.3.9",
+    "V1.3.10",
+    "V1.3.11",
+    "V1.3.12",
+    "V1.4.1",
+    "V1.4.2",
+    "V1.4.3",
+    "V1.5.1",
+    "V1.5.2",
+    "V1.5.3",
+    "V2.1.1",
+    "V2.1.2",
+    "V2.1.3",
+    "V2.2.1",
+    "V2.2.2",
+    "V2.2.3",
+    "V2.3.1",
+    "V2.3.2",
+    "V2.3.3",
+    "V2.3.4",
+    "V2.3.5",
+    "V2.4.1",
+    "V2.4.2",
+    "V3.1.1",
+    "V3.2.1",
+    "V3.2.2",
+    "V3.2.3",
+    "V3.3.1",
+    "V3.3.2",
+    "V3.3.3",
+    "V3.3.4",
+    "V3.3.5",
+    "V3.4.1",
+    "V3.4.2",
+    "V3.4.3",
+    "V3.4.4",
+    "V3.4.5",
+    "V3.4.6",
+    "V3.4.7",
+    "V3.4.8",
+    "V3.5.1",
+    "V3.5.2",
+    "V3.5.3",
+    "V3.5.4",
+    "V3.5.5",
+    "V3.5.6",
+    "V3.5.7",
+    "V3.5.8",
+    "V3.6.1",
+    "V3.7.1",
+    "V3.7.2",
+    "V3.7.3",
+    "V3.7.4",
+    "V3.7.5",
+    "V4.1.1",
+    "V4.1.2",
+    "V4.1.3",
+    "V4.1.4",
+    "V4.1.5",
+    "V4.2.1",
+    "V4.2.2",
+    "V4.2.3",
+    "V4.2.4",
+    "V4.2.5",
+    "V4.3.1",
+    "V4.3.2",
+    "V4.4.1",
+    "V4.4.2",
+    "V4.4.3",
+    "V4.4.4"
+  ]
+}
