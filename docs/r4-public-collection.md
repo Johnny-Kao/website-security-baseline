@@ -1,98 +1,111 @@
-# R4 Public Mode — collection-only v0.1
+# R4 Public Mode — external black-box information gathering
 
-## Decision
+R4 is a bounded, unauthenticated public-information collector for one domain
+the operator owns or is authorized to assess. It produces observations and
+finding context only. It does not determine security, compliance, ASVS, or
+PASS/FAIL status; R2 and R3 semantics are unchanged.
 
-R4 v0.1 uses **one Python CLI and only public, unauthenticated sources**. It does **not** call local/Cloud/CI/GitHub APIs, authenticate to a target, crawl sites, guess paths, test vulnerabilities, or decide PASS/FAIL. A later phase may add internal evidence import with separate authorization.
+## Scope and safety boundary
 
-The per-ID [public coverage matrix](../controls/r4-public-coverage.tsv) is explicit for all **130 original WSB controls**:
+The collector accepts only a bare public hostname or `https://hostname/`. It
+rejects IP literals, private/local/reserved DNS answers, custom ports, paths,
+credentials and query strings. Each HTTP/TLS connection is pinned to a
+previously validated globally-routable address while retaining TLS hostname
+verification. This prevents DNS rebinding between resolution and connection.
 
-| Coverage class | Count | Meaning |
-|---|---:|---|
-| `observable` | 10 | A publicly visible field/header/certificate can be captured, but not proof the entire security control is satisfied. |
-| `indicator` | 24 | Some external footprint is visible; backend/process evidence remains unavailable. |
-| `not_covered_v0_1` | 96 | This initial implementation has no collector for these IDs; **not a judgment that external testing is impossible**. |
-| **Total** | **130** | Every original control is present in the report. |
+It sends only bounded `GET` requests, does not execute JavaScript, submit a
+form, log in, guess sensitive paths, fuzz, brute-force, scan ports, send
+exploit payloads, or follow page-discovered external links. Response HTML and
+asset text are discarded. Cookie values, CSP nonces and URL query/fragment
+values are redacted. Output must remain below gitignored `results/`.
 
-Examples: D03 certificate metadata, D07 HSTS header, E01 CSP, B05 CAA. B02 RDAP was missing from v0.1 despite having a clear public method. I01 and J02 require authorized test identities for substantive behavioral tests; O04 backup operations require owner-side evidence.
+Default fixed HTTPS paths are `/`, `/.well-known/security.txt`, `/robots.txt`,
+and `/sitemap.xml`. HTTPS/HTTP document, crawl, and artifact requests share a
+36-request budget; DNS has a fixed 11-record lookup set and RDAP has at most
+one fixed registry request. Individual requests have a 0.5–20 second timeout. HTML is capped at 256 KiB, public text at 64 KiB,
+sitemaps at 128 KiB, and opt-in assets at 128 KiB. These are collection caps,
+not a claim that a site has no other public surface.
 
-The counts above describe this **initial implementation**, not theoretical impossibility of ever collecting more publicly.
+DNS obtains A, AAAA, CAA, NS, MX, TXT, SPF, DMARC, DS, DNSKEY and CNAME with
+per-record `answered`, `no_answer`, `nxdomain`, or `error` status when optional
+`dnspython` is present. A/AAAA target resolution still works using the standard
+library. Generic TXT content is redacted rather than retained. For `.com` and
+`.net`, RDAP is obtained only through hard-coded Verisign RDAP bootstrap
+endpoints, whose own addresses are also revalidated and pinned. No RDAP URL
+received from a server is followed.
 
-## External black-box scanning is the product direction
+From existing public HTTP, DNS and HTML responses the collector also derives
+bounded **indirect hints** for edge providers, CMS/generator/plugin path clues,
+front-end filename version references, SRI attributes, and published links to
+privacy/supplier disclosures, status pages, source repositories, advisories,
+release notes and audit reports. No additional requests are sent for these
+hints. A hint is emitted only if the relevant public field is actually present;
+none establishes the control's internal governance or technical correctness.
+The current 130-ID implementation matrix includes **10 direct-field controls,
+45 indicator controls and 75 IDs without an implemented public source**.
 
-The initial `unavailable` label mistakenly conflated **not implemented yet**
-with **cannot obtain control evidence externally**. The [130-ID external
-capability research](../research/r4-external-test-capability.tsv) now records
-the strongest proposed external method for each WSB requirement independently
-of what the current Python script implements:
+Plain HTTP root observation is opt-in and never follows its redirect. A
+redirect may be observed once more only with
+`--allow-same-registrable-redirect`; it must be HTTPS, change only between
+a host and its canonical `www.` variant, and undergo fresh DNS validation
+and pinning. This exists for canonical redirects such as `google.com` to
+`www.google.com`; it is never automatic. Nothing probes Google or any other
+live target in tests or CI.
 
-| Planned method | WSB controls | What the plan means |
-|---|---:|---|
-| `public_passive` | 27 | Read DNS/RDAP/CT/TLS/HTTP, public resources or other published metadata without intrusive tests. |
-| `authorized_probe` | 28 | Bounded, explicitly authorized active checks of a controlled asset. No active vulnerability tests are executed by v0.1. |
-| `external_clue` | 32 | Public technical, threat-intelligence or disclosure indicators, not proof of the complete control. |
-| `authenticated_blackbox` | 22 | Functional testing requires user/test-role identities and an owned/authorized assessment environment. Not possible in unauthenticated Public Mode alone. |
-| `owner_required` | 21 | Cannot reliably verify the original control without trusted internal/process evidence; contextual public statements are not substitutes. |
-| **Total** | **130** | Coverage of the **research plan**, not 130 completed scans or 130 verified controls. |
-
-Thus **87** controls have a proposed *unauthenticated external evidence or
-indicator route* (27+28+32), although 28 of those need active, explicit
-authorization. Another 22 are behaviorally testable with scoped accounts;
-21 depend on actual owner-side evidence. This classification is research-stage
-and can be revised after test fixtures or source reviews.
-
-Proposed engine progression: RDAP / CT / DNS / public asset discovery ->
-bounded page inventory and browser traces -> approved safe black-box probe
-profiles -> authenticated testing only where users provide authorized test
-identities. Findings must always retain precise evidence provenance and
-cannot claim the internal truth of a control from public fingerprints alone.
-
-References: [OWASP WSTG](https://wstg.owasp.org/latest/02-Introduction/) is
-explicitly focused on black-box web application testing, while
-[OWASP ASVS assessment guidance](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x04-Assessment_and_Certification.md)
-explains where credentials, configuration, source or organizational documents
-are needed. These are distinct aims: detect external defects vs certify every
-control's implementation.
-
-## Terminal usage
-
-With Python 3.12+ and from the repository root:
+## CLI
 
 ```sh
-# No network: show the 130-ID source matrix.
+# Offline: all planned methods and implemented mapping fields.
 python3 -m r4_public --list-coverage
 
-# Optional extended CAA / NS / MX / DS / DNSKEY queries
-# in a project-local virtual environment.
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-public.txt
+# Explicitly authorized target only.
+python3 -m r4_public --target authorized.example.com --ack-authorized
 
-# Only a domain you own or have permission to assess.
-.venv/bin/python -m r4_public --target your-authorized-domain.example.org --ack-authorized
-
-# Optional: one plain-HTTP root request to observe status/Location without following.
-.venv/bin/python -m r4_public --target your-authorized-domain.example.org --ack-authorized --include-http-redirect
+# Optional low-impact additions.
+python3 -m r4_public --target authorized.example.com --ack-authorized \
+  --include-http-redirect --allow-same-registrable-redirect \
+  --crawl-pages 5 --collect-static-assets --asset-bytes 65536
 ```
 
-The command creates `results/r4-public-observations.json`. The `results/` directory is **gitignored**. The repository itself contains no actual scan results.
+`--crawl-pages` defaults to zero and is limited to 20. It follows only observed
+same-host HTTPS links and same-host sitemap entries, skips obvious account/admin
+and transaction paths, removes query strings, and records page metadata rather
+than bodies. `--collect-static-assets` defaults off and only retrieves observed
+same-host HTTPS scripts/stylesheets. It stores status, content type, size and a
+SHA-256 digest—not source text. Neither feature follows external origins.
 
-Only **two HTTPS requests** are attempted per hostname: `GET /` and `GET /.well-known/security.txt`. An additional `GET /` on port 80 is **opt-in only**. No cross-host redirects are followed; only the first resolved globally routable IP is contacted on those ports. Extended DNS uses bounded resolver queries if `dnspython` is installed. Limits: 5-second timeouts by default, 256 KiB root response, 16 KiB security.txt, up to 80 referenced URLs per category. No JavaScript execution or linked asset downloading.
+Optional extended DNS support uses `requirements-public.txt`; it is not
+installed or used by offline CI.
 
-No local/private/reserved IP address, local DNS hostname, custom port, path, URL credentials, or URL query is accepted as a target. DNS answers are validated before connecting; HTTP and TLS connections are **pinned to the validated IP**, preventing DNS rebinding between resolution and connection. The flag `--ack-authorized` records the operator's responsibility to choose an authorized hostname; it does not independently prove ownership.
+## 130-ID evidence mapping
 
-## Data model
+[`controls/r4-public-coverage.tsv`](../controls/r4-public-coverage.tsv) is the
+strict 130-row implementation table: each ID names its current source(s) and
+limitation. [`research/r4-external-test-capability.tsv`](../research/r4-external-test-capability.tsv)
+is also exactly 130 rows and supplies, per ID, the planned method and what it
+cannot prove. The JSON report merges both into every `controls[]` row with:
 
-The JSON report has:
+- `planned_method`, `external_assessment_mode`, and `evidence_limit`;
+- implementation sources and report-local `evidence_refs` JSON pointers;
+- actual `source_attempts`; and
+- exactly one non-verdict `evidence_state`: `observed`, `hint_only`,
+  `no_evidence`, `not_implemented`, `requires_auth`, or `requires_owner`.
 
-- `schema_version`, `report_kind`, `collected_at_utc`, `target`, `safety`.
-- `collectors`: actual bounded DNS, TLS, HTTP root response, HTML resource references, `security.txt`, optional root HTTP redirect response. Each collector reports whether data was obtained or an error/skip occurred.
-- `controls`: exactly 130 entries with WSB ID, source type, observable scope, `collection_status`, evidence source references and explicit limitations.
-- `summary`: counts only **collection** statuses, never compliance scores.
+`observed` means a scoped public field (including an explicit absent-header
+field) was collected. `hint_only` means the public footprint is only an
+indicator. For example, B02 uses actual allowlisted RDAP registration events;
+it does not prove renewal ownership. D07 has a pointer to the root response’s
+HSTS value even when that value is `null`; the absence is recorded, not judged.
+I07 has cookie evidence only when a `Set-Cookie` response was actually seen.
+An errored or skipped source creates `no_evidence`, never a synthetic success.
 
-Collection statuses: `collected`, `partial`, `not_implemented`, `not_attempted`, `error`. A missing CSP/HSTS header is a **collected observation of an absent header at that response**, not FAIL. `not_implemented` means this version did not collect evidence for that control; its proposed future external method and limitations are separately recorded. It does not mean impossible, FAIL or N/A.
+The public collector can inventory robots/sitemap, resource links/scripts/forms,
+candidate public legal/policy links, and bounded public pages, but those data do
+not imply owner-side implementation. Controls needing test accounts retain
+`requires_auth`; controls depending on configuration, operations, contracts or
+records retain `requires_owner`.
 
-Privacy: session cookie **values are always redacted**; HTTP Location and HTML resource URLs are stored **without query strings or fragments**. Raw HTML bodies, tokens and credentials are not stored. Because publicly displayed pages can still contain personal information, generated reports stay under `results/` and must be reviewed before sharing.
-
-## Deterministic QC
+## Offline verification
 
 ```sh
 python3 tools/verify_r4_public.py
@@ -100,8 +113,5 @@ python3 -m unittest discover -s tests -v
 python3 tools/run_quality_gates.py
 ```
 
-GitHub Actions runs **offline tests only**. It must never send requests to real public hosts. Explicit owner-initiated Terminal execution is separate from research CI.
-
-## Deferred work
-
-Public Mode v0.1 intentionally omits automatic RDAP, DNSSEC chain validation, full TLS configuration enumeration, website crawling, endpoint guessing, threat-intelligence integrations, authenticated tests and internal providers. Any future mode or increased collection intensity requires a separate design and permission review. R5 remains the place for compliance/security verdicts.
+All R4 tests mock resolver/fetch functions and use synthetic bodies. The GitHub
+workflow runs only these offline checks and the established R2/R3 gates.

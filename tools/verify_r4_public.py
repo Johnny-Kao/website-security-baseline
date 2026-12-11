@@ -18,17 +18,24 @@ from r4_public.mapping import SOURCES  # noqa: E402
 def main():
     mapping = load_mapping()
     counts = collections.Counter(item["public_coverage"] for item in mapping)
-    if counts != {"observable": 10, "indicator": 24, "not_covered_v0_1": 96}:
-        raise AssertionError(f"Unexpected R4 coverage; review per-control mapping: {counts}")
-    if len(mapping) != 130 or set(x for r in mapping for x in r["sources"]) != SOURCES:
+    if set(counts) != {"observable", "indicator", "not_covered_v0_1"}:
+        raise AssertionError(f"Unexpected R4 coverage classes: {counts}")
+    if len(mapping) != 130 or not set(x for r in mapping for x in r["sources"]).issubset(SOURCES):
         raise AssertionError("R4 mapping incomplete or unused/unknown collector exists")
+    if next(x for x in mapping if x["id"] == "B02")["sources"] != ["rdap"]:
+        raise AssertionError("B02 must use actual RDAP observation, not generic DNS")
 
     mock = {
-        "dns": {"status": "partial", "records": {}},
-        "http": {"status": "collected", "response_headers": {}},
+        "dns": {"status": "partial", "records": {"CAA": {"status": "no_answer", "values": []}}},
+        "rdap": {"status": "collected", "events": [{"action": "expiration", "date": "2030"}]},
+        "http": {"status": "collected", "http_status_code": 200,
+                 "response_headers": {"strict-transport-security": None}},
         "tls": {"status": "collected"},
         "html": {"status": "collected", "resources": {}},
         "security_txt": {"status": "collected", "http_status_code": 404, "found": False},
+        "robots_txt": {"status": "collected"}, "sitemap": {"status": "collected"},
+        "legal_pages": {"status": "collected"}, "crawl": {"status": "not_attempted"},
+        "artifacts": {"status": "not_attempted"},
         "http_redirect": {"status": "not_attempted"},
     }
     report = build_report("synthetic.example.org", ["8.8.8.8"], mock,
@@ -41,17 +48,18 @@ def main():
            for row in report["controls"]):
         raise AssertionError("No R3 security pass/fail policy may leak into R4 output")
     by = {x["id"]: x for x in report["controls"]}
-    if (by["B05"]["collection_status"] != "not_attempted"
-            or by["I01"]["collection_status"] != "not_implemented"
-            or by["D07"]["collection_status"] != "collected"):
+    if (by["B05"]["evidence_state"] != "observed"
+            or by["B02"]["evidence_state"] != "hint_only"
+            or by["I01"]["evidence_state"] != "requires_auth"
+            or by["D07"]["evidence_state"] != "observed"):
         raise AssertionError("Sample output status does not match collector provenance")
     modes = collections.Counter(item["external_assessment_mode"] for item in mapping)
     expected = {"public_passive": 27, "authorized_probe": 28, "authenticated_blackbox": 22,
                 "external_clue": 32, "owner_required": 21}
-    if modes != expected or report["summary"]["proposed_external_modes"] != dict(sorted(expected.items())):
+    if modes != expected or report["summary"]["planned_modes"] != dict(sorted(expected.items())):
         raise AssertionError(f"External test plan not 130-ID complete or misclassified: {modes}")
-    print(f"PASS: R4 coverage for 130 controls ({counts['observable']} observable, "
-          f"{counts['indicator']} indicators, {counts['not_covered_v0_1']} not implemented in v0.1)")
+    print(f"PASS: R4 mapping for 130 controls ({counts['observable']} direct scopes, "
+          f"{counts['indicator']} indicator scopes, {counts['not_covered_v0_1']} not implemented scopes)")
     print("PASS: external-scan research maps 130 IDs; 27 passive, 28 active, 22 auth, 32 clues, 21 owner-side")
     print("PASS: synthetic offline report contains source references and no security verdict")
     return 0

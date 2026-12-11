@@ -22,6 +22,14 @@ def main() -> int:
                     help="Confirm permission for the small number of HTTP/DNS/TLS requests")
     ap.add_argument("--include-http-redirect", action="store_true",
                     help="Optionally send one no-cookie plain HTTP GET / to observe redirect, without following")
+    ap.add_argument("--allow-same-registrable-redirect", action="store_true",
+                     help="With --include-http-redirect, observe one HTTPS canonical www/non-www target after fresh DNS validation")
+    ap.add_argument("--crawl-pages", type=int, default=0,
+                    help="Opt in to bounded same-host HTTPS public-link crawl (0-20; default 0)")
+    ap.add_argument("--collect-static-assets", action="store_true",
+                    help="Opt in to bounded same-host script/stylesheet metadata acquisition; source is discarded")
+    ap.add_argument("--asset-bytes", type=int, default=128 * 1024,
+                    help="Maximum bytes read per opt-in static asset (1024-131072)")
     ap.add_argument("--timeout", type=float, default=5.0)
     ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT,
                     help="Private output under repository results/ (gitignored)")
@@ -44,13 +52,17 @@ def main() -> int:
     try:
         report = collect_public(args.target,
                                 include_http_redirect=args.include_http_redirect,
-                                timeout=args.timeout)
+                                timeout=args.timeout,
+                                crawl_pages=args.crawl_pages,
+                                collect_static_assets=args.collect_static_assets,
+                                asset_bytes=args.asset_bytes,
+                                allow_same_registrable_redirect=args.allow_same_registrable_redirect)
     except (PublicTargetError, ValueError) as exc:
         ap.error(str(exc))
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(report_json(report), encoding="utf-8")
     print(f"Saved public observations: {dest}")
-    print("Collection status counts:", report["summary"]["collection_status"])
+    print("Evidence state counts:", report["summary"]["evidence_states"])
     print("No vulnerability, safety, compliance or ASVS PASS/FAIL evaluation was performed.")
     return 0
 
