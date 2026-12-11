@@ -1,0 +1,189 @@
+{
+  "schema_version": "0.1",
+  "status": "candidate-extension",
+  "note": "13 proposed owner-side governance outcomes; not an approved catalog revision. Preserve existing IDs and independently review overlap before promotion. Evidence is owner-supplied or synthetic, not active testing.",
+  "controls": [
+    {
+      "id": "A07",
+      "category": "Governance",
+      "requirement": "Document risk assessment, residual risks and accountable release approval before material launches",
+      "priority": "P1",
+      "candidate_sources": [
+        "MOZ",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; material launches and changes",
+      "evidence_requirements": "Approved risk record and release decision, with unresolved exceptions assigned to owners",
+      "acceptance_criteria": "Documented approval and disposition of material risks; no unsupported signoff"
+    },
+    {
+      "id": "A08",
+      "category": "Governance",
+      "requirement": "Define applicable security, privacy and contractual obligations",
+      "priority": "P1",
+      "candidate_sources": [
+        "MOZ",
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; obligations depend on jurisdiction, data and service model",
+      "evidence_requirements": "Owner-approved obligations register",
+      "acceptance_criteria": "Applicable obligations identified and assigned; applicability uncertainty documented"
+    },
+    {
+      "id": "A09",
+      "category": "Governance",
+      "requirement": "Review security assurance and data handling responsibilities of service providers",
+      "priority": "P1",
+      "candidate_sources": [
+        "AUS",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "Where hosting, managed services or subprocessors are used",
+      "evidence_requirements": "Supplier responsibility matrix, relevant contractual commitments and assurance records",
+      "acceptance_criteria": "Responsibilities, data location constraints and material assurance gaps documented"
+    },
+    {
+      "id": "A10",
+      "category": "Governance",
+      "requirement": "Provide security awareness and role-specific training",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; personnel with operational, development or publishing responsibilities",
+      "evidence_requirements": "Training policy and completion records",
+      "acceptance_criteria": "Relevant personnel receive appropriate recurring training"
+    },
+    {
+      "id": "B08",
+      "category": "Domain and DNS",
+      "requirement": "Maintain ownership continuity and renewal responsibility for critical domain and certificate assets",
+      "priority": "P1",
+      "candidate_sources": [
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles",
+      "evidence_requirements": "Asset lifecycle records and named owners",
+      "acceptance_criteria": "Renewal responsibilities and continuity arrangements are documented"
+    },
+    {
+      "id": "J08",
+      "category": "Authorization",
+      "requirement": "Periodically recertify account entitlements and delegated privileges",
+      "priority": "P1",
+      "candidate_sources": [
+        "AUS",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "Where accounts or delegated privileges exist",
+      "evidence_requirements": "Approved periodic entitlement review and remediation records",
+      "acceptance_criteria": "Unnecessary privileges identified and addressed; review overdue items reported"
+    },
+    {
+      "id": "M07",
+      "category": "Data and privacy",
+      "requirement": "Document key ownership and cryptographic asset lifecycle responsibilities",
+      "priority": "P1",
+      "candidate_sources": [
+        "ASVS"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "Where organization controls cryptographic assets; supplier evidence otherwise",
+      "evidence_requirements": "Owner-approved key governance policy and lifecycle inventory, without key material",
+      "acceptance_criteria": "Responsibilities and lifecycle management documented"
+    },
+    {
+      "id": "M08",
+      "category": "Data and privacy",
+      "requirement": "Maintain an incident process for previously disclosed sensitive information",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "Where confidential or personal data is handled",
+      "evidence_requirements": "Incident process and redacted remediation records if relevant",
+      "acceptance_criteria": "Disclosure response, ownership and remediation decisions documented"
+    },
+    {
+      "id": "N09",
+      "category": "Supply chain and deployment",
+      "requirement": "Define risk-based remediation timeframes and review exceptions",
+      "priority": "P1",
+      "candidate_sources": [
+        "ASVS",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; including managed-service obligations",
+      "evidence_requirements": "Remediation policy and exception register",
+      "acceptance_criteria": "Timeframes, exception ownership and expiry established"
+    },
+    {
+      "id": "O08",
+      "category": "Availability and recovery",
+      "requirement": "Define recovery objectives and assess resilience requirements for business-critical services",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; redundancy depends on service criticality",
+      "evidence_requirements": "Business impact record and approved recovery objectives",
+      "acceptance_criteria": "Recovery objectives and residual availability risks documented"
+    },
+    {
+      "id": "P10",
+      "category": "Security operations",
+      "requirement": "Perform periodic review of security and operational records with assigned escalation",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "MOZ"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; owner or service provider supplies evidence",
+      "evidence_requirements": "Review and escalation records",
+      "acceptance_criteria": "Reviews occur at defined intervals and material events have dispositions"
+    },
+    {
+      "id": "P11",
+      "category": "Security operations",
+      "requirement": "Identify incident notification obligations and escalation responsibilities",
+      "priority": "P1",
+      "candidate_sources": [
+        "AUS",
+        "CAN"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles; external notification depends on applicable obligations",
+      "evidence_requirements": "Incident response plan and responsibilities",
+      "acceptance_criteria": "Notification decision process and accountable contacts documented"
+    },
+    {
+      "id": "P12",
+      "category": "Security operations",
+      "requirement": "Review the currency of security policies and retire obsolete practices",
+      "priority": "P1",
+      "candidate_sources": [
+        "OSH",
+        "INL"
+      ],
+      "mapping_status": "candidate-governance-extension",
+      "applicability": "All profiles",
+      "evidence_requirements": "Policy revision record and exception register",
+      "acceptance_criteria": "Obsolete guidance assessed; retained exceptions have a rationale and owner"
+    }
+  ]
+}

@@ -7,6 +7,8 @@ Research-stage defensive assurance framework for corporate websites, CMS, member
 - [Draft control catalog](controls/catalog.json): 130 controls in 16 domains, preserving A01–P09 identifiers from the initial discussion.
 - [Method and roadmap](docs/method.md)
 - [Decision and gap log](research/decisions.md)
+- [R2 baseline scope and source disposition](research/r2-baseline-disposition.md)
+- [R2 governance extension (13 proposed controls)](controls/r2-governance-extension.json)
 - [Evidence import example](examples/evidence.json)
 
 ## Goal
