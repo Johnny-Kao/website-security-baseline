@@ -1,0 +1,59 @@
+"""Terminal entry point for R4 Public Mode, without any security scoring."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from .mapping import ROOT, load_mapping
+from .public import PublicTargetError, collect_public, report_json
+
+DEFAULT_OUTPUT = ROOT / "results" / "r4-public-observations.json"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        description="Collect bounded, public, unauthenticated metadata for a host you own or are authorized to assess."
+    )
+    ap.add_argument("--list-coverage", action="store_true", help="Show all 130 public-source mappings offline")
+    ap.add_argument("--target", help="Exactly one public domain or root https://domain (no path)")
+    ap.add_argument("--ack-authorized", action="store_true",
+                    help="Confirm permission for the small number of HTTP/DNS/TLS requests")
+    ap.add_argument("--include-http-redirect", action="store_true",
+                    help="Optionally send one no-cookie plain HTTP GET / to observe redirect, without following")
+    ap.add_argument("--timeout", type=float, default=5.0)
+    ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT,
+                    help="Private output under repository results/ (gitignored)")
+    args = ap.parse_args()
+
+    if args.list_coverage:
+        if args.target:
+            ap.error("--list-coverage cannot be combined with --target")
+        rows = load_mapping()
+        print(json.dumps({"scope": "Public Mode only", "count": len(rows), "controls": rows},
+                         ensure_ascii=False, indent=2))
+        return 0
+    if not args.target:
+        ap.error("Specify --target or --list-coverage")
+    if not args.ack_authorized:
+        ap.error("Explicit authorization is required: pass --ack-authorized for your own or permitted domain")
+    dest = args.output.expanduser().resolve()
+    if not dest.is_relative_to((ROOT / "results").resolve()):
+        ap.error("Reports can only be saved under the gitignored results/ directory")
+    try:
+        report = collect_public(args.target,
+                                include_http_redirect=args.include_http_redirect,
+                                timeout=args.timeout)
+    except (PublicTargetError, ValueError) as exc:
+        ap.error(str(exc))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(report_json(report), encoding="utf-8")
+    print(f"Saved public observations: {dest}")
+    print("Collection status counts:", report["summary"]["collection_status"])
+    print("No vulnerability, safety, compliance or ASVS PASS/FAIL evaluation was performed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

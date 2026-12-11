@@ -28,7 +28,8 @@ TASKS=[
     ("R3-rules-structure","tools/verify_r3_rules.py"),
     ("R3-semantic-regressions","tools/verify_r3_semantics.py"),
     ("R3-negative-controls","tools/test_r3_guards.py"),
-    ("R3-synthetic-tests","-m","unittest","discover","-s","tests","-q")
+    ("R4-public-coverage-and-output","tools/verify_r4_public.py"),
+    ("Offline-unittests-R3-R4","-m","unittest","discover","-s","tests","-q")
 ]
 
 

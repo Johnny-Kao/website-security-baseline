@@ -1,4 +1,4 @@
-name: Research integrity (R2 source / R3 rule contracts)
+name: Research integrity (R2 / R3 / R4 public collection)
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0; Node.js 24
         with:
           python-version: '3.12'
-      # No website scanning, credentials, outbound requests, or deployment.
+      # Offline contract/unit tests only: never scan websites or collect credentials.
       - name: Validate R2 source mapping and independent model audit
         run: |
           python tools/import_r2_secondary_review.py --check
@@ -37,4 +37,7 @@ jobs:
           python tools/verify_r3_rules.py
           python tools/verify_r3_semantics.py
           python tools/test_r3_guards.py
+      - name: Validate R4 Public Mode mapping and offline collectors
+        run: |
+          python tools/verify_r4_public.py
           python -m unittest discover -s tests -v

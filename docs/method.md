@@ -9,15 +9,15 @@ E: public observations; A: authorized application review; I: internal configurat
 P0/P1/P2 indicate proposed control priority, not finding severity. Report known severe risks independently from control coverage. A material unresolved P0 or blocking finding prevents unconditional acceptance. Report applicable controls, completed reviews, conformance among reviewed controls and unresolved controls separately; no universal safety percentage.
 
 ## Planned architecture
-Versioned control catalog -> validated local assessment configuration -> import authorized evidence and manual attestations -> deterministic evaluation -> redacted JSON and human-readable report. No arbitrary target scanning or shell commands from configuration. Credentials stay outside repository. Prefer an offline, fixture-tested reporting core; avoid automatically triggering active testing. Each evidence source is separately reviewed before adoption, with license, provenance, version, data-handling and scope constraints recorded. No network execution is included in this milestone.
+Versioned control catalog -> bounded owner-authorized public evidence collection -> private redacted observation report -> later independent security evaluation. R4 v0.1 performs only explicit operator-initiated, low-impact public requests; GitHub Actions remains entirely offline. No arbitrary target scanning, crawling, source execution or shell commands from configuration. Credentials and collected reports remain outside the public repository.
 
 ## Research stages
 - R0: verify and version source register; record retrieval dates and licenses.
 - R1: normalize draft controls; check IDs, deduplication and feature applicability.
 - R2: [current third-pass audit](../research/r2-third-pass-model-audit.md) of all official ASVS v5.0.0 source IDs using four independent model sessions, with 42 questioned associations explicitly resolved. Effective mapping: 277 conceptual links and 68 independently listed catalog gaps; a human second assessor and full formal equivalence signoff are NOT established. Source text hashes, 80 sections and official levels remain intact.
 - R3: [130 original WSB draft control acceptance rules](r3-acceptance.md) now specify applicability, independent pass and fail conditions and evidence expectations; 13 candidate extensions stay unpromoted. Generated rules and 12+ synthetic unit tests pass offline. First independent R3 reviewer signoff, target-specific evidence and a genuine authorized site assessment are still needed.
-- R4: design reporting and evidence import contracts; require redaction and scope metadata.
-- R5: review candidate evidence sources and owner-side tools; assess coverage and reliability using local fixtures.
+- R4: [Public Mode-only Python CLI](r4-public-collection.md). Collect bounded HTTP, TLS, DNS, security.txt and root HTML resource observations. All 130 original controls have an explicit public-source coverage mapping, including unsupported cases. **R4 does not calculate PASS/FAIL.**
+- R5: evaluate source reliability and build separate security-decision rules using R3 requirements; never treat an R4 observation or missing datum as a site verdict.
 - R6: validate reporting against synthetic cases and authorized internal assessment evidence; review false positives and false negatives.
 
 Exit criteria for each control: exact source pointer or explicit WSB extension, applicability, priority rationale, evidence requirements, acceptance criteria, limitations, remediation guidance, review date. Never mark complete by counting tools alone.

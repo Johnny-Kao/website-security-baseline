@@ -1,0 +1,2 @@
+# Optional public DNS record support for R4 (CAA / NS / MX / DS / DNSKEY)
+dnspython>=2.6,<3
