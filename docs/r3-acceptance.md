@@ -1,6 +1,6 @@
 # R3 — Control Acceptance Specification and Evidence Semantics
 
-Status: **130/130 individually articulated draft WSB acceptance rules; 13 candidate extensions separately tracked; zero live sites assessed.** An independent read-only model reviewed all 130 and reported 56 initial issues (10 BLOCKER, 45 MAJOR, 1 MINOR). Corrective drafts were applied; a second human acceptance signoff is not established. This is an owner-side baseline, not a translation of every OWASP ASVS clause or proof that a site is secure.
+Status: **130/130 individually articulated draft WSB acceptance rules; 13 candidate extensions separately tracked; zero live sites assessed.** An independent read-only model reviewed all 130, originally reported 56 issues (10 BLOCKER, 45 MAJOR, 1 MINOR). Follow-up read-only model reviews now report 55 FIXED and one REJECTED concern (N03 planning versus patching), none pending. A second human signoff remains unestablished. This is an owner-side baseline, not an ASVS certification or proof that any site is secure.
 
 ## 1. Catalog and scope
 

@@ -29,6 +29,7 @@ jobs:
         run: |
           python tools/import_r3_secondary_review.py --check
           python tools/import_r3_postfix_review.py --check
+          python tools/verify_r3_review_closeout.py --check
           python tools/build_r3_rules.py --check
           python tools/build_r3_candidates.py --check
           python tools/verify_r3_rules.py

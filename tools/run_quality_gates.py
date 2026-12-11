@@ -23,6 +23,7 @@ TASKS=[
     ("R3-rules-current","tools/build_r3_rules.py","--check"),
     ("R3-model-review-coverage","tools/import_r3_secondary_review.py","--check"),
     ("R3-postfix-review-coverage","tools/import_r3_postfix_review.py","--check"),
+    ("R3-final-review-adjudication","tools/verify_r3_review_closeout.py","--check"),
     ("R3-candidates-current","tools/build_r3_candidates.py","--check"),
     ("R3-rules-structure","tools/verify_r3_rules.py"),
     ("R3-semantic-regressions","tools/verify_r3_semantics.py"),

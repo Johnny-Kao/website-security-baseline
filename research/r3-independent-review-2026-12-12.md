@@ -53,7 +53,7 @@ Rules J07 and L06 are explicitly tagged `WSB_derived` with their original resear
 - [R3 negative QA](../tools/test_r3_guards.py) deliberately corrupts seven temporary-copy control outputs and confirms tests reject them.
 - [R3 synthetic unittest suite](../tests/test_r3_rules.py) covers 17 offline scenarios, including future-dated evidence, stale evidence, string `"false"` misuse, cross-asset/release claims, risk acceptance, exact result vocabulary and no uncontrolled N/A.
 - [Offline evaluator](../tools/r3_evaluate.py) reads authorized/synthetic evidence metadata but **does not validate the truth of attached findings**. Unassessed controls remain UNKNOWN and output must be written only under gitignored `results/`.
-- [One-command research QC](../tools/run_quality_gates.py) performs 13 fixed offline integrity checks. CI workflow [research-integrity.yml](../.github/workflows/research-integrity.yml) does the same without scanning any site.
+- [One-command research QC](../tools/run_quality_gates.py) performs 14 fixed offline integrity checks. CI workflow [research-integrity.yml](../.github/workflows/research-integrity.yml) does the same without scanning any site.
 
 Commands:
 
@@ -67,9 +67,13 @@ The synthetic fixture is **not a site result**. Its six statuses illustrate the 
 ## Remaining independent assurance boundaries
 
 1. The corrected control text has passed structural and sampled semantic guards, but all 130 requirements have not been signed by an independent **human** domain reviewer.
-2. An additional targeted independent model review of the five revisions found four FIXED and one PARTIAL (I08/AAL1 missing numeric bound). I08 was then updated to the explicit proposed 30-day/24-hour AAL1 profile; that last change must be assessed independently and must not be assumed resolved solely from a locally green test.
+2. An additional targeted independent model review of five revised requirements found four FIXED and one PARTIAL (I08/AAL1 bound). After applying a documented proposed 30-day overall / 24-hour inactivity AAL1 profile, a final independent read-only model review marked I08 FIXED. The [56-issue closeout ledger](r3-review-closeout.json) confirms 55 FIXED and one reasoned rejection (N03). None of these constitutes second-human signoff or actual site verification.
 3. There is **no authorized real target** or external/internal evidence. No site PASS, vulnerability count, CVSS rating or safety claim can be made.
 4. The ASVS source-mapping research has 277 conceptual relations, 68 explicit source-to-WSB gaps and many broader non-equivalent mappings. WSB is not an ASVS certification substitute.
 5. R3 is a reproducible **draft rule/evidence contract**; R4/R5 tooling and first real authorized pilot have not yet been validated.
 
-Do not promote this R3 draft into an unconditional production-grade security assurance engine solely on the basis of the offline CI green check.
+Do not promote this R3 draft into an unconditional production-grade security assurance engine solely on the basis of the **local** offline QC green check.
+
+### GitHub Actions infrastructure blocker
+
+GitHub Actions run [48863178206](https://github.com/Johnny-Kao/website-security-baseline/actions/runs/48863178206) for commit `60d74c8` did not start a runner (0 execution steps). The GitHub Check Run annotation states that recent account payments failed or the Actions spending limit needs increasing. This is **billing/infrastructure blocked before test execution**, not a verified code failure. Local Python QC passed; the owner must resolve the GitHub Billing & plans restriction before hosted CI can supply an independent runner execution record.
