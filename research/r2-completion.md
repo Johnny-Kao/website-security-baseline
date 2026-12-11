@@ -1,5 +1,7 @@
 # R2 Closure — Source Traceability and Scope Disposition
 
+> **Superseded gate interpretation (audit 2026-12-12):** This document records a valid *structural* traceability PASS, not completion of the user-requested source-by-source semantic reconciliation. An [independent review](r2-independent-review-2026-12-12.md) found at least nine incorrect ASVS-to-WSB links. Full R2 sign-off is **BLOCKED** until those mapping errors and unresolved clause-level decisions are reviewed. Preserve the historical records below for traceability.
+
 **Review date:** 2026-12-12 JST
 
 **Gate:** R2 source-accounting and scope-disposition **PASS**; independent requirement equivalence and actual security controls **NOT VERIFIED**.
