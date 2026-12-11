@@ -53,6 +53,11 @@ class TestR3Acceptance(unittest.TestCase):
         case["evidence"][0]["evidence_current"]=False
         self.assertEqual(state(evaluate(case,RULES),"D03")["status"],"UNKNOWN")
 
+    def test_string_false_evidence_freshness_never_truthy_pass(self):
+        case=copy.deepcopy(BASE)
+        case["evidence"][0]["evidence_current"]="false"
+        self.assertEqual(state(evaluate(case,RULES),"D03")["status"],"UNKNOWN")
+
     def test_future_or_malformed_observation_not_pass(self):
         for invalid in ("2027-01-01","not-a-date"):
             with self.subTest(invalid=invalid):
@@ -68,6 +73,16 @@ class TestR3Acceptance(unittest.TestCase):
         case["evidence"].append(negative)
         self.assertEqual(state(evaluate(case,RULES),"D03")["status"],"FAIL")
 
+    def test_accepted_exception_cannot_make_technical_pass(self):
+        case=copy.deepcopy(BASE)
+        item=copy.deepcopy(case["evidence"][0])
+        item["artifact_id"]="synthetic-risk-acceptance"
+        item["finding"]="accepted_exception"
+        case["evidence"].append(item)
+        entry=state(evaluate(case,RULES),"D03")
+        self.assertEqual(entry["status"],"PARTIAL")
+        self.assertEqual(entry["accepted_risk_records"],1)
+
     def test_negative_scan_does_not_prove_absence(self):
         case=copy.deepcopy(BASE)
         self.assertEqual(state(evaluate(case,RULES),"G01")["status"],"PARTIAL")
@@ -81,6 +96,12 @@ class TestR3Acceptance(unittest.TestCase):
         feature=next(x for x in case["evidence"] if x["control_id"]=="J04")
         feature.pop("owner_approved")
         self.assertEqual(state(evaluate(case,RULES),"J04")["status"],"PARTIAL")
+
+    def test_string_false_owner_approval_never_becomes_na(self):
+        case=copy.deepcopy(BASE)
+        item=next(x for x in case["evidence"] if x["control_id"]=="J04")
+        item["owner_approved"]="false"
+        self.assertNotEqual(state(evaluate(case,RULES),"J04")["status"],"N/A")
 
     def test_no_na_for_essential_all_site_rule(self):
         case=copy.deepcopy(BASE)
@@ -96,6 +117,15 @@ class TestR3Acceptance(unittest.TestCase):
         case["evidence"].append({"control_id":"Z999"})
         with self.assertRaises(ValueError):
             evaluate(case,RULES)
+
+    def test_unrecognized_result_or_unsafe_artifact(self):
+        case=copy.deepcopy(BASE)
+        case["evidence"][0]["finding"]="auto_green_from_tool"
+        with self.assertRaises(ValueError):
+            evaluate(case,RULES)
+        case=copy.deepcopy(BASE)
+        case["evidence"][0]["artifact_id"]="secret/example"
+        self.assertEqual(state(evaluate(case,RULES),"D03")["status"],"UNKNOWN")
 
     def test_no_unscoped_report(self):
         case=copy.deepcopy(BASE)

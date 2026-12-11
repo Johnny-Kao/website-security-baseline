@@ -50,6 +50,14 @@ def main():
         test_mutation(repo,catalog,
                       lambda p:alter_json(p,lambda d:d["rules"][0].update(source_pointers={"ASVS":["fake"]})),
                       "verify_r3_rules.py")
+        test_mutation(repo,catalog,
+                      lambda p:alter_json(p,lambda d:next(x for x in d["rules"] if x["id"]=="C06").update(
+                          pass_condition="Formally accepted nondeployment of WAF is an automatic PASS")),
+                      "verify_r3_semantics.py")
+        test_mutation(repo,catalog,
+                      lambda p:alter_json(p,lambda d:next(x for x in d["rules"] if x["id"]=="J07").update(
+                          source_basis={"kind":"unverified_ASVS_compliance"})),
+                      "verify_r3_rules.py")
         test_mutation(repo,proposed,
                       lambda p:alter_json(p,lambda d:next(x for x in d["rules"] if x["id"]=="B08").update(scored=True)),
                       "verify_r3_rules.py")
@@ -57,7 +65,7 @@ def main():
                       lambda p:p.write_text(p.read_text(encoding="utf-8").replace("A01|all scoped sites|","A01|all scoped sites altered|",1),
                                           encoding="utf-8"),
                       "build_r3_rules.py","--check")
-    print("PASS: five R3 negative guard cases; original repository unchanged")
+    print("PASS: seven R3 negative guard cases; original repository unchanged")
 
 
 if __name__=="__main__":

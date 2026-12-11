@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-WSB-benchmark-not-universal-standard",
+  "reviewed_on": "2026-12-12",
+  "notes": "Evidence thresholds for R3 draft identity controls. NIST reauthentication 24h/1h at AAL2 are SHOULD recommendations adopted as WSB proposed baseline. This is NOT a claim that NIST universally requires these times for all sites. Exception is separate non-PASS owner risk acceptance. Confirm applied assurance roles and supplier responsibilities before target evaluation.",
+  "sources": [
+    {
+      "ref": "NIST SP 800-63B-4 § AAL2/AAL3",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/aal/",
+      "version": "2025-07"
+    },
+    {
+      "ref": "OWASP Password Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "version": "checked 2026-12-12"
+    }
+  ],
+  "controls": {
+    "I01": {
+      "baseline": "administrator-AAL2",
+      "minimum_auth_factors": 2,
+      "allowed": {
+        "phishing_resistant": [
+          "FIDO2/WebAuthn platform or security key"
+        ],
+        "other_separate_factors": [
+          "password plus authenticator-app TOTP",
+          "password plus permitted physical OTP device"
+        ]
+      },
+      "require_phishing_resistant_option": true,
+      "exclude": [
+        "email OTP alone",
+        "email delivery as independent factor",
+        "password plus another knowledge-only question",
+        "uncontrolled recovery bypass"
+      ],
+      "explicit_evidence": [
+        "effective administrative route and IdP inventory",
+        "factor enforcement and recovery policy",
+        "phishing-resistant option configuration",
+        "emergency accounts and bypass review"
+      ],
+      "statement": "WSB adopts NIST AAL2 for privileged admin authentication; stronger requirements may apply to higher-risk systems."
+    },
+    "I03": {
+      "baseline": "OWASP-Password-Storage-2026-12",
+      "salt": "unique per verifier",
+      "acceptable_algorithms": [
+        {
+          "algorithm": "Argon2id",
+          "m_kib_min": 19456,
+          "t_min": 2,
+          "p": 1,
+          "policy": "preferred OWASP example"
+        },
+        {
+          "algorithm": "scrypt",
+          "N_min": 131072,
+          "r_min": 8,
+          "p": 1,
+          "policy": "fallback if Argon2id unavailable"
+        },
+        {
+          "algorithm": "bcrypt",
+          "work_factor_min": 10,
+          "policy": "legacy only; consider 72-byte limit"
+        },
+        {
+          "algorithm": "PBKDF2-HMAC-SHA-256",
+          "iterations_min": 600000,
+          "policy": "FIPS-requiring environments"
+        }
+      ],
+      "unacceptable": [
+        "plaintext",
+        "fast hash SHA-256 alone",
+        "unsalted fast hash"
+      ],
+      "notes": "OWASP also lists alternate Argon2id parameter combinations; this benchmark uses the simple 19 MiB/t2/p1 reference. Must benchmark and plan upgrades."
+    },
+    "I08": {
+      "baseline": "NIST-63B4-session-v1",
+      "classes": [
+        {
+          "class": "AAL1",
+          "overall_reauthentication_max_minutes": 43200,
+          "inactivity_max_minutes": 1440,
+          "strength": "NIST SHOULD overall <=30 days; 24-hour inactivity cap is an additional proposed WSB requirement, not NIST AAL1 mandate"
+        },
+        {
+          "class": "AAL2",
+          "overall_reauthentication_max_minutes": 1440,
+          "inactivity_max_minutes": 60,
+          "strength": "NIST SHOULD; proposed WSB cap"
+        },
+        {
+          "class": "AAL3",
+          "overall_reauthentication_max_minutes": 720,
+          "inactivity_max_minutes": 15,
+          "strength": "NIST SHALL overall <=12h and SHOULD idle <=15min"
+        }
+      ],
+      "aal1": "Proposed WSB baseline: overall <=30 days and idle <=24 hours. NIST AAL1 recommends overall <=30 days and does NOT generally require an inactivity timeout. WSB adds the 24-hour bound as an independent policy choice; stronger values may be required by risk class.",
+      "enforcement": "trusted server/IdP or relying party session controls",
+      "target_applicability": "AAL1, AAL2 and AAL3 sessions identified by actual authentication assurance and risk classification; anonymous sessions and other non-AAL tokens require separately defined policy and scope review."
+    }
+  }
+}

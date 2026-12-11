@@ -1,0 +1,189 @@
+{
+  "batch": "a-h",
+  "issues_reviewed": 29,
+  "issues": [
+    {
+      "id": "A04",
+      "verdict": "FIXED",
+      "reason": "FAIL now covers any processing service missing classification, CIA/impact ratings, or threat priority regardless of signed risk exceptions."
+    },
+    {
+      "id": "B02",
+      "verdict": "FIXED",
+      "reason": "PASS and FAIL now explicitly require registrant, accountable owner, expiry date, and tested operational renewal alert."
+    },
+    {
+      "id": "B05",
+      "verdict": "FIXED",
+      "reason": "Policy-required hostnames without valid CAA now fail, with hostname, issuer-policy, DNS inventory, and certificate evidence required."
+    },
+    {
+      "id": "C02",
+      "verdict": "FIXED",
+      "reason": "Effective ingress and egress rules across public and internal/lateral boundaries must match documented source, destination, port, protocol, and role combinations."
+    },
+    {
+      "id": "C03",
+      "verdict": "FIXED",
+      "reason": "Database access by either an unapproved identity or unauthorized network is now explicitly a FAIL."
+    },
+    {
+      "id": "C04",
+      "verdict": "FIXED",
+      "reason": "Management access by unauthorized identities or from disallowed locations without an equivalent barrier now fails; inventory and negative-test evidence are required."
+    },
+    {
+      "id": "C05",
+      "verdict": "FIXED",
+      "reason": "Frontend runtime database-administration or infrastructure privilege beyond the approved least-privilege matrix fails regardless of documentation."
+    },
+    {
+      "id": "C06",
+      "verdict": "FIXED",
+      "reason": "Required edge enforcement must be deployed, effective, monitored, and validated; a risk deferral is expressly non-PASS."
+    },
+    {
+      "id": "C07",
+      "verdict": "FIXED",
+      "reason": "The rule now requires quantified capacity and response thresholds plus a current exercise meeting recovery objectives; accepted residual risk cannot create PASS."
+    },
+    {
+      "id": "C08",
+      "verdict": "FIXED",
+      "reason": "Applicability is limited to active dual-stack services, and the rule requires paired policy evidence plus documented single-stack absence evidence where relevant."
+    },
+    {
+      "id": "D01",
+      "verdict": "FIXED",
+      "reason": "Every public web/API endpoint must use HTTPS or be disabled; browser HTTP entrypoints are limited to redirect-only behavior with no sensitive content."
+    },
+    {
+      "id": "D02",
+      "verdict": "FIXED",
+      "reason": "Browser HTTP must immediately redirect without content, while API/service plaintext HTTP must be disabled; contrary behavior explicitly fails."
+    },
+    {
+      "id": "D05",
+      "verdict": "FIXED",
+      "reason": "A version-pinned cryptographic baseline with explicit allowed and prohibited TLS versions is required, and prohibited-version negotiation fails regardless of deferral."
+    },
+    {
+      "id": "D06",
+      "verdict": "FIXED",
+      "reason": "The rule requires a pinned cryptographic profile covering suites, exchanges, key lengths, signatures, and server preferences; forbidden negotiation fails."
+    },
+    {
+      "id": "D08",
+      "verdict": "FIXED",
+      "reason": "PASS requires secure subresource URLs for every in-scope HTTPS page and reachable state; passive mixed resources are included in FAIL and exceptions are non-PASS."
+    },
+    {
+      "id": "E01",
+      "verdict": "FIXED",
+      "reason": "A route-specific pinned CSP allowlist and prohibited-directive matrix are required; undeclared executable sources and unsafe directives fail."
+    },
+    {
+      "id": "E03",
+      "verdict": "FIXED",
+      "reason": "Missing nosniff on a resource category requiring it now fails without needing an exploitability demonstration."
+    },
+    {
+      "id": "E07",
+      "verdict": "FIXED",
+      "reason": "PASS requires matching content type and charset across the complete registered response inventory; unreviewed response classes remain PARTIAL."
+    },
+    {
+      "id": "E09",
+      "verdict": "FIXED",
+      "reason": "Disallowed identifying headers now fail, while an accepted disclosure is explicitly a separate non-PASS exception and evidence requires a version-pinned forbidden-header policy."
+    },
+    {
+      "id": "F03",
+      "verdict": "FIXED",
+      "reason": "Artifact protection now covers listing, retrieval, modification, and restore access for every identity outside the effective authorization matrix."
+    },
+    {
+      "id": "F05",
+      "verdict": "FIXED",
+      "reason": "Unapproved access to any in-scope production debug, test, or diagnostic route fails regardless of immediate sensitive content."
+    },
+    {
+      "id": "G02",
+      "verdict": "FIXED",
+      "reason": "The no-phishing conclusion is bounded to named, dated sources, actual host inventory, a documented lookback interval, and accountable triage."
+    },
+    {
+      "id": "G05",
+      "verdict": "FIXED",
+      "reason": "Any confirmed production content change without an approved publisher identity or authorized change record fails even if detected or triaged."
+    },
+    {
+      "id": "G06",
+      "verdict": "FIXED",
+      "reason": "The no-SEO-spam conclusion is bounded to named, dated search/content sources, scoped page inventory, explicit lookback, and triage records."
+    },
+    {
+      "id": "H01",
+      "verdict": "FIXED",
+      "reason": "Every underlying OS must have current vendor support or scoped supplier lifecycle evidence; accepted unsupported systems are expressly non-PASS."
+    },
+    {
+      "id": "H02",
+      "verdict": "FIXED",
+      "reason": "Applicable runtime/framework fixes must meet a pinned remediation SLA, and overdue flaws fail despite accepted deferrals."
+    },
+    {
+      "id": "H03",
+      "verdict": "FIXED",
+      "reason": "Unsupported CMS core or overdue applicable security updates fail even where an exception or workaround exists."
+    },
+    {
+      "id": "H04",
+      "verdict": "FIXED",
+      "reason": "Enabled unsupported, vulnerable, or overdue extensions/themes fail even under an accepted risk exception."
+    },
+    {
+      "id": "H08",
+      "verdict": "FIXED",
+      "reason": "Production/nonproduction boundaries now explicitly cover data, secrets, IAM, deployment identities, network paths, compute, storage, and release pipelines, with cross-boundary violations failing."
+    }
+  ],
+  "counts": {
+    "FIXED": 29,
+    "PARTIAL": 0,
+    "OPEN": 0,
+    "REJECTED": 0
+  },
+  "coverage_ids": [
+    "A04",
+    "B02",
+    "B05",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "D01",
+    "D02",
+    "D05",
+    "D06",
+    "D08",
+    "E01",
+    "E03",
+    "E07",
+    "E09",
+    "F03",
+    "F05",
+    "G02",
+    "G05",
+    "G06",
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H08"
+  ],
+  "limitations": "Read-only desk review of all 29 original findings, the current R3 rules, current R3 acceptance documentation, and catalog requirement names. No site, deployment, evidence artifact, or live-control assessment was performed; the rules remain draft criteria rather than proof of technical compliance."
+}

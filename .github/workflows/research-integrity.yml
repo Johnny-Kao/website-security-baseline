@@ -1,0 +1,37 @@
+name: Research integrity (R2 source / R3 rule contracts)
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-contracts:
+    name: Offline source and acceptance-rule QC
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      # No website scanning, credentials, outbound requests, or deployment.
+      - name: Validate R2 source mapping and independent model audit
+        run: |
+          python tools/import_r2_secondary_review.py --check
+          python tools/rebuild_r2_semantics.py --check
+          python tools/verify_r2.py
+          python tools/verify_r2_semantics.py
+          python tools/test_r2_guards.py
+      - name: Validate R3 draft acceptance and synthetic results
+        run: |
+          python tools/import_r3_secondary_review.py --check
+          python tools/import_r3_postfix_review.py --check
+          python tools/build_r3_rules.py --check
+          python tools/build_r3_candidates.py --check
+          python tools/verify_r3_rules.py
+          python tools/verify_r3_semantics.py
+          python tools/test_r3_guards.py
+          python -m unittest discover -s tests -v

@@ -1,6 +1,6 @@
 # R3 — Control Acceptance Specification and Evidence Semantics
 
-Status: **130/130 independently articulated draft WSB acceptance rules; 13 candidate extensions separately tracked; zero live sites assessed.** This specification is an independent owner-side baseline, not a translation of every OWASP ASVS clause and not proof that a site is secure.
+Status: **130/130 individually articulated draft WSB acceptance rules; 13 candidate extensions separately tracked; zero live sites assessed.** An independent read-only model reviewed all 130 and reported 56 initial issues (10 BLOCKER, 45 MAJOR, 1 MINOR). Corrective drafts were applied; a second human acceptance signoff is not established. This is an owner-side baseline, not a translation of every OWASP ASVS clause or proof that a site is secure.
 
 ## 1. Catalog and scope
 
@@ -10,9 +10,11 @@ The canonical WSB catalog retains 130 numbered IDs in 16 domains. The [per-contr
 - concrete **FAIL observation** that could refute the PASS;
 - required evidence, permitted evidence source classes, and intended collection mode;
 - a review restriction, evidence freshness qualifier and N/A safeguard;
-- source pointers, original priority, and `draft_requires_independent_acceptance_review`.
+- source pointers (or an explicit `WSB_derived` origin), original priority, `verification_level` and `draft_requires_independent_acceptance_review`.
 
 The [candidate extension rules](../controls/r3-candidate-rules.json) contain all 13 R2 proposed controls. **B08 duplicates B02** and is marked `merge_into_existing_control`, not a distinct score. The remaining 12 are only candidates, not promoted. R3 draft totals are therefore **130 existing + 12 nonduplicative candidate enhancements**. *Do not describe this as 142 verified security controls.*
+
+For identity-related control rules I01/I03/I08, the versioned [proposed WSB authentication benchmark](../controls/r3-auth-benchmark-v1.json) fixes the scope and numeric boundaries. Its AAL1 24-hour inactivity cap is a WSB addition beyond NIST SP 800-63B-4; do not misstate it as a NIST SHALL. Actual provider evidence and assurance classification remain mandatory.
 
 ## 2. Evidence classes and ownership
 
@@ -36,7 +38,7 @@ For **each applicable control**, the evaluation system must distinguish:
 - **NOT_TESTED:** the control was explicitly scheduled but no valid test/review was performed. Distinguish from UNKNOWN when the reason is missing ownership or unclear scope.
 - **N/A:** an owner documents **with evidence** that the relevant technical feature/role is not present, with approval and an expiration/recheck trigger. Never infer N/A from a public homepage lacking login; its CMS management backend may still have authentication.
 
-A *conceptual ASVS-to-WSB association* and 30 *ASVS source gaps* never produce any site outcome. If ASVS conformance is separately requested, maintain 345 original ASVS IDs, three cumulative levels, independently verified requirements and per-clause evidence.
+A *conceptual ASVS-to-WSB association* and 68 *ASVS source gaps* never produce any site outcome. If ASVS conformance is separately requested, maintain 345 original ASVS IDs, three cumulative levels, independently verified requirements and per-clause evidence.
 
 ## 4. Priority, blocking and denominators
 
@@ -47,7 +49,7 @@ At minimum any report has three denominators:
 2. **Evidence coverage:** controls with sufficient reviewed evidence / applicable controls, with unknown and not-tested shown separately.
 3. **Result:** PASS, FAIL, PARTIAL, UNKNOWN, NOT_TESTED, N/A per control and unremediated material findings, without one universal "security percentage".
 
-Risk acceptance must record owner, affected assets, time bound, reason and compensating control if appropriate. A signed exception is not evidence that a failing technical control passes.
+Risk acceptance must record owner, affected assets, time bound, reason and compensating control if appropriate. A signed exception is not evidence that a failing technical control passes. The offline evidence summarizer reports accepted exceptions as non-PASS and labels any favorable result as **reviewer attested only, not machine-verified**.
 
 ## 5. Freshness and false assurance
 
@@ -67,6 +69,9 @@ From repo root:
 python3 tools/build_r3_rules.py --check
 python3 tools/build_r3_candidates.py --check
 python3 tools/verify_r3_rules.py
+python3 tools/verify_r3_semantics.py
+python3 tools/test_r3_guards.py
+python3 -m unittest discover -s tests -v
 ```
 
 `r3-acceptance-*.tsv` contains independently written criterion text per original control. The generated JSON should **never** be hand-edited. Future evidence adapters operate on imported/authorized data only, without invoking arbitrary shell scripts or external network access based solely on user configuration.

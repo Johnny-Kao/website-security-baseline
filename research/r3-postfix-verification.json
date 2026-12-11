@@ -1,0 +1,479 @@
+{
+  "scope": "R3 56 originally flagged draft criteria",
+  "status": "postfix_second_model_review_not_human_acceptance",
+  "count": 56,
+  "by_postfix_verdict": {
+    "FIXED": 50,
+    "PARTIAL": 5,
+    "REJECTED": 1
+  },
+  "metadata_warnings": [],
+  "batches": [
+    {
+      "source_file": "research/r3-secondary/raw/wsb-r3-postfix-a-h.json",
+      "issues_reviewed": 29,
+      "recomputed": {
+        "FIXED": 29
+      }
+    },
+    {
+      "source_file": "research/r3-secondary/raw/wsb-r3-postfix-i-p.json",
+      "issues_reviewed": 27,
+      "recomputed": {
+        "FIXED": 21,
+        "PARTIAL": 5,
+        "REJECTED": 1
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "A04",
+      "original_severity": "MAJOR",
+      "original_concern": "fail_condition permits an \"approved risk decision\" in place of data classification, so an unclassified sensitive system can avoid FAIL despite the original classification requirement.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "FAIL now covers any processing service missing classification, CIA/impact ratings, or threat priority regardless of signed risk exceptions.",
+      "human_signoff": false
+    },
+    {
+      "id": "B02",
+      "original_severity": "MAJOR",
+      "original_concern": "pass_condition requires a renewal alert before the deadline, but fail_condition detects only an actual expiry without owner or notification. A missing or disabled alert can therefore evade FAIL until too late.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "PASS and FAIL now explicitly require registrant, accountable owner, expiry date, and tested operational renewal alert.",
+      "human_signoff": false
+    },
+    {
+      "id": "B05",
+      "original_severity": "MAJOR",
+      "original_concern": "When organizational policy requires CAA, an absent or malformed CAA record is not a stated FAIL condition.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Policy-required hostnames without valid CAA now fail, with hostname, issuer-policy, DNS inventory, and certificate evidence required.",
+      "human_signoff": false
+    },
+    {
+      "id": "C02",
+      "original_severity": "MAJOR",
+      "original_concern": "fail_condition covers only unintended public sensitive-service ingress, while pass_condition also requires least-privilege egress, internal paths, ports, and roles. Overbroad egress or lateral rules can avoid FAIL.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Effective ingress and egress rules across public and internal/lateral boundaries must match documented source, destination, port, protocol, and role combinations.",
+      "human_signoff": false
+    },
+    {
+      "id": "C03",
+      "original_severity": "MAJOR",
+      "original_concern": "fail_condition tests unauthorized networks only, not unapproved identities from an approved network; this does not fully verify the stated identity-and-network restriction.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Database access by either an unapproved identity or unauthorized network is now explicitly a FAIL.",
+      "human_signoff": false
+    },
+    {
+      "id": "C04",
+      "original_severity": "MAJOR",
+      "original_concern": "An authenticated but insufficiently privileged user, or an unrestricted public management interface, may violate pass_condition without matching the unauthenticated-only FAIL observation.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Management access by unauthorized identities or from disallowed locations without an equivalent barrier now fails; inventory and negative-test evidence are required.",
+      "human_signoff": false
+    },
+    {
+      "id": "C05",
+      "original_severity": "MAJOR",
+      "original_concern": "fail_condition only fails an unrestricted frontend-to-database privilege when it is \"undocumented\"; a documented but excessive privilege can evade failure.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Frontend runtime database-administration or infrastructure privilege beyond the approved least-privilege matrix fails regardless of documentation.",
+      "human_signoff": false
+    },
+    {
+      "id": "C06",
+      "original_severity": "BLOCKER",
+      "original_concern": "pass_condition treats \"formally accepted nondeployment\" of a required edge/WAF control as PASS, conflating accepted risk with technical compliance.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Required edge enforcement must be deployed, effective, monitored, and validated; a risk deferral is expressly non-PASS.",
+      "human_signoff": false
+    },
+    {
+      "id": "C07",
+      "original_severity": "BLOCKER",
+      "original_concern": "fail_condition excludes services below \"accepted tolerance,\" allowing an accepted residual DDoS risk to be reported as PASS rather than separately excepted.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "The rule now requires quantified capacity and response thresholds plus a current exercise meeting recovery objectives; accepted residual risk cannot create PASS.",
+      "human_signoff": false
+    },
+    {
+      "id": "C08",
+      "original_severity": "MAJOR",
+      "original_concern": "applicability_question applies when either IP family is supported, while pass_condition requires equivalence across both active families. Single-stack systems are therefore applicable but cannot be objectively evaluated.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Applicability is limited to active dual-stack services, and the rule requires paired policy evidence plus documented single-stack absence evidence where relevant.",
+      "human_signoff": false
+    },
+    {
+      "id": "D01",
+      "original_severity": "BLOCKER",
+      "original_concern": "The original control requires HTTPS across in-scope services, but pass_condition and fail_condition cover only sensitive endpoints. A public in-scope endpoint accepting plaintext HTTP can pass.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Every public web/API endpoint must use HTTPS or be disabled; browser HTTP entrypoints are limited to redirect-only behavior with no sensitive content.",
+      "human_signoff": false
+    },
+    {
+      "id": "D02",
+      "original_severity": "BLOCKER",
+      "original_concern": "The original requirement is HTTP upgraded to HTTPS or disabled; the rule permits non-sensitive user-facing HTTP indefinitely and tests only sensitive exposure or unsafe redirects.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Browser HTTP must immediately redirect without content, while API/service plaintext HTTP must be disabled; contrary behavior explicitly fails.",
+      "human_signoff": false
+    },
+    {
+      "id": "D05",
+      "original_severity": "MAJOR",
+      "original_concern": "A locally approved but weak TLS policy can satisfy both the PASS and FAIL wording, making the requirement circular rather than an objective secure-protocol test.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "A version-pinned cryptographic baseline with explicit allowed and prohibited TLS versions is required, and prohibited-version negotiation fails regardless of deferral.",
+      "human_signoff": false
+    },
+    {
+      "id": "D06",
+      "original_severity": "MAJOR",
+      "original_concern": "The PASS/FAIL pair is circular around an organization-approved baseline and does not define objective prohibited algorithms, parameters, or server-preference requirements.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "The rule requires a pinned cryptographic profile covering suites, exchanges, key lengths, signatures, and server preferences; forbidden negotiation fails.",
+      "human_signoff": false
+    },
+    {
+      "id": "D08",
+      "original_severity": "MAJOR",
+      "original_concern": "The original control prohibits insecure mixed content, but fail_condition only covers executable mixed resources and pass_condition permits broad \"supported exceptions.\" Passive insecure resources can pass.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "PASS requires secure subresource URLs for every in-scope HTTPS page and reachable state; passive mixed resources are included in FAIL and exceptions are non-PASS.",
+      "human_signoff": false
+    },
+    {
+      "id": "E01",
+      "original_severity": "MAJOR",
+      "original_concern": "Terms including \"limits,\" \"dangerous directives,\" and \"approved compatibility design\" lack measurable criteria; a permissive CSP may be approved and still pass.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "A route-specific pinned CSP allowlist and prohibited-directive matrix are required; undeclared executable sources and unsafe directives fail.",
+      "human_signoff": false
+    },
+    {
+      "id": "E03",
+      "original_severity": "MAJOR",
+      "original_concern": "Missing nosniff becomes FAIL only when an exploitable ambiguity is demonstrated, although the original control requires MIME-sniffing protection on applicable resources.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Missing nosniff on a resource category requiring it now fails without needing an exploitability demonstration.",
+      "human_signoff": false
+    },
+    {
+      "id": "E07",
+      "original_severity": "MAJOR",
+      "original_concern": "pass_condition is limited to \"representative responses,\" so a selected sample can pass while unreviewed response types have incorrect content types.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "PASS requires matching content type and charset across the complete registered response inventory; unreviewed response classes remain PARTIAL.",
+      "human_signoff": false
+    },
+    {
+      "id": "E09",
+      "original_severity": "MAJOR",
+      "original_concern": "pass_condition allows version-revealing headers through a \"low-risk exception,\" conflating an accepted disclosure with PASS and leaving low-risk undefined.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Disallowed identifying headers now fail, while an accepted disclosure is explicitly a separate non-PASS exception and evidence requires a version-pinned forbidden-header policy.",
+      "human_signoff": false
+    },
+    {
+      "id": "F03",
+      "original_severity": "MAJOR",
+      "original_concern": "fail_condition detects anonymous access only. An authenticated but unauthorized principal retrieving a database dump, backup, or export can evade FAIL.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Artifact protection now covers listing, retrieval, modification, and restore access for every identity outside the effective authorization matrix.",
+      "human_signoff": false
+    },
+    {
+      "id": "F05",
+      "original_severity": "MAJOR",
+      "original_concern": "An untrusted caller reaching a debug or test route that does not immediately expose a \"sensitive function\" may evade FAIL despite the original restriction on development and debugging access.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Unapproved access to any in-scope production debug, test, or diagnostic route fails regardless of immediate sensitive content.",
+      "human_signoff": false
+    },
+    {
+      "id": "G02",
+      "original_severity": "MAJOR",
+      "original_concern": "Unlike the documented bounded-observation requirement, the rule has no named sources, observation dates, or lookback window. \"No unresolved\" can become an unbounded no-known-phishing claim.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "The no-phishing conclusion is bounded to named, dated sources, actual host inventory, a documented lookback interval, and accountable triage.",
+      "human_signoff": false
+    },
+    {
+      "id": "G05",
+      "original_severity": "MAJOR",
+      "original_concern": "fail_condition requires an unauthorized change to be \"accepted as legitimate.\" A confirmed unauthorized production change that is detected or merely triaged can still evade FAIL, contrary to authorized-changes-only.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Any confirmed production content change without an approved publisher identity or authorized change record fails even if detected or triaged.",
+      "human_signoff": false
+    },
+    {
+      "id": "G06",
+      "original_severity": "MAJOR",
+      "original_concern": "The rule omits named search/content sources and a dated lookback window, despite the documentation requiring bounded observations for SEO-spam claims.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "The no-SEO-spam conclusion is bounded to named, dated search/content sources, scoped page inventory, explicit lookback, and triage records.",
+      "human_signoff": false
+    },
+    {
+      "id": "H01",
+      "original_severity": "BLOCKER",
+      "original_concern": "pass_condition permits an unsupported operating system under an \"approved exception,\" directly converting accepted risk into PASS for a control requiring supported operating systems.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Every underlying OS must have current vendor support or scoped supplier lifecycle evidence; accepted unsupported systems are expressly non-PASS.",
+      "human_signoff": false
+    },
+    {
+      "id": "H02",
+      "original_severity": "BLOCKER",
+      "original_concern": "A high-priority runtime flaw can be merely tracked under an approved policy and pass, despite the original patched-server/runtime requirement.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Applicable runtime/framework fixes must meet a pinned remediation SLA, and overdue flaws fail despite accepted deferrals.",
+      "human_signoff": false
+    },
+    {
+      "id": "H03",
+      "original_severity": "BLOCKER",
+      "original_concern": "The FAIL condition exempts unsupported or overdue exploitable CMS versions when an exception exists, allowing accepted risk to satisfy the patched-CMS control.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Unsupported CMS core or overdue applicable security updates fail even where an exception or workaround exists.",
+      "human_signoff": false
+    },
+    {
+      "id": "H04",
+      "original_severity": "BLOCKER",
+      "original_concern": "The FAIL condition exempts known vulnerable or unmaintained enabled extensions when an exception exists, allowing accepted risk to satisfy the patching requirement.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Enabled unsupported, vulnerable, or overdue extensions/themes fail even under an accepted risk exception.",
+      "human_signoff": false
+    },
+    {
+      "id": "H08",
+      "original_severity": "MAJOR",
+      "original_concern": "pass_condition covers production data, secrets, and privileged roles but not the broader production/development separation required by the original control, such as deployment identities, compute/network boundaries, and release paths.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Production/nonproduction boundaries now explicitly cover data, secrets, IAM, deployment identities, network paths, compute, storage, and release pipelines, with cross-boundary violations failing.",
+      "human_signoff": false
+    },
+    {
+      "id": "I01",
+      "original_severity": "MAJOR",
+      "original_concern": "“approved MFA” and “appropriate to account risk” permit a weak owner-defined policy to satisfy PASS; the applicability text also extends an administrator-MFA control to undefined “sensitive authentication.”",
+      "postfix_model_verdict": "PARTIAL",
+      "postfix_model_reason": "Privileged-role/path inventory and break-glass coverage were added, but the rule still leaves acceptable MFA factors/assurance to an unspecified versioned policy; a weak owner-defined factor policy can pass.",
+      "human_signoff": false
+    },
+    {
+      "id": "I02",
+      "original_severity": "MAJOR",
+      "original_concern": "PASS depends on unspecified “approved current” length, composition, breached-password, and paste requirements, so approval can circularly define compliance.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires every password provider, a pinned versioned profile with numeric thresholds and breach-list provenance, plus acceptance/rejection fixtures.",
+      "human_signoff": false
+    },
+    {
+      "id": "I03",
+      "original_severity": "MAJOR",
+      "original_concern": "“approved” hashing algorithm and “current” work factor are not measurable, allowing obsolete parameters to pass under a locally approved policy.",
+      "postfix_model_verdict": "PARTIAL",
+      "postfix_model_reason": "Adds inventory and pinned minimum parameters, but “explicitly allowed modern” does not name permitted algorithms, parameter floors, review cadence, or migration requirement.",
+      "human_signoff": false
+    },
+    {
+      "id": "I04",
+      "original_severity": "MAJOR",
+      "original_concern": "“relevant authentication paths” and “risk-based” controls have no complete endpoint/path inventory or measurable threshold, creating false-negative coverage gaps.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires complete authentication-route inventory, quantitative rate/enumeration/detection policy, and bounded negative tests across login, admin, recovery, federation, and API paths.",
+      "human_signoff": false
+    },
+    {
+      "id": "I05",
+      "original_severity": "MAJOR",
+      "original_concern": "Token entropy, identity proofing, and factor-bypass protections are asserted without measurable minimums or a complete recovery-flow inventory.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires recovery-flow/factor inventory and pinned rules for entropy, validity, single use, binding, proofing, notification, and verified fixtures.",
+      "human_signoff": false
+    },
+    {
+      "id": "I06",
+      "original_severity": "MAJOR",
+      "original_concern": "“rotated as appropriate” leaves rotation events and session types undefined, so an unsafe fixation or privilege-change path can evade review.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires session/token inventory, server validation, entropy design, event-rotation matrix, and lifecycle tests; login and privilege-change rotation are explicit.",
+      "human_signoff": false
+    },
+    {
+      "id": "I07",
+      "original_severity": "MAJOR",
+      "original_concern": "“correct” settings “for their threat model” is not an acceptance criterion; a permissive threat model can make insecure cookie scope or attributes pass.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires complete sensitive-cookie inventory and explicit per-purpose attribute, scope, and prefix requirements; risk exceptions cannot convert violations to PASS.",
+      "human_signoff": false
+    },
+    {
+      "id": "I08",
+      "original_severity": "MAJOR",
+      "original_concern": "The rule permits any owner-defined expiry as “appropriate to risk,” including no meaningful expiry, without a maximum or exception decision.",
+      "postfix_model_verdict": "PARTIAL",
+      "postfix_model_reason": "Adds numeric server-enforced idle and absolute limits per class, but supplies no bounded timeout profiles or exception limits; an arbitrarily excessive numeric lifetime can still pass.",
+      "human_signoff": false
+    },
+    {
+      "id": "I09",
+      "original_severity": "MAJOR",
+      "original_concern": "“corresponding server-side authority” can omit client-held or federated credentials from the invalidation scope, yielding a false PASS after logout.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires complete session, token, browser, and federation artifact inventory, an enumerated revocation matrix, and negative tests across credential classes.",
+      "human_signoff": false
+    },
+    {
+      "id": "I10",
+      "original_severity": "MAJOR",
+      "original_concern": "“defined high-risk action” allows omission of sensitive operations from the definition, turning scope omission into PASS.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires reconciled inventory of high-impact operation classes, defined fresh-authentication/step-up thresholds, approved exceptions, and test coverage.",
+      "human_signoff": false
+    },
+    {
+      "id": "J01",
+      "original_severity": "MAJOR",
+      "original_concern": "“every defined protected operation” is circular when the protected-operation inventory is incomplete; evidence does not require discovery or coverage reconciliation.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires reconciled deployed endpoint, background-function, and privileged-operation inventory mapped to trusted authorization enforcement and cross-role negative testing.",
+      "human_signoff": false
+    },
+    {
+      "id": "J02",
+      "original_severity": "MAJOR",
+      "original_concern": "A permission matrix plus selected cross-user tests cannot objectively establish coverage of all object types, fields, indirect references, and mutation paths.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires complete object, field, and reference inventory with authorization coverage for read, write, delete, bulk, indirect, and alternate API paths.",
+      "human_signoff": false
+    },
+    {
+      "id": "J03",
+      "original_severity": "MAJOR",
+      "original_concern": "“approved identities” and “change approval” do not define privilege boundaries or cover break-glass, service, inherited, and default roles.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Covers effective human, service, inherited, default, and break-glass roles; requires capability matrix, time-bounded elevation, and denied-operation tests.",
+      "human_signoff": false
+    },
+    {
+      "id": "J05",
+      "original_severity": "MAJOR",
+      "original_concern": "“minimal scopes” and “broad undocumented admin rights” are circular: a broad grant can be documented and still pass.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires reconciled effective IAM inventory and justification; wildcard/admin grants remain non-PASS even if accepted as residual risk.",
+      "human_signoff": false
+    },
+    {
+      "id": "J06",
+      "original_severity": "MAJOR",
+      "original_concern": "“promptly” and “approved SLA” have no fixed measurement or complete account/access-artifact scope, allowing late revocation to pass under a weak SLA.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires complete deprovisioning inventory, numeric risk-class SLA, and measured disable-to-revocation evidence for all listed authority artifacts.",
+      "human_signoff": false
+    },
+    {
+      "id": "J07",
+      "original_severity": "MINOR",
+      "original_concern": "source_pointers is empty even though the versioned source register identifies this as a WSB-derived extension; reviewers could incorrectly infer an unmapped official-source requirement.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "The explicit WSB-derived source basis is validated against the origin register, and the documentation states source associations are not compliance equivalence.",
+      "human_signoff": false
+    },
+    {
+      "id": "K10",
+      "original_severity": "MAJOR",
+      "original_concern": "This is a broad composite rule, and the schema/sink evidence does not require an inventory of all inputs and output interpreters; partial review can produce PASS while an unreviewed sink remains unsafe.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Retains the composite control but satisfies the alternative fix: complete input/source and output/sink inventories, context-specific coverage, and failure for any unreviewed deployed item.",
+      "human_signoff": false
+    },
+    {
+      "id": "L01",
+      "original_severity": "MAJOR",
+      "original_concern": "“documented intentional public access” is insufficient to distinguish genuinely public operations from an undocumented or wrongly classified protected operation.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires complete API-operation inventory, accountable public/protected classification, public-action rationale, trusted authentication, and negative coverage; classification is expressly owner-attested.",
+      "human_signoff": false
+    },
+    {
+      "id": "L03",
+      "original_severity": "MAJOR",
+      "original_concern": "The FAIL condition only addresses malformed requests that change protected state, so acceptance of invalid requests without an immediate state change can evade the request-schema-validation control.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires route/method inventory and rejection of invalid methods, types, fields, bounds, content types, and unknown fields even without state change.",
+      "human_signoff": false
+    },
+    {
+      "id": "L06",
+      "original_severity": "MAJOR",
+      "original_concern": "“replay controls where warranted” has no decision criterion, allowing a callback with privileged effects to pass without replay protection; source_pointers is also empty despite the documented WSB-derived origin.",
+      "postfix_model_verdict": "PARTIAL",
+      "postfix_model_reason": "Adds callback inventory, timestamp/nonce binding, and replay fixtures, but “documented delivery semantics” can still authorize replay without an effect-based mandatory replay-prevention rule.",
+      "human_signoff": false
+    },
+    {
+      "id": "M02",
+      "original_severity": "MAJOR",
+      "original_concern": "A documented “necessary purpose” is self-asserted and cannot objectively establish data minimization; it can convert collection approval into PASS.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires field-level collection inventory, necessity/owner/data-class/retention mapping, less-intrusive-alternative review, and accountable owner/legal attestation.",
+      "human_signoff": false
+    },
+    {
+      "id": "M06",
+      "original_severity": "MAJOR",
+      "original_concern": "Purpose, lawful basis, and contractual constraints are operational/legal assertions, but the rule presents register and contract artifacts as sufficient objective verification.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires recipient/category/data-flow reconciliation to scoped, dated owner/legal attestations and supplier-contract evidence; it does not present these legal assertions as machine verification.",
+      "human_signoff": false
+    },
+    {
+      "id": "N02",
+      "original_severity": "BLOCKER",
+      "original_concern": "PASS expressly permits a known affected dependency to remain vulnerable under a dated exception, conflating accepted risk with technical PASS.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Technical PASS now requires remediation or independent non-affected verification; accepted risk is separately tracked and remains non-PASS.",
+      "human_signoff": false
+    },
+    {
+      "id": "N03",
+      "original_severity": "BLOCKER",
+      "original_concern": "PASS permits unsupported production components with a replacement plan and compensating approval, conflating accepted lifecycle risk with a passing control.",
+      "postfix_model_verdict": "REJECTED",
+      "postfix_model_reason": "The prior critique conflicted with the original catalog requirement, which is specifically an EOL replacement plan. The current rule explicitly limits PASS to planning and requires separate non-PASS technical findings under H01/H02/H03.",
+      "human_signoff": false
+    },
+    {
+      "id": "N05",
+      "original_severity": "MAJOR",
+      "original_concern": "Pipeline configuration and sanitized secret-scanning evidence do not establish that all active production secrets are absent from source, logs, and artifacts; limited scans create a false-negative PASS.",
+      "postfix_model_verdict": "PARTIAL",
+      "postfix_model_reason": "Adds secret registry, historical scope window, pipeline-role review, and supplier assurance, but does not require reconciliation of the deployed-secret inventory to all repositories, logs, artifacts, registries, and runtime configuration; bounded clean scans can still overstate coverage.",
+      "human_signoff": false
+    },
+    {
+      "id": "N07",
+      "original_severity": "MAJOR",
+      "original_concern": "“sensitive,” “material,” and “appropriate security test” are undefined, allowing a change classification process to exclude a meaningful production change from review or testing.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires every deployed application, infrastructure, policy, and emergency change to be classified under a change matrix with mandatory review/test evidence and deployment reconciliation.",
+      "human_signoff": false
+    },
+    {
+      "id": "O02",
+      "original_severity": "MAJOR",
+      "original_concern": "“cost-sensitive operations” and “documented anti-abuse tolerance” are self-defined, so an unbounded or impractical threshold can satisfy PASS.",
+      "postfix_model_verdict": "FIXED",
+      "postfix_model_reason": "Requires complete abuse-operation inventory, quantitative per-actor/global rate, concurrency, and cost limits, plus enforcement and escalation verification.",
+      "human_signoff": false
+    }
+  ]
+}

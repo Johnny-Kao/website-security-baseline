@@ -38,6 +38,10 @@
           "v5.0.0-13.1.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -63,6 +67,10 @@
           "Emergency contact"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -94,6 +102,10 @@
           "19"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -103,9 +115,9 @@
       "requirement": "Data sensitivity and business risk classification",
       "proposed_priority": "P1",
       "applicability_question": "all sites with handled data",
-      "pass_condition": "Data classes business impact and threat priorities are documented for each processing service",
-      "fail_condition": "Sensitive system lacks classification or approved risk decision",
-      "required_evidence": "Approved data inventory CIA impact and risk register",
+      "pass_condition": "Each processing service has explicit data classes confidentiality integrity availability and business impact ratings with accountable owner and current threat priority",
+      "fail_condition": "Any processing service lacks documented data classes CIA impact or accountable threat priority regardless of signed risk exceptions",
+      "required_evidence": "Complete data flow inventory signed classification matrix and current risk assessment",
       "evidence_modes": [
         "O"
       ],
@@ -125,6 +137,10 @@
           "RRA"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -155,6 +171,10 @@
           "2"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -185,6 +205,10 @@
           "http_securitytxt"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -211,6 +235,10 @@
           "2.2.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -220,9 +248,9 @@
       "requirement": "Domain ownership and renewal management",
       "proposed_priority": "P1",
       "applicability_question": "all registered owned domains",
-      "pass_condition": "Every in-scope domain has verified registrant accountable renewal owner and expiry alert before renewal deadline",
-      "fail_condition": "Domain expires without owner or renewal notification",
-      "required_evidence": "Registrar registration export renewal owner and alert configuration",
+      "pass_condition": "Every domain in registrar inventory has verified registrant named renewal owner expiry date and tested alert before an explicitly configured renewal threshold",
+      "fail_condition": "Any in-scope domain lacks verified registrant accountable renewal owner current expiry date or an operational expiry alert before the established threshold",
+      "required_evidence": "Full registrar export delegated owner register renewal alert thresholds and recent alert test",
       "evidence_modes": [
         "I",
         "O"
@@ -240,6 +268,10 @@
           "2.2.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -267,6 +299,10 @@
           "2.2.2"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -295,6 +331,10 @@
           "dnssec_valid"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -304,9 +344,9 @@
       "requirement": "Appropriate CAA policy",
       "proposed_priority": "P2",
       "applicability_question": "CAA required by organization or deployed",
-      "pass_condition": "CAA records agree with approved certificate issuers for all relevant hostnames",
-      "fail_condition": "CAA permits issuer outside approved policy or rejects legitimate issuer",
-      "required_evidence": "Approved CA policy DNS record evidence and certificate issuer comparison",
+      "pass_condition": "All hostnames requiring CAA under a versioned CA policy publish valid records limiting issuance to approved issuers",
+      "fail_condition": "Any policy-required hostname lacks valid CAA records or existing CAA permits an unapproved issuer",
+      "required_evidence": "Authoritative hostname list CA issuer policy DNS CAA record inventory and current certificate issuer comparison",
       "evidence_modes": [
         "E",
         "I"
@@ -321,6 +361,10 @@
           "web_caa"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -343,6 +387,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "AUS",
+        "pointer": "Understand the threats",
+        "reason": "Reputation checks are supplemental threat-intelligence context, not proof a domain is safe."
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -376,6 +427,10 @@
           "2.2.2"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -408,6 +463,10 @@
           "10"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -417,9 +476,9 @@
       "requirement": "Least privilege firewall configuration",
       "proposed_priority": "P0",
       "applicability_question": "all network trust boundaries",
-      "pass_condition": "Ingress and egress rules explicitly restrict traffic to documented destinations ports and roles",
-      "fail_condition": "Overbroad rule grants unintended public sensitive-service access",
-      "required_evidence": "Versioned firewall rules topology and owner review",
+      "pass_condition": "Effective ingress and egress rules for public and internal boundaries restrict approved source destination protocol port and identity combinations",
+      "fail_condition": "Any effective ingress or egress rule permits undocumented source destination port protocol or role including lateral internal paths",
+      "required_evidence": "Complete effective firewall policy export current topology and signed source-destination-port-role matrix",
       "evidence_modes": [
         "I",
         "O"
@@ -441,6 +500,10 @@
           "16"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -450,9 +513,9 @@
       "requirement": "Nonpublic database access restricted",
       "proposed_priority": "P0",
       "applicability_question": "backend database or store exists",
-      "pass_condition": "Protected databases accept connections only from approved identities and networks",
-      "fail_condition": "Nonpublic database can be reached from unauthorized network",
-      "required_evidence": "DB listening policy security groups access logs and isolation review",
+      "pass_condition": "Protected databases accept access exclusively from approved service identities on allowed networks with correct scoped DB permissions",
+      "fail_condition": "Any database permits access from unapproved identity or unauthorized network even if the other dimension is permitted",
+      "required_evidence": "Effective database authentication and authorization matrix network rules and isolated approved negative test evidence",
       "evidence_modes": [
         "I",
         "O"
@@ -463,6 +526,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "CAN",
+        "pointer": "Infrastructure/network segregation §§3.1–3.4",
+        "reason": "Public database restriction is a concrete implementation outcome derived from minimum exposure; not a verbatim source clause."
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -472,9 +542,9 @@
       "requirement": "Restricted management interfaces",
       "proposed_priority": "P0",
       "applicability_question": "management interfaces exist",
-      "pass_condition": "Management interfaces require privileged identity and constrained network or strong equivalent access barrier",
-      "fail_condition": "Untrusted unauthenticated actor can access administrative functions",
-      "required_evidence": "Management endpoint inventory identity policy and access validation record",
+      "pass_condition": "Every known management entrypoint enforces approved privileged identity and documented network/device or equivalent trust barriers",
+      "fail_condition": "Any management interface grants administration to unauthorized identity or from disallowed location without required equivalent barrier",
+      "required_evidence": "Complete management endpoint inventory privileged identity matrix access policy and authorized negative tests",
       "evidence_modes": [
         "I",
         "A"
@@ -496,6 +566,10 @@
           "2.1.3"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -505,9 +579,9 @@
       "requirement": "Appropriate web application and database separation",
       "proposed_priority": "P1",
       "applicability_question": "web app and data services are separate roles",
-      "pass_condition": "Network and service trust boundaries prevent frontend identities from direct unrestricted database administration",
-      "fail_condition": "Frontend compromise grants undocumented database or infrastructure privilege",
-      "required_evidence": "Architecture graph effective roles and isolation policy review",
+      "pass_condition": "Effective frontend and backend IAM and network policies limit database and infrastructure operations to minimum documented service capabilities",
+      "fail_condition": "Any frontend runtime role has database administrative or infrastructure privileges beyond the approved least-privilege role matrix regardless of documentation",
+      "required_evidence": "Deployed architecture effective grants IAM role matrix and isolation acceptance decision",
       "evidence_modes": [
         "I",
         "O"
@@ -530,6 +604,10 @@
           "15"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -539,9 +617,9 @@
       "requirement": "Risk-appropriate proxy or WAF controls",
       "proposed_priority": "P1",
       "applicability_question": "edge proxy or WAF used or risk analysis requires it",
-      "pass_condition": "Documented edge threat decision has suitable enforcement and monitored exceptions or formally accepted nondeployment",
-      "fail_condition": "Required edge policy disabled without approved exception or bypass invalidates it",
-      "required_evidence": "Threat assessment proxy/WAF configuration and exception/change log",
+      "pass_condition": "If edge enforcement is required by the documented threat decision all required policies are deployed effective monitored and validated against approved security outcomes",
+      "fail_condition": "A required edge enforcement policy is absent disabled ineffective or bypassable; any approved risk deferral remains a separate non-PASS exception",
+      "required_evidence": "Versioned risk decision effective proxy or WAF policy test record monitor owners and separate risk-exception register",
       "evidence_modes": [
         "I",
         "O"
@@ -568,6 +646,10 @@
           "17"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -577,9 +659,9 @@
       "requirement": "Risk-appropriate DDoS protection",
       "proposed_priority": "P1",
       "applicability_question": "service has availability or abuse exposure",
-      "pass_condition": "Availability risk decision defines DDoS mitigation capacity and escalation against business impact",
-      "fail_condition": "No viable response for risk classified above accepted tolerance",
-      "required_evidence": "Availability risk model provider protection and recent exercise record",
+      "pass_condition": "DDoS threat scenarios have quantified service capacity and response thresholds documented ownership and a current protection or response exercise meeting recovery objectives",
+      "fail_condition": "Required DDoS protection capacity alert routing or response exercise is missing or fails objective even if residual risk is accepted",
+      "required_evidence": "Approved service criticality and capacity targets DDoS mitigation contract configuration telemetry and recent exercise results",
       "evidence_modes": [
         "O",
         "I"
@@ -594,6 +676,10 @@
           "Hosting standards"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -602,10 +688,10 @@
       "category": "Infrastructure",
       "requirement": "Consistent IPv4 and IPv6 security policy",
       "proposed_priority": "P1",
-      "applicability_question": "IPv4 or IPv6 supported by scoped estate",
-      "pass_condition": "Equivalent authorization and firewall rules apply to both active IP families",
-      "fail_condition": "IPv6 exposes protected service that IPv4 appropriately restricts",
-      "required_evidence": "Dual-stack inventory firewall rule comparison and deployment evidence",
+      "applicability_question": "both IPv4 and IPv6 active for an in-scope service",
+      "pass_condition": "When dual-stack is deployed equivalent effective network and application security restrictions cover all active IPv4 and IPv6 endpoints",
+      "fail_condition": "Any active IPv4 or IPv6 address exposes a service or authorization boundary prohibited on its equivalent active IP family",
+      "required_evidence": "Full dual-stack host/address inventory paired effective firewall rules and owner-approved single-stack absence evidence where relevant",
       "evidence_modes": [
         "I",
         "E"
@@ -623,6 +709,10 @@
           "web_reach"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -631,10 +721,10 @@
       "category": "Transport and PKI",
       "requirement": "HTTPS across in-scope services",
       "proposed_priority": "P0",
-      "applicability_question": "public HTTPS or sensitive HTTP service",
-      "pass_condition": "Every sensitive service endpoint serves encrypted HTTPS with approved configuration",
-      "fail_condition": "Scoped sensitive request accepted in plaintext across trust boundary",
-      "required_evidence": "Endpoint inventory and authorized TLS configuration/observation",
+      "applicability_question": "any in-scope public web or API endpoint",
+      "pass_condition": "Every in-scope public web or API endpoint uses HTTPS or is disabled; permitted browser HTTP redirect-only entrypoints serve no sensitive content",
+      "fail_condition": "Any in-scope endpoint serves protected or public site content over plaintext HTTP rather than HTTPS or an approved redirect-only browser entrypoint",
+      "required_evidence": "Complete hostname endpoint and path inventory current TLS configuration and protocol-specific observation records",
       "evidence_modes": [
         "E",
         "I"
@@ -665,6 +755,10 @@
           "7"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -673,10 +767,10 @@
       "category": "Transport and PKI",
       "requirement": "HTTP upgrades to HTTPS or is disabled",
       "proposed_priority": "P0",
-      "applicability_question": "user-facing HTTP endpoint exists",
-      "pass_condition": "User-facing browser HTTP upgrades to HTTPS before sensitive exchange while APIs meet documented no-downgrade policy",
-      "fail_condition": "Credentials or sensitive content exposed over HTTP or API follows unsafe redirect",
-      "required_evidence": "HTTP/HTTPS behavior record and edge policy per endpoint type",
+      "applicability_question": "HTTP endpoint or potential HTTP service ingress exists",
+      "pass_condition": "Every browser-facing HTTP entrypoint redirects immediately to its HTTPS equivalent without serving content; API or service HTTP ingress is disabled rather than automatically redirected",
+      "fail_condition": "Any browser HTTP path serves content instead of a trusted HTTPS-only redirect or any API service processes plaintext HTTP or issues unsafe browser-style redirect",
+      "required_evidence": "Complete endpoint role inventory browser redirect policy API HTTP denial policy and representative owner-authorized path behavior",
       "evidence_modes": [
         "E",
         "I"
@@ -698,6 +792,10 @@
           "2.3.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -731,6 +829,10 @@
           "2.4.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -768,6 +870,10 @@
           "ocsp_stapling"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -777,9 +883,9 @@
       "requirement": "Secure TLS protocol policy",
       "proposed_priority": "P0",
       "applicability_question": "TLS endpoint deployed",
-      "pass_condition": "Allowed protocol versions meet current organization-approved TLS policy and no disallowed fallback is enabled",
-      "fail_condition": "Deprecated protocol accepted contrary to approved policy",
-      "required_evidence": "Versioned TLS policy and supported protocol configuration evidence",
+      "pass_condition": "Every deployed TLS endpoint rejects protocol versions prohibited by a version-pinned current cryptographic baseline and has no fallback exception presented as technical PASS",
+      "fail_condition": "Any in-scope endpoint negotiates an explicitly prohibited or deprecated TLS protocol version regardless of approved deferral",
+      "required_evidence": "Versioned TLS protocol standard with accepted and prohibited versions deployed edge settings and sampled negotiation evidence",
       "evidence_modes": [
         "E",
         "I"
@@ -798,6 +904,10 @@
           "tls_version"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -807,9 +917,9 @@
       "requirement": "Secure cryptographic configuration",
       "proposed_priority": "P0",
       "applicability_question": "TLS or transport crypto used",
-      "pass_condition": "Negotiated algorithms key exchange and server preferences meet approved current cryptographic baseline",
-      "fail_condition": "Approved policy forbids a negotiated suite or weak parameter",
-      "required_evidence": "TLS configuration inventory and standards-profile evaluation",
+      "pass_condition": "All effective cipher suites exchange parameters key lengths and server preferences meet a pinned cryptographic security profile for their protocol role",
+      "fail_condition": "An endpoint negotiates any cipher key exchange signature or preference forbidden by the applicable current baseline",
+      "required_evidence": "Versioned cryptographic profile allowed suite strength preference inventory effective configuration and representative negotiation results",
       "evidence_modes": [
         "E",
         "I"
@@ -839,6 +949,10 @@
           "zero_rtt"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -879,6 +993,10 @@
           "Transport"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -888,9 +1006,9 @@
       "requirement": "No insecure mixed content",
       "proposed_priority": "P0",
       "applicability_question": "browser site loads subresources",
-      "pass_condition": "All protected pages avoid active insecure HTTP subresources and document any supported exceptions",
-      "fail_condition": "Live protected page loads executable insecure mixed resource",
-      "required_evidence": "Browser resource inventory and rendering observation for representative templates",
+      "pass_condition": "Every in-scope HTTPS page and reachable state uses only secure subresource URLs after redirect resolution; any accepted exception remains outside technical PASS",
+      "fail_condition": "Any reachable in-scope HTTPS page loads an insecure HTTP resource including passive media scripts or styles outside approved transport controls",
+      "required_evidence": "Template route and state inventory browser subresource network records and independently reviewed coverage",
       "evidence_modes": [
         "A",
         "E"
@@ -901,6 +1019,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "ASVS",
+        "pointer": "v5.0.0-12.2.1",
+        "reason": "Mixed content is a client resource security implication, not directly equivalent to generic TLS connectivity."
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -910,9 +1035,9 @@
       "requirement": "Appropriate content security policy",
       "proposed_priority": "P1",
       "applicability_question": "HTML pages execute scripts",
-      "pass_condition": "CSP limits executable sources and dangerous directives in line with approved compatibility design",
-      "fail_condition": "Unauthorized active origin or unrestricted script execution permitted by policy",
-      "required_evidence": "Representative deployed CSP headers CSP design and exception register",
+      "pass_condition": "Every in-scope response class enforces a route-specific pinned CSP source allowlist and explicitly excludes unsafe script execution directives unless accepted as a separate non-PASS exception",
+      "fail_condition": "Any response has undeclared executable source expression or prohibited unsafe directive/value relative to the reviewed route matrix",
+      "required_evidence": "Complete route and response-class CSP inventory signed allowed-source matrix prohibited directives current HTTP headers and exceptions",
       "evidence_modes": [
         "E",
         "I"
@@ -940,6 +1065,10 @@
           "Other active headers"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -983,6 +1112,10 @@
           "Framing"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -992,9 +1125,9 @@
       "requirement": "MIME sniffing protection",
       "proposed_priority": "P1",
       "applicability_question": "browser-delivered resources",
-      "pass_condition": "Responses send correct nosniff protection on relevant resource classes",
-      "fail_condition": "Missing required nosniff with exploitable content-type ambiguity",
-      "required_evidence": "Representative response header set and content categories",
+      "pass_condition": "Every in-scope script stylesheet download or other required media category includes effective X-Content-Type-Options nosniff",
+      "fail_condition": "Any response in a resource category requiring nosniff lacks the directive regardless of whether exploitability was demonstrated",
+      "required_evidence": "Complete response media category inventory enforced header policy and deployed response evidence",
       "evidence_modes": [
         "E",
         "I"
@@ -1019,6 +1152,10 @@
           "Content and media"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1052,6 +1189,10 @@
           "Referrer"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1078,6 +1219,10 @@
           "Browser permissions"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1105,6 +1250,10 @@
           "v5.0.0-3.5.2"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1114,9 +1263,9 @@
       "requirement": "Correct content types",
       "proposed_priority": "P1",
       "applicability_question": "HTTP response bodies present",
-      "pass_condition": "Content-Type and charset correspond to actual body for representative responses",
-      "fail_condition": "Server declares executable or mismatched media type for trusted data response",
-      "required_evidence": "HTTP response/content registry and deployed headers",
+      "pass_condition": "Every registered response body type uses the actual matching Content-Type and charset with inventory coverage; unreviewed response classes remain PARTIAL",
+      "fail_condition": "Any inventoried response declares a media type or charset inconsistent with its actual content",
+      "required_evidence": "Complete response-type registry mapped to deployed endpoints and scoped content-type verification results",
       "evidence_modes": [
         "E",
         "I"
@@ -1144,6 +1293,10 @@
           "5-x"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1178,6 +1331,10 @@
           "Cache control"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1187,9 +1344,9 @@
       "requirement": "Minimize unnecessary identifying headers",
       "proposed_priority": "P2",
       "applicability_question": "production HTTP services expose software identity",
-      "pass_condition": "Version-revealing headers removed unless needed or documented as low-risk exception",
-      "fail_condition": "Disallowed internal build/version header leaks contrary to hardening policy",
-      "required_evidence": "Observed response headers and exception decision",
+      "pass_condition": "All identified unnecessary version-revealing server or framework response headers are removed according to the reviewed production hardening policy",
+      "fail_condition": "Any disallowed identifying header remains in the effective response; an accepted disclosure is recorded separately as non-PASS exception",
+      "required_evidence": "Version-pinned forbidden header and software banner policy full response-class headers and exception register",
       "evidence_modes": [
         "E",
         "I"
@@ -1204,6 +1361,10 @@
           "v5.0.0-13.4.6"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1236,6 +1397,10 @@
           "Other active headers"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1272,6 +1437,10 @@
           "13"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1305,6 +1474,10 @@
           "2.3.2"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1314,9 +1487,9 @@
       "requirement": "Database and backup artifacts protected",
       "proposed_priority": "P0",
       "applicability_question": "database or backup artifacts exist",
-      "pass_condition": "DB dumps backups and admin exports are access controlled and not publicly retrievable",
-      "fail_condition": "Protected backup is anonymously accessible",
-      "required_evidence": "Storage permissions database/backup artifact inventory and test evidence",
+      "pass_condition": "Database dumps backups and administrative exports enforce a reviewed read write listing and restore access matrix for all identities",
+      "fail_condition": "Any identity outside the effective storage authorization matrix can list retrieve change or restore protected artifacts",
+      "required_evidence": "Artifact inventory effective IAM role matrix access policy and authorized denied-principal verification",
       "evidence_modes": [
         "I",
         "A"
@@ -1337,6 +1510,10 @@
           "Data access"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1366,6 +1543,10 @@
           "2.1.5"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1375,9 +1556,9 @@
       "requirement": "Development and debugging access restricted",
       "proposed_priority": "P0",
       "applicability_question": "debug or test routes exist",
-      "pass_condition": "Debug test documentation and diagnostic functions are removed or access constrained in production",
-      "fail_condition": "Untrusted caller reaches debug console/test route exposing sensitive function",
-      "required_evidence": "Production route registry and effective authorization review",
+      "pass_condition": "All production debug testing diagnostics and development routes are removed or explicitly approved as public or authenticated-only in a current route inventory",
+      "fail_condition": "Any unapproved subject can access an in-scope production debug test or diagnostic route not declared public regardless of immediate sensitive content",
+      "required_evidence": "Full production route registry effective authorization configuration and owner-scoped access review",
       "evidence_modes": [
         "I",
         "A"
@@ -1393,6 +1574,10 @@
           "v5.0.0-13.4.5"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1433,6 +1618,10 @@
           "5"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1462,6 +1651,10 @@
           "8.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1488,6 +1681,10 @@
           "v5.0.0-3.5.7"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1514,6 +1711,10 @@
           "1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1540,6 +1741,10 @@
           "v5.0.0-5.4.3"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1549,9 +1754,9 @@
       "requirement": "No known phishing findings in assessed evidence",
       "proposed_priority": "P0",
       "applicability_question": "public domain receives traffic",
-      "pass_condition": "Defined phishing and brand abuse evidence covers in-scope domain with no unresolved confirmed phishing host finding",
-      "fail_condition": "Confirmed phishing page hosted by assessed site is unresolved",
-      "required_evidence": "Incident queue security advisories and scoped observed content",
+      "pass_condition": "Named dated phishing and brand abuse intelligence sources and incident queue cover the actual host inventory over a documented lookback interval with no unresolved confirmed hosted phishing findings",
+      "fail_condition": "Confirmed phishing page or fraudulent hosted route remains unresolved in the reviewed scope/time window",
+      "required_evidence": "Source names timestamps asset and hostname set explicit lookback and accountable triage history",
       "evidence_modes": [
         "O",
         "E"
@@ -1562,6 +1767,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "IPA-D",
+        "pointer": "2.4 Phishing risks",
+        "reason": "Prevent hosting phishing or misleading transitions; absence of evidence is UNKNOWN rather than PASS."
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1593,6 +1805,10 @@
           "2.4.3"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1615,6 +1831,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "AUS",
+        "pointer": "Website defacement and malicious content",
+        "reason": "Third-party advertising/script integrity is an expanded risk case rather than a named mandatory ASD control."
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1624,9 +1847,9 @@
       "requirement": "Authorized content changes only",
       "proposed_priority": "P0",
       "applicability_question": "site content can be edited",
-      "pass_condition": "Production changes trace to approved publishing roles and change records with unauthorized edits triaged",
-      "fail_condition": "Confirmed defacement or unauthorized change accepted as legitimate",
-      "required_evidence": "Content change audit trail approved release IDs and integrity alerts",
+      "pass_condition": "Every production content mutation is attributable to an approved publisher identity and authorized change record; unauthorized modifications are recorded as technical failures even after triage",
+      "fail_condition": "Any confirmed production content change lacks a valid approved publishing identity or authorized change record",
+      "required_evidence": "Complete content history approved publisher matrix immutable change trail and integrity alert comparison",
       "evidence_modes": [
         "O",
         "I"
@@ -1637,6 +1860,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "AUS",
+        "pointer": "Website defacement",
+        "reason": "Content integrity and approval evidence."
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1646,9 +1876,9 @@
       "requirement": "No known SEO spam in assessed evidence",
       "proposed_priority": "P0",
       "applicability_question": "site contains indexed public pages",
-      "pass_condition": "Defined search/content review has no unresolved confirmed SEO spam finding within assessed scope",
-      "fail_condition": "Confirmed unauthorized spam page or hidden link remains hosted",
-      "required_evidence": "Indexed page scope integrity observations and triage record",
+      "pass_condition": "Named dated search-index and content-integrity sources review the scoped public-page inventory over an explicit lookback window with no unresolved confirmed SEO spam finding",
+      "fail_condition": "Confirmed unauthorized spam page or hidden link remains in the defined public page scope and observation period",
+      "required_evidence": "Search and content-review source names timestamps page inventory lookback and owner-reviewed incident dispositions",
       "evidence_modes": [
         "O",
         "E"
@@ -1659,6 +1889,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "AUS",
+        "pointer": "Website defacement / Review your website",
+        "reason": "SEO spam and injected hidden content extend the general defacement threat description."
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1681,6 +1918,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "ASVS",
+        "pointer": "v5.0.0-3.6.1",
+        "reason": "External resources are conditional and need trusted origin/integrity controls."
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1703,6 +1947,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "AUS",
+        "pointer": "Review your website",
+        "reason": "File-integrity monitoring is one possible implementation, not uniquely prescribed by ASD."
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1712,9 +1963,9 @@
       "requirement": "Supported operating systems",
       "proposed_priority": "P0",
       "applicability_question": "OS instances or managed runtime underlying service",
-      "pass_condition": "All deployed operating systems are supported or covered by documented vendor assurance and approved exception",
-      "fail_condition": "Unsupported exposed OS lacks approved treatment",
-      "required_evidence": "Asset/software inventory lifecycle notices and provider assurance",
+      "pass_condition": "Every deployed OS underlying the service has confirmed current vendor support or scoped supplier evidence of supported lifecycle; an accepted unsupported OS is separately recorded as non-PASS",
+      "fail_condition": "Any in-scope OS is unsupported without security support regardless of exception or planned replacement",
+      "required_evidence": "Full effective OS and managed-platform inventory vendor support matrix lifecycle dates and attributable supplier attestation",
       "evidence_modes": [
         "I",
         "O"
@@ -1738,6 +1989,10 @@
           "9"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1747,9 +2002,9 @@
       "requirement": "Patched server and runtime",
       "proposed_priority": "P0",
       "applicability_question": "server frameworks and runtimes deployed",
-      "pass_condition": "Patch inventory shows high-priority runtime flaws addressed or tracked under approved remediation policy",
-      "fail_condition": "Known exploitable overdue server/runtime vulnerability has no exception",
-      "required_evidence": "Runtime manifest CVE advisory register and remediation tickets",
+      "pass_condition": "Every in-scope supported framework and runtime has all applicable security fixes deployed within the pinned remediation SLA or reliable evidence that it is unaffected",
+      "fail_condition": "Any applicable runtime or framework flaw exceeds the versioned remediation SLA without actual remediation; accepted deferrals remain non-PASS",
+      "required_evidence": "Effective deployed runtime versions vendor advisories applicability triage approved versioned SLA patch provenance and separate exception register",
       "evidence_modes": [
         "I",
         "O"
@@ -1777,6 +2032,10 @@
           "Node LTS"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1786,9 +2045,9 @@
       "requirement": "Patched CMS core",
       "proposed_priority": "P0",
       "applicability_question": "CMS deployed including publishing backend",
-      "pass_condition": "CMS core is supported and security updates comply with approved remediation target",
-      "fail_condition": "Unsupported or overdue exploitable CMS version without approved exception",
-      "required_evidence": "CMS version report official advisories and change history",
+      "pass_condition": "Every production CMS core is supported and each applicable security fix is deployed within the approved pinned remediation SLA",
+      "fail_condition": "Any CMS core is unsupported or applicable security update overdue even where a signed exception or workaround exists",
+      "required_evidence": "CMS deployed version registry official security advisories current SLA and release history with separate exceptions",
       "evidence_modes": [
         "I",
         "O"
@@ -1806,6 +2065,10 @@
           "4"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1815,9 +2078,9 @@
       "requirement": "Patched extensions and themes",
       "proposed_priority": "P0",
       "applicability_question": "CMS plugins themes or extensions deployed",
-      "pass_condition": "Every installed extension is supported and security patches meet approved timeframes",
-      "fail_condition": "Known vulnerable unmaintained extension remains enabled without exception",
-      "required_evidence": "Plugin/theme manifest advisories and patch tickets",
+      "pass_condition": "Every enabled CMS extension theme and plugin is supported and applicable security updates are deployed within the pinned remediation SLA",
+      "fail_condition": "Any enabled extension is unsupported vulnerable or overdue for an applicable security update including one under accepted risk exception",
+      "required_evidence": "Complete enabled extension and theme inventory official advisories versioned SLA remediation trail and separate risk exception records",
       "evidence_modes": [
         "I",
         "O"
@@ -1835,6 +2098,10 @@
           "4"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1870,6 +2137,10 @@
           "10"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1905,6 +2176,10 @@
           "13"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1938,6 +2213,10 @@
           "11"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1947,9 +2226,9 @@
       "requirement": "Production separated from development",
       "proposed_priority": "P1",
       "applicability_question": "nonproduction and production systems exist",
-      "pass_condition": "Production data secrets and privileged roles separated from lower-trust dev or test environments",
-      "fail_condition": "Test environment exposes production secrets or unauthorized production privilege",
-      "required_evidence": "Environment matrix IAM policies and sanitized-data policy",
+      "pass_condition": "Documented production and nonproduction boundaries separate data secrets IAM roles deployment identities network paths compute storage and release pipelines by approved access matrix",
+      "fail_condition": "Any nonproduction environment accesses production secrets data deployment authority compute or network routes outside the reviewed explicit trust policy",
+      "required_evidence": "Effective environment inventory cross-boundary IAM and network access policies deployment approvals storage isolation and authorized negative checks",
       "evidence_modes": [
         "I",
         "O"
@@ -1960,6 +2239,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "CAN",
+        "pointer": "Secure architecture and development lifecycle",
+        "reason": "Production-developer segregation derived from safe configuration; require owner-side evidence."
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -1968,10 +2254,10 @@
       "category": "Identity and session",
       "requirement": "Administrator MFA",
       "proposed_priority": "P0",
-      "applicability_question": "any administrative account or sensitive authentication",
-      "pass_condition": "Administrators use effective approved MFA including recovery and bypass controls appropriate to account risk",
-      "fail_condition": "Enabled privileged access path bypasses required MFA",
-      "required_evidence": "Identity provider policy assigned users and authenticated-path review",
+      "applicability_question": "any administrative or privileged account exists",
+      "pass_condition": "Every inventoried privileged account and recovery path meets the proposed R3-AUTH-v1 administrator benchmark of at least two independent factors with a phishing-resistant option and no email-only factor or uncontrolled break-glass bypass",
+      "fail_condition": "Any privileged or recovery path permits fewer than two independent factors lacks the required phishing-resistant option or accepts an email-only or uncontrolled bypass",
+      "required_evidence": "Complete admin and IdP route/factor register effective NIST AAL2 inspired R3-AUTH-v1 benchmark provider configuration and safe denied-path tests",
       "evidence_modes": [
         "I",
         "A"
@@ -2011,6 +2297,10 @@
           "12"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2020,9 +2310,9 @@
       "requirement": "Appropriate password policy",
       "proposed_priority": "P0",
       "applicability_question": "local or delegated password authentication",
-      "pass_condition": "Password policy meets approved current length composition breach and paste usability requirements for the relevant provider",
-      "fail_condition": "Password mechanism enforces disallowed insecure policy or accepts prohibited breached credential",
-      "required_evidence": "Password policy configuration and authorized user-path cases",
+      "pass_condition": "Each inventoried password provider enforces a current versioned password policy with specific minimum length breached password screening unrestricted composition and password-manager/paste support",
+      "fail_condition": "Any scoped registration reset or login path violates a stated measurable password policy predicate",
+      "required_evidence": "Provider inventory and pinned policy profile with numeric thresholds breach-list provenance and safe acceptance/rejection fixtures",
       "evidence_modes": [
         "I",
         "A"
@@ -2064,6 +2354,10 @@
           "8"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2073,9 +2367,9 @@
       "requirement": "Secure password hashing",
       "proposed_priority": "P0",
       "applicability_question": "application or supplier stores password verifiers",
-      "pass_condition": "Passwords are protected with approved salted slow password-hashing algorithm and current work factor",
-      "fail_condition": "Plaintext fast unsalted or otherwise disallowed password verifier stored",
-      "required_evidence": "Secret-safe code/config review hash parameters and supplier assurance",
+      "pass_condition": "Every active password verifier meets R3-AUTH-v1 OWASP benchmark using a unique salt and Argon2id at least 19 MiB t2 p1 or stated scrypt legacy bcrypt or FIPS PBKDF2 minimum equivalent as explicitly scoped",
+      "fail_condition": "Any active verifier is plaintext unsalted fast-hashed or uses weaker parameters than the versioned OWASP-aligned benchmark even if a local policy approves it",
+      "required_evidence": "Full verifier/provider inventory concrete algorithm and parameter export OWASP Password Storage benchmark R3-AUTH-v1 review date upgrade plan and scoped supplier attestation",
       "evidence_modes": [
         "I",
         "O"
@@ -2099,6 +2393,10 @@
           "Password storage"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2108,9 +2406,9 @@
       "requirement": "Login abuse safeguards",
       "proposed_priority": "P1",
       "applicability_question": "login recovery or authentication endpoints exist",
-      "pass_condition": "Risk-based brute-force and credential-stuffing controls are defined and enforced across all relevant authentication paths",
-      "fail_condition": "Repeatable unbounded guessing or enumeration contrary to documented controls",
-      "required_evidence": "Authentication defense configuration and isolated authorized regression evidence",
+      "pass_condition": "Every inventoried login admin recovery federation and API authentication path enforces its versioned rate limit enumeration privacy and incident detection thresholds",
+      "fail_condition": "Any discovered authentication route lacks its approved quantitative guessing or response-policy safeguard",
+      "required_evidence": "Complete authentication route inventory effective quantitative rate and enumeration policy and bounded negative test matrix",
       "evidence_modes": [
         "I",
         "A"
@@ -2140,6 +2438,10 @@
           "8"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2149,9 +2451,9 @@
       "requirement": "Secure account recovery",
       "proposed_priority": "P0",
       "applicability_question": "account activation recovery or reset is possible",
-      "pass_condition": "Recovery token lifetime entropy one-time use and identity proofing prevent bypass of enrolled authentication factors",
-      "fail_condition": "Reusable token or weaker recovery path bypasses required factors",
-      "required_evidence": "Recovery architecture and authorized negative test evidence",
+      "pass_condition": "Every documented activation credential reset and MFA recovery flow enforces pinned token entropy validity single-use binding identity proofing and notification rules",
+      "fail_condition": "Any recovery route allows reused expired predictable token or bypass of equivalent enrolled identity proofing",
+      "required_evidence": "Recovery flow and factor inventory versioned token and proofing standard expiry/replay and verified flow fixtures",
       "evidence_modes": [
         "I",
         "A"
@@ -2178,6 +2480,10 @@
           "2.5.2"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2187,9 +2493,9 @@
       "requirement": "Secure session identifiers",
       "proposed_priority": "P0",
       "applicability_question": "authenticated sessions or session tokens exist",
-      "pass_condition": "Session identifiers are unpredictable server-validated rotated as appropriate and not user-controlled",
-      "fail_condition": "Attacker-chosen or predictable reusable session accepted",
-      "required_evidence": "Session management design and authorized lifecycle evidence",
+      "pass_condition": "Every session type uses server-validated unpredictable identifiers with explicit regeneration on login privilege change and other documented transitions",
+      "fail_condition": "Any session remains attacker-selected predictable or unrotated after a required event relative to an inventoried session type",
+      "required_evidence": "Session/token class inventory entropy design trusted validation code event rotation matrix and authorized lifecycle test records",
       "evidence_modes": [
         "I",
         "A"
@@ -2225,6 +2531,10 @@
           "4-vi"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2234,9 +2544,9 @@
       "requirement": "Appropriate cookie attributes",
       "proposed_priority": "P0",
       "applicability_question": "security-relevant browser cookies exist",
-      "pass_condition": "Session cookies have correct Secure HttpOnly SameSite Domain Path and prefix settings for their threat model",
-      "fail_condition": "Sensitive session cookie lacks required protection or overbroad domain scope",
-      "required_evidence": "Cookie inventory headers and identity session configuration",
+      "pass_condition": "Every inventoried sensitive cookie meets explicit Secure HttpOnly SameSite host/domain path and prefix requirements according to a pinned per-purpose cookie policy",
+      "fail_condition": "Any security cookie violates the enumerated required attributes or permits an unapproved domain/path scope regardless of risk exception",
+      "required_evidence": "Complete cookie and browser-origin inventory policy matrix response headers and approved-purpose cross-site justification",
       "evidence_modes": [
         "E",
         "I"
@@ -2279,6 +2589,10 @@
           "5-x"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2288,9 +2602,9 @@
       "requirement": "Session expiration",
       "proposed_priority": "P1",
       "applicability_question": "authenticated sessions exist",
-      "pass_condition": "Idle and absolute expiries are defined appropriate to risk and enforced by trusted side",
-      "fail_condition": "Expired server session remains valid contrary to documented policy",
-      "required_evidence": "Session lifetime requirements and authorized expiry validation",
+      "pass_condition": "Each session enforces proposed R3-AUTH-v1 maxima: AAL1 overall 30 days and idle 24 hours; AAL2 overall 24 hours and idle 1 hour; AAL3 overall 12 hours and idle 15 minutes; server and IdP decisions are inventoried",
+      "fail_condition": "Any in-scope AAL1 AAL2 or AAL3 session exceeds either its explicit overall or idle duration or lacks a risk-class time limit; accepted deviations remain non-PASS",
+      "required_evidence": "Versioned R3-AUTH-v1 session class and numeric timeout matrix NIST 800-63B-4 mapping trusted server/IdP settings and authorized expiry/re-authentication fixture evidence",
       "evidence_modes": [
         "I",
         "A"
@@ -2322,6 +2636,10 @@
           "4-vi"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2331,9 +2649,9 @@
       "requirement": "Session invalidation at logout",
       "proposed_priority": "P0",
       "applicability_question": "authenticated logout or account deactivation exists",
-      "pass_condition": "Logout and revocation invalidate the corresponding server-side authority and client data as documented",
-      "fail_condition": "Previously revoked session remains usable in covered action",
-      "required_evidence": "Revocation implementation and authorized post-logout regression record",
+      "pass_condition": "Logout credential change and account disable invalidate every relevant server session refresh/access token and browser or federated artifact according to an enumerated revocation matrix",
+      "fail_condition": "Any session or credential explicitly due for revocation remains usable after that event under a covered user operation",
+      "required_evidence": "Complete session/federation/token artifact inventory revocation contract and negative test matrix across all credential classes",
       "evidence_modes": [
         "I",
         "A"
@@ -2357,6 +2675,10 @@
           "1.4"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2366,9 +2688,9 @@
       "requirement": "Additional authentication for sensitive actions",
       "proposed_priority": "P1",
       "applicability_question": "high-impact account or business operation exists",
-      "pass_condition": "Sensitive operations require fresh proof of identity or step-up consistent with defined impact",
-      "fail_condition": "Stale session can perform defined high-risk action without required confirmation",
-      "required_evidence": "Sensitive-operation list and authorized step-up behavior evidence",
+      "pass_condition": "A reconciled inventory of account payment export administrative and security changes mandates defined fresh authentication or factor step-up per consequence class",
+      "fail_condition": "Any high-impact operation omitted from policy or permitted under older session assurance than the stated mandatory threshold",
+      "required_evidence": "Complete privileged and high-impact operation registry impact-based step-up thresholds exception approval and safe test matrix",
       "evidence_modes": [
         "I",
         "A"
@@ -2401,6 +2723,10 @@
           "9-ii"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2410,9 +2736,9 @@
       "requirement": "Server-side authorization",
       "proposed_priority": "P0",
       "applicability_question": "protected functions resources or roles exist",
-      "pass_condition": "Authorization is enforced by trusted backend for every defined protected operation",
-      "fail_condition": "Client-only check or unauthorized subject can invoke protected function",
-      "required_evidence": "Policy matrix trusted authorization code and independent negative tests",
+      "pass_condition": "Every deployed protected endpoint background function and privileged operation is represented in a reconciled inventory and enforced at a trusted authorization boundary",
+      "fail_condition": "Any real protected operation is missing from the access matrix or accepts an unauthorized principal even when hidden by client UI",
+      "required_evidence": "Complete deployed routes function discovery authorization policy mapping and cross-role negative test coverage",
       "evidence_modes": [
         "I",
         "A"
@@ -2443,6 +2769,10 @@
           "11-ii"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2452,9 +2782,9 @@
       "requirement": "User data isolation",
       "proposed_priority": "P0",
       "applicability_question": "records owned by users groups or roles exist",
-      "pass_condition": "Object and field access checks enforce originating subject permissions including indirect references",
-      "fail_condition": "One user can read or modify another user's restricted record",
-      "required_evidence": "Object-permission matrix and authorized cross-user negative tests",
+      "pass_condition": "Every protected object field and reference pathway enforces explicit authorization for read write delete bulk and indirect operations across registered API paths",
+      "fail_condition": "Any caller can access or change a disallowed object or field via alternate method bulk path or indirect reference",
+      "required_evidence": "Complete object/field inventory authorization relation matrix and cross-identity action-by-action test coverage",
       "evidence_modes": [
         "I",
         "A"
@@ -2480,6 +2810,10 @@
           "11-ii"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2489,9 +2823,9 @@
       "requirement": "Administrative privilege separation",
       "proposed_priority": "P0",
       "applicability_question": "administrative roles and ordinary roles exist",
-      "pass_condition": "Administrative privileges are separated and restricted to approved identities with change approval",
-      "fail_condition": "Ordinary user receives admin action or excessive privilege by default",
-      "required_evidence": "Role policy assignments and authorized privilege negative tests",
+      "pass_condition": "Effective privileges for human service inherited default and break-glass roles match a signed admin-capability matrix with restricted and time-bounded elevation",
+      "fail_condition": "Any ordinary service inherited or default identity performs an unapproved administrative action or exceeds its explicit privilege scope",
+      "required_evidence": "Full effective role and grant inventory admin capability matrix emergency elevation policy and tested denied operations",
       "evidence_modes": [
         "I",
         "A"
@@ -2515,6 +2849,10 @@
           "1.11"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2544,6 +2882,10 @@
           "4.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2553,9 +2895,9 @@
       "requirement": "Least privilege service accounts",
       "proposed_priority": "P0",
       "applicability_question": "service identities and API credentials exist",
-      "pass_condition": "Each service account has minimal scopes resource permissions and rotation owner",
-      "fail_condition": "Service credential has broad undocumented admin rights",
-      "required_evidence": "Service IAM policy effective grants and owner approval record",
+      "pass_condition": "Every service identity has a complete grant inventory and justified minimum resource/action privileges with forbidden wildcard or admin grants unless reported as separately accepted non-PASS exceptions",
+      "fail_condition": "Any service identity holds unneeded admin wildcard or resource permission regardless of whether documented or approved as a risk exception",
+      "required_evidence": "Reconciled service account registry effective IAM grants least-privilege capability matrix and separate residual-risk record",
       "evidence_modes": [
         "I",
         "O"
@@ -2582,6 +2924,10 @@
           "1-iv"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2591,9 +2937,9 @@
       "requirement": "Timely account revocation",
       "proposed_priority": "P1",
       "applicability_question": "human or service accounts can be disabled",
-      "pass_condition": "Provisioning/deprovisioning workflow promptly revokes rights sessions and tokens to approved SLA",
-      "fail_condition": "Departed identity retains access beyond assigned revocation SLA",
-      "required_evidence": "IAM workflow logs and revocation timestamps",
+      "pass_condition": "Each departed or disabled identity loses account access service credentials sessions API keys and federation grants within the versioned numeric SLA for that risk class",
+      "fail_condition": "Any authority listed in the full deprovisioning matrix remains usable after its required revocation deadline",
+      "required_evidence": "Complete account and delegated credential inventory timed disable/revocation event logs and pinned per-role revocation SLA",
       "evidence_modes": [
         "I",
         "O"
@@ -2614,6 +2960,10 @@
           "11"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2636,6 +2986,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "ASVS",
+        "pointer": "v5.0.0-16.3.2",
+        "reason": "Audit important privilege changes; source clause concerns authorization decision logs, not exact role-change evidence."
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2670,6 +3027,10 @@
           "1.1–1.3"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2701,6 +3062,10 @@
           "2-ii"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2748,6 +3113,10 @@
           "User content display"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2789,6 +3158,10 @@
           "State change protection"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2823,6 +3196,10 @@
           "3-iii"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2852,6 +3229,10 @@
           "v5.0.0-15.3.2"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2889,6 +3270,10 @@
           "8-iii"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2917,6 +3302,10 @@
           "v5.0.0-1.5.3"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2945,6 +3334,10 @@
           "v5.0.0-1.3.7"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -2954,9 +3347,9 @@
       "requirement": "Input validation and output encoding",
       "proposed_priority": "P0",
       "applicability_question": "dynamic input validation or context-specific rendering exists",
-      "pass_condition": "Schemas validate trusted-domain values and outputs are encoded for their actual destination interpreter",
-      "fail_condition": "Input accepted contrary to defined schema or output interpreted as commands",
-      "required_evidence": "Schema definitions and contextual output-sink review with fixtures",
+      "pass_condition": "Every inventoried untrusted input has trusted-boundary schema validation and every outbound interpreter sink has documented context-specific safe encoding with tested coverage",
+      "fail_condition": "Any deployed input or output sink is unreviewed or violates its required schema or interpreter encoding behavior",
+      "required_evidence": "Complete input/source sink and destination-interpreter registry code-to-schema map and scenario-specific negative fixture coverage",
       "evidence_modes": [
         "I",
         "A"
@@ -3015,6 +3408,10 @@
           "User content storage"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3056,6 +3453,10 @@
           "7.1–7.9"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3096,6 +3497,10 @@
           "7.10"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3105,9 +3510,9 @@
       "requirement": "Appropriate API authentication",
       "proposed_priority": "P0",
       "applicability_question": "API endpoints exposed to users or peers",
-      "pass_condition": "Each protected API requires verified identity or documented intentional public access across all paths",
-      "fail_condition": "Unauthenticated call performs action requiring identity",
-      "required_evidence": "API specification auth middleware and authorized negative cases",
+      "pass_condition": "Every actual API operation has an accountable classification as public or protected with explicit public data/action justification and trusted authentication on protected paths",
+      "fail_condition": "Any deployed API endpoint lacks access classification or allows unauthenticated protected action outside its approved owner-attested public scope",
+      "required_evidence": "Complete discovered API route inventory owner-reviewed classification source middleware policy and cross-path denied-call fixtures",
       "evidence_modes": [
         "I",
         "A"
@@ -3139,6 +3544,10 @@
           "v5.0.0-13.2.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3165,6 +3574,10 @@
           "v5.0.0-10.3.2"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3174,9 +3587,9 @@
       "requirement": "Request schema validation",
       "proposed_priority": "P0",
       "applicability_question": "API accepts structured parameters or HTTP methods",
-      "pass_condition": "Inbound requests enforce documented types methods ranges and required fields at trust boundary",
-      "fail_condition": "Invalid schema or unsupported method changes protected state",
-      "required_evidence": "OpenAPI/schema validator and safe malformed-input fixtures",
+      "pass_condition": "Each API route validates declared methods types required fields bounds content types and unknown fields against its versioned contract before trusted processing",
+      "fail_condition": "Any in-scope request violating the approved schema or method contract is accepted as valid even without a visible state change",
+      "required_evidence": "Complete API route and method discovery versioned schema effective validator configuration and isolated invalid-input fixtures",
       "evidence_modes": [
         "I",
         "A"
@@ -3193,6 +3606,10 @@
           "v5.0.0-4.1.4"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3220,6 +3637,10 @@
           "v5.0.0-15.3.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3247,6 +3668,10 @@
           "v5.0.0-4.3.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3256,9 +3681,9 @@
       "requirement": "Trusted integration and webhook verification",
       "proposed_priority": "P0",
       "applicability_question": "webhook or server-to-server callbacks exist",
-      "pass_condition": "Inbound callbacks validate trusted sender authenticity payload integrity and replay controls where warranted",
-      "fail_condition": "Forged or replayed callback executes a privileged action",
-      "required_evidence": "Integration signing contract key policy and isolated negative fixtures",
+      "pass_condition": "Every webhook with privilege payment account data or other state-changing effects enforces sender authentication message integrity and mandatory replay suppression or idempotent no-repeat effects for a bounded signed delivery window",
+      "fail_condition": "Any state-changing callback permits duplicate unintended side effects or accepts unauthenticated unsigned or expired/replayed privileged messages even where provider retries are allowed",
+      "required_evidence": "All callback effect and delivery contracts signatures timestamps nonce or event IDs idempotency storage TTL and independent bounded replay fixtures",
       "evidence_modes": [
         "I",
         "A"
@@ -3269,6 +3694,13 @@
       "na_rule": "N/A requires documented absence of the relevant feature and reviewer approval; a provider-managed feature requires supplier evidence, not N/A.",
       "evidence_freshness": "Configuration/runtime observations must match the deployed release; operational evidence must be within the approved review cycle and state its time window.",
       "source_pointers": {},
+      "source_basis": {
+        "kind": "WSB_derived",
+        "source": "ASVS",
+        "pointer": "v5.0.0-13.2.1",
+        "reason": "Webhook signature/replay verification is an integration-specific extension beyond generic backend authentication."
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3307,6 +3739,10 @@
           "v5.0.0-9.2.4"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3347,6 +3783,10 @@
           "User content storage"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3356,9 +3796,9 @@
       "requirement": "Data collection minimization",
       "proposed_priority": "P1",
       "applicability_question": "site collects user or operational data",
-      "pass_condition": "Each collected personal/sensitive field has a documented necessary purpose and retention decision",
-      "fail_condition": "Sensitive field collected without justified purpose or owner",
-      "required_evidence": "Data inventory form/telemetry register and minimization review",
+      "pass_condition": "Every inventoried collection field maps to a documented necessity justification processing owner data class retention period and review of less intrusive alternatives",
+      "fail_condition": "Any collected personal or sensitive field lacks approved necessity owner classification or lifecycle documentation in the reconciled field registry",
+      "required_evidence": "Field-level form API telemetry and analytics inventory accountable owner/legal attestation retention matrix and minimization decision record",
       "evidence_modes": [
         "O",
         "I"
@@ -3376,6 +3816,10 @@
           "PII"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3413,6 +3857,10 @@
           "7"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3439,6 +3887,10 @@
           "v5.0.0-16.2.5"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3465,6 +3917,10 @@
           "v5.0.0-14.2.7"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3474,9 +3930,9 @@
       "requirement": "Third-party data sharing governance",
       "proposed_priority": "P1",
       "applicability_question": "personal or confidential data shared with third parties",
-      "pass_condition": "Each shared data category and recipient has an approved purpose lawful basis and documented contractual constraints",
-      "fail_condition": "Undeclared party receives nonpublic data beyond approved purpose",
-      "required_evidence": "Processor register contractual approvals and outbound data-flow evidence",
+      "pass_condition": "Every actual recipient and data category is reconciled to a scoped dated owner/legal attestation of purpose lawful basis contract and allowed outbound data flow",
+      "fail_condition": "Any observed sharing lacks identified recipient authorized data class purpose accountable approval or applicable contractual obligation",
+      "required_evidence": "Complete recipients and data-flow inventory scoped legal/owner attestation supplier contracts and deployment-specific outbound sharing review",
       "evidence_modes": [
         "O",
         "I"
@@ -3500,6 +3956,10 @@
           "PII"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3531,6 +3991,10 @@
           "4"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3540,9 +4004,9 @@
       "requirement": "High-risk dependency findings addressed",
       "proposed_priority": "P0",
       "applicability_question": "deployable dependencies have security advisories",
-      "pass_condition": "Known affected dependencies are fixed or assigned dated exception within approved remediation timeframe",
-      "fail_condition": "Known overdue critical dependency remains unmitigated without signed exception",
-      "required_evidence": "SCA/dependency advisory output and remediation register",
+      "pass_condition": "Every confirmed affected production dependency is remediated or independently verified not affected; risk acceptance alone is not a technical PASS",
+      "fail_condition": "Any known applicable dependency vulnerability remains active even when a dated risk exception has been approved",
+      "required_evidence": "Scoped SCA dependency inventory triage and remediation evidence plus separately tracked accepted-risk exceptions",
       "evidence_modes": [
         "I",
         "O"
@@ -3575,6 +4039,10 @@
           "Dependencies"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3584,9 +4052,9 @@
       "requirement": "End-of-life component replacement plan",
       "proposed_priority": "P1",
       "applicability_question": "runtime component end of support known",
-      "pass_condition": "Unsupported components have replacement plan with owner deadline and compensating approval where needed",
-      "fail_condition": "Unsupported critical package in production with no approved lifecycle plan",
-      "required_evidence": "Lifecycle inventory upgrade roadmap and exception record",
+      "pass_condition": "Every known EOL component has a named migration owner target date interim controls and a linked separate technical-status finding; this PASS covers planning only",
+      "fail_condition": "An EOL component lacks a dated owned migration plan or its ongoing technical risk has been obscured as remediated",
+      "required_evidence": "Lifecycle inventory owner-approved migration schedule and separate active EOL findings in H01 H02 or H03",
       "evidence_modes": [
         "O",
         "I"
@@ -3601,6 +4069,10 @@
           "v5.0.0-3.7.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3627,6 +4099,10 @@
           "v5.0.0-3.6.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3636,9 +4112,9 @@
       "requirement": "Secrets protected in build and deployment",
       "proposed_priority": "P0",
       "applicability_question": "CI/CD compiles or deploys site",
-      "pass_condition": "Production keys remain in approved secret store rather than source logs or build artifacts and restricted jobs use minimum grants",
-      "fail_condition": "Active production secret exposed in CI log/public artifact or accessible to untrusted job",
-      "required_evidence": "Pipeline config permissions and sanitized secret-scanning evidence",
+      "pass_condition": "Every deployed production secret identity is reconciled across all source repositories historical CI logs build and registry artifacts cache secrets store and runtime configuration with unauthorized exposure findings separately resolved",
+      "fail_condition": "Any live secret identity is unaccounted for in the source/log/artifact/runtime reconciliation or present in an unapproved job path regardless of partial clean scans",
+      "required_evidence": "Complete production secret metadata inventory reconciled source branches historical job logs build output container registries runtime secret mounts scan windows and supplier provenance",
       "evidence_modes": [
         "I",
         "O"
@@ -3653,6 +4129,10 @@
           "v5.0.0-13.3.1"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3682,6 +4162,10 @@
           "Deploy authority"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3691,9 +4175,9 @@
       "requirement": "Review and test changes",
       "proposed_priority": "P1",
       "applicability_question": "production changes are made",
-      "pass_condition": "Sensitive changes receive required independent review and appropriate security test evidence before production",
-      "fail_condition": "Material unreviewed change deployed contrary to approved process",
-      "required_evidence": "Version-control PR approvals CI results and release record",
+      "pass_condition": "Every deployed application infrastructure policy and emergency change is classified under an approved change-class matrix with mandatory independent review and relevant security test evidence",
+      "fail_condition": "Any in-scope release lacks required reviewer approval documented emergency exception or specified security test for its change class",
+      "required_evidence": "Complete release commit and deployment inventory change risk classes reviewer approvals CI evidence and emergency-change reconciliation",
       "evidence_modes": [
         "O",
         "I"
@@ -3716,6 +4200,10 @@
           "Security review"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3742,6 +4230,10 @@
           "Automated testing"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3781,6 +4273,10 @@
           "v5.0.0-5.2.6"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3790,9 +4286,9 @@
       "requirement": "High-cost operation abuse safeguards",
       "proposed_priority": "P1",
       "applicability_question": "workflows may be abused by repeated or automated requests",
-      "pass_condition": "Abuse controls restrict volume/frequency of cost-sensitive operations and alerts are actionable",
-      "fail_condition": "Unbounded repeat operation violates documented anti-abuse tolerance",
-      "required_evidence": "Abuse risk analysis quota config and synthetic rejection evidence",
+      "pass_condition": "Every inventoried expensive or abuse-sensitive operation has quantitative per-actor global rate concurrency and cost limits with working rejection and escalation",
+      "fail_condition": "Any inventory operation can exceed its required numeric throughput or cost budget without the designated protective response",
+      "required_evidence": "Complete abuse-operation matrix quantified thresholds effective quotas alert policy and isolated synthetic limit verification",
       "evidence_modes": [
         "I",
         "O"
@@ -3808,6 +4304,10 @@
           "v5.0.0-2.4.2"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3837,6 +4337,10 @@
           "Uptime"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3867,6 +4371,10 @@
           "Backups"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3893,6 +4401,10 @@
           "Hosting backups"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3918,6 +4430,10 @@
           "Report and recover"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3944,6 +4460,10 @@
           "3.3"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -3988,6 +4508,10 @@
           "Logs and monitoring"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -4025,6 +4549,10 @@
           "Logs and monitoring"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -4052,6 +4580,10 @@
           "v5.0.0-16.4.3"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -4093,6 +4625,10 @@
           "Logs and monitoring"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -4120,6 +4656,10 @@
           "Review"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -4154,6 +4694,10 @@
           "4"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -4190,6 +4734,10 @@
           "Security review"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -4222,6 +4770,10 @@
           "Emergency contact"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "reviewer_attested_operational",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     },
@@ -4248,6 +4800,10 @@
           "20"
         ]
       },
+      "source_basis": {
+        "kind": "source_conceptual_reference_not_equivalence"
+      },
+      "verification_level": "mixed_evidence_still_requires_review",
       "scope": "S1–S4 by actual service feature, including CMS administration",
       "rule_status": "draft_requires_independent_acceptance_review"
     }

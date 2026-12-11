@@ -1,0 +1,1077 @@
+{
+  "status": "second_model_advisory_not_human_signoff",
+  "reviewed_count": 130,
+  "flagged_count": 56,
+  "by_severity": {
+    "BLOCKER": 10,
+    "MAJOR": 45,
+    "MINOR": 1
+  },
+  "metadata_warnings": [],
+  "batches": [
+    {
+      "name": "wsb-r3-secondary-a-h.json",
+      "coverage": 64,
+      "findings": 29,
+      "severity_counts": {
+        "major": 21,
+        "blocker": 8
+      },
+      "original_path": "research/r3-secondary/raw/wsb-r3-secondary-a-h.json"
+    },
+    {
+      "name": "wsb-r3-secondary-i-p.json",
+      "coverage": 66,
+      "findings": 27,
+      "severity_counts": {
+        "major": 24,
+        "minor": 1,
+        "blocker": 2
+      },
+      "original_path": "research/r3-secondary/raw/wsb-r3-secondary-i-p.json"
+    }
+  ],
+  "records": [
+    {
+      "id": "A01",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "A02",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "A03",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "A04",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "fail_condition permits an \"approved risk decision\" in place of data classification, so an unclassified sensitive system can avoid FAIL despite the original classification requirement.",
+      "second_model_recommendation": "Replace fail_condition with: \"Any processing service lacks documented data classes, CIA/business-impact rating, and threat-priority assessment.\" Record risk acceptance separately as an exception state; do not make it an alternative PASS/FAIL predicate.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "A05",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "A06",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "B01",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "B02",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "pass_condition requires a renewal alert before the deadline, but fail_condition detects only an actual expiry without owner or notification. A missing or disabled alert can therefore evade FAIL until too late.",
+      "second_model_recommendation": "Replace fail_condition with: \"Any in-scope domain lacks verified registrant, accountable renewal owner, current expiry date, or a tested alert configured before the approved renewal threshold.\"",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "B03",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "B04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "B05",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "When organizational policy requires CAA, an absent or malformed CAA record is not a stated FAIL condition.",
+      "second_model_recommendation": "Add to fail_condition: \"or a required hostname has no valid CAA record.\" Define the hostname inventory and approved issuer identifiers in required_evidence.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "B06",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "B07",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "C01",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "C02",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "fail_condition covers only unintended public sensitive-service ingress, while pass_condition also requires least-privilege egress, internal paths, ports, and roles. Overbroad egress or lateral rules can avoid FAIL.",
+      "second_model_recommendation": "Replace fail_condition with: \"Any effective ingress or egress rule permits an undocumented destination, source, port, protocol, or role, including public and internal trust boundaries.\" Require effective-rule exports and topology for every listed boundary.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "C03",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "fail_condition tests unauthorized networks only, not unapproved identities from an approved network; this does not fully verify the stated identity-and-network restriction.",
+      "second_model_recommendation": "Replace fail_condition with: \"The database accepts a connection from an unapproved identity or from an unauthorized network.\" Require an effective authorization matrix and authorized negative tests for both dimensions.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "C04",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "An authenticated but insufficiently privileged user, or an unrestricted public management interface, may violate pass_condition without matching the unauthenticated-only FAIL observation.",
+      "second_model_recommendation": "Replace fail_condition with: \"Any management interface permits administration by an unapproved identity, from an unauthorized network, or without the documented equivalent access barrier.\"",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "C05",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "fail_condition only fails an unrestricted frontend-to-database privilege when it is \"undocumented\"; a documented but excessive privilege can evade failure.",
+      "second_model_recommendation": "Replace fail_condition with: \"Any frontend runtime identity has direct database-administration or infrastructure privilege beyond the approved least-privilege role matrix.\"",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "C06",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "BLOCKER",
+      "second_model_concern": "pass_condition treats \"formally accepted nondeployment\" of a required edge/WAF control as PASS, conflating accepted risk with technical compliance.",
+      "second_model_recommendation": "Remove \"or formally accepted nondeployment\" from pass_condition. Where the risk analysis requires edge enforcement, require deployed effective enforcement for PASS; record nondeployment only as a time-bounded exception with a non-PASS result.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "C07",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "BLOCKER",
+      "second_model_concern": "fail_condition excludes services below \"accepted tolerance,\" allowing an accepted residual DDoS risk to be reported as PASS rather than separately excepted.",
+      "second_model_recommendation": "Replace pass_condition with measurable capacity, escalation, and exercise predicates tied to the documented availability objective. Replace fail_condition with absence or failure of those predicates; represent risk acceptance separately from PASS.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "C08",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "applicability_question applies when either IP family is supported, while pass_condition requires equivalence across both active families. Single-stack systems are therefore applicable but cannot be objectively evaluated.",
+      "second_model_recommendation": "Replace applicability_question with: \"both IPv4 and IPv6 are active for an in-scope service.\" Add an N/A evidence requirement proving that the other family is not active or routable.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "D01",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "BLOCKER",
+      "second_model_concern": "The original control requires HTTPS across in-scope services, but pass_condition and fail_condition cover only sensitive endpoints. A public in-scope endpoint accepting plaintext HTTP can pass.",
+      "second_model_recommendation": "Replace pass_condition with: \"Every in-scope public service endpoint either serves HTTPS using the approved configuration or is disabled.\" Replace fail_condition with: \"Any in-scope endpoint accepts plaintext HTTP other than a documented redirect-only endpoint with no response body or sensitive exchange.\"",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "D02",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "BLOCKER",
+      "second_model_concern": "The original requirement is HTTP upgraded to HTTPS or disabled; the rule permits non-sensitive user-facing HTTP indefinitely and tests only sensitive exposure or unsafe redirects.",
+      "second_model_recommendation": "Replace pass_condition with: \"Each in-scope HTTP endpoint is disabled or redirects to its HTTPS equivalent before serving content.\" Replace fail_condition with: \"Any in-scope HTTP endpoint serves a response other than the approved HTTPS redirect behavior.\"",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "D03",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "D04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "D05",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "A locally approved but weak TLS policy can satisfy both the PASS and FAIL wording, making the requirement circular rather than an objective secure-protocol test.",
+      "second_model_recommendation": "Require a named, versioned cryptographic baseline with explicit allowed and prohibited protocol versions in required_evidence. Replace fail_condition with acceptance of any version prohibited by that baseline; report deviations as non-PASS exceptions.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "D06",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "The PASS/FAIL pair is circular around an organization-approved baseline and does not define objective prohibited algorithms, parameters, or server-preference requirements.",
+      "second_model_recommendation": "Require a versioned cryptographic profile defining allowed suites, key exchanges, key sizes, signature algorithms, and preference behavior. Make negotiation of any prohibited profile element a FAIL.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "D07",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "D08",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "The original control prohibits insecure mixed content, but fail_condition only covers executable mixed resources and pass_condition permits broad \"supported exceptions.\" Passive insecure resources can pass.",
+      "second_model_recommendation": "Replace pass_condition with: \"All in-scope rendered pages load no HTTP subresource after redirect resolution.\" Replace fail_condition with: \"Any in-scope rendered page loads an HTTP subresource.\" Track compatibility exceptions separately, not as PASS.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "E01",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "Terms including \"limits,\" \"dangerous directives,\" and \"approved compatibility design\" lack measurable criteria; a permissive CSP may be approved and still pass.",
+      "second_model_recommendation": "Define route-specific allowed source expressions and prohibited directive/value combinations in required_evidence. Replace pass_condition with conformance to that versioned matrix, and make any undeclared source expression or prohibited directive/value a FAIL.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "E02",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "E03",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "Missing nosniff becomes FAIL only when an exploitable ambiguity is demonstrated, although the original control requires MIME-sniffing protection on applicable resources.",
+      "second_model_recommendation": "Replace fail_condition with: \"Any applicable script, stylesheet, downloadable executable, or other defined resource class lacks X-Content-Type-Options: nosniff.\" Define applicable resource classes in required_evidence.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "E04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "E05",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "E06",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "E07",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "pass_condition is limited to \"representative responses,\" so a selected sample can pass while unreviewed response types have incorrect content types.",
+      "second_model_recommendation": "Require a complete response/content-type inventory or a documented statistically justified sampling plan with coverage thresholds. Replace pass_condition with conformance for every inventory entry in scope.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "E08",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "E09",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "pass_condition allows version-revealing headers through a \"low-risk exception,\" conflating an accepted disclosure with PASS and leaving low-risk undefined.",
+      "second_model_recommendation": "Remove the exception from pass_condition. Define prohibited header names/patterns and required business purpose for any retained header; record an approved residual disclosure as an exception, not PASS.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "E10",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "F01",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "F02",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "F03",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "fail_condition detects anonymous access only. An authenticated but unauthorized principal retrieving a database dump, backup, or export can evade FAIL.",
+      "second_model_recommendation": "Replace fail_condition with: \"Any principal outside the approved artifact access matrix can list, retrieve, modify, or restore a protected database dump, backup, or administrative export.\" Require effective storage/IAM evidence and authorized negative tests.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "F04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "F05",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "An untrusted caller reaching a debug or test route that does not immediately expose a \"sensitive function\" may evade FAIL despite the original restriction on development and debugging access.",
+      "second_model_recommendation": "Replace fail_condition with: \"An untrusted caller can reach any production debug, test, diagnostic, or development route not explicitly listed as public in the approved route inventory.\"",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "F06",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "F07",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "F08",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "F09",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "G01",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "G02",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "Unlike the documented bounded-observation requirement, the rule has no named sources, observation dates, or lookback window. \"No unresolved\" can become an unbounded no-known-phishing claim.",
+      "second_model_recommendation": "Replace pass_condition with: \"Named dated phishing/brand-abuse sources and the incident queue, over the recorded lookback window and in-scope domains, contain no unresolved confirmed finding.\" Add source names, dates, scope, lookback, and triage disposition to required_evidence.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "G03",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "G04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "G05",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "fail_condition requires an unauthorized change to be \"accepted as legitimate.\" A confirmed unauthorized production change that is detected or merely triaged can still evade FAIL, contrary to authorized-changes-only.",
+      "second_model_recommendation": "Replace fail_condition with: \"Any confirmed production content change lacks an approved publishing identity and linked approved change record.\" Report remediation/triage separately from the control result.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "G06",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "The rule omits named search/content sources and a dated lookback window, despite the documentation requiring bounded observations for SEO-spam claims.",
+      "second_model_recommendation": "Replace pass_condition with: \"Named dated search/content-review sources, over the recorded lookback window and indexed-page scope, contain no unresolved confirmed SEO-spam finding.\" Add the source set, dates, coverage, and triage record to required_evidence.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "G07",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "G08",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "H01",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "BLOCKER",
+      "second_model_concern": "pass_condition permits an unsupported operating system under an \"approved exception,\" directly converting accepted risk into PASS for a control requiring supported operating systems.",
+      "second_model_recommendation": "Remove \"and approved exception\" from pass_condition. Require vendor-supported status or, for provider-managed runtime, a scoped supplier attestation of supported lifecycle status; report unsupported systems only as FAIL or a separate time-bounded exception.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "H02",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "BLOCKER",
+      "second_model_concern": "A high-priority runtime flaw can be merely tracked under an approved policy and pass, despite the original patched-server/runtime requirement.",
+      "second_model_recommendation": "Require remediation within an explicit, versioned SLA for PASS. Make an overdue applicable security fix a FAIL regardless of acceptance; record any approved deferral as a non-PASS exception with owner, expiry, and compensating control.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "H03",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "BLOCKER",
+      "second_model_concern": "The FAIL condition exempts unsupported or overdue exploitable CMS versions when an exception exists, allowing accepted risk to satisfy the patched-CMS control.",
+      "second_model_recommendation": "Make any unsupported CMS core or overdue applicable security update a FAIL. Keep approved deferrals in a separate exception register and require supplier/owner attestation where CMS operation is provider-managed.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "H04",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "BLOCKER",
+      "second_model_concern": "The FAIL condition exempts known vulnerable or unmaintained enabled extensions when an exception exists, allowing accepted risk to satisfy the patching requirement.",
+      "second_model_recommendation": "Make any enabled vulnerable, unsupported, or overdue extension/theme a FAIL. Record a time-bounded exception separately and require compensating controls without changing the control outcome to PASS.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "H05",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "H06",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "H07",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "H08",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "pass_condition covers production data, secrets, and privileged roles but not the broader production/development separation required by the original control, such as deployment identities, compute/network boundaries, and release paths.",
+      "second_model_recommendation": "Expand required_evidence and pass_condition to cover a production/nonproduction environment matrix for data, credentials, IAM roles, deployment identities, network paths, compute/storage tenancy, and release pipelines. Add FAIL for any undocumented cross-environment production access or shared privileged deployment path.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "I01",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“approved MFA” and “appropriate to account risk” permit a weak owner-defined policy to satisfy PASS; the applicability text also extends an administrator-MFA control to undefined “sensitive authentication.”",
+      "second_model_recommendation": "Replace pass_condition with an account inventory-based predicate: enumerate privileged and sensitive roles, specify required MFA factors, approved recovery/break-glass paths, and require each path to enforce the listed policy; split sensitive non-administrator authentication into a separate control or define it precisely.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "I02",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "PASS depends on unspecified “approved current” length, composition, breached-password, and paste requirements, so approval can circularly define compliance.",
+      "second_model_recommendation": "Add a versioned password-policy profile or explicit per-provider values and exception process; require evidence of every local/delegated authentication provider and test cases for each stated requirement.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "I03",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“approved” hashing algorithm and “current” work factor are not measurable, allowing obsolete parameters to pass under a locally approved policy.",
+      "second_model_recommendation": "Name a versioned password-hashing standard with permitted algorithms, minimum parameter values, review date, and migration requirement; require deployed verifier configuration or supplier attestation explicitly labeled operational/supplier-attested.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "I04",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“relevant authentication paths” and “risk-based” controls have no complete endpoint/path inventory or measurable threshold, creating false-negative coverage gaps.",
+      "second_model_recommendation": "Require an inventory of login, recovery, federation, API, and administrator paths; define rate, lockout, enumeration, and detection expectations per path, with bounded authorized test cases.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "I05",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "Token entropy, identity proofing, and factor-bypass protections are asserted without measurable minimums or a complete recovery-flow inventory.",
+      "second_model_recommendation": "Require a recovery-flow inventory and versioned requirements for token entropy, expiry, single use, binding, identity verification, notification, and enrolled-factor reset; test each flow against the stated predicates.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "I06",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“rotated as appropriate” leaves rotation events and session types undefined, so an unsafe fixation or privilege-change path can evade review.",
+      "second_model_recommendation": "Enumerate session/token types and define required rotation events, server validation, entropy source, and rejection cases for each; bind evidence to the deployed release.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "I07",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“correct” settings “for their threat model” is not an acceptance criterion; a permissive threat model can make insecure cookie scope or attributes pass.",
+      "second_model_recommendation": "Require a complete security-cookie inventory with purpose, host/path/domain, cross-site need, and explicit Secure/HttpOnly/SameSite/prefix requirements; require a reasoned operational attestation for any exception.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "I08",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "The rule permits any owner-defined expiry as “appropriate to risk,” including no meaningful expiry, without a maximum or exception decision.",
+      "second_model_recommendation": "Specify idle and absolute timeout profiles by session/account class, a trusted enforcement point, and time-bounded exceptions; test expiry and renewal for every session class.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "I09",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“corresponding server-side authority” can omit client-held or federated credentials from the invalidation scope, yielding a false PASS after logout.",
+      "second_model_recommendation": "Require an inventory of all session, refresh, access, federation, and browser artifacts and state the logout/deactivation invalidation behavior for each; test covered actions after each revocation event.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "I10",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“defined high-risk action” allows omission of sensitive operations from the definition, turning scope omission into PASS.",
+      "second_model_recommendation": "Require an impact-based inventory of account, payment, data-export, privilege, and security-setting actions; define step-up/fresh-authentication requirements and explicit owner-attested exclusions.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "J01",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“every defined protected operation” is circular when the protected-operation inventory is incomplete; evidence does not require discovery or coverage reconciliation.",
+      "second_model_recommendation": "Require a deployed endpoint/function inventory reconciled to the authorization matrix, including background and provider-managed operations, and negative tests for every operation class.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "J02",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "A permission matrix plus selected cross-user tests cannot objectively establish coverage of all object types, fields, indirect references, and mutation paths.",
+      "second_model_recommendation": "Require object/field/reference inventory mapped to authorization decisions and a documented test matrix covering read, write, delete, bulk, indirect-reference, and alternate API paths.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "J03",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“approved identities” and “change approval” do not define privilege boundaries or cover break-glass, service, inherited, and default roles.",
+      "second_model_recommendation": "Require an effective-role inventory, defined administrative capabilities, default-deny/least-privilege rules, time-bounded break-glass process, and tests showing each non-admin role is denied each admin capability.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "J04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "J05",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“minimal scopes” and “broad undocumented admin rights” are circular: a broad grant can be documented and still pass.",
+      "second_model_recommendation": "Require a service-identity inventory with justified resource/action grants, prohibited wildcard/admin grants unless time-bounded exception, credential lifecycle, and owner attestation; compare effective IAM policy to that inventory.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "J06",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“promptly” and “approved SLA” have no fixed measurement or complete account/access-artifact scope, allowing late revocation to pass under a weak SLA.",
+      "second_model_recommendation": "Define revocation deadlines by identity risk and enumerate accounts, sessions, API keys, federation grants, and service credentials; measure disable-to-revocation timestamps against the approved, versioned SLA.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "J07",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MINOR",
+      "second_model_concern": "source_pointers is empty even though the versioned source register identifies this as a WSB-derived extension; reviewers could incorrectly infer an unmapped official-source requirement.",
+      "second_model_recommendation": "Add an explicit source_basis field such as `WSB-derived` referencing research/r2-origin-exceptions.json J07, and state that the ASVS association is contextual rather than compliance equivalence.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K01",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K02",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K03",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K05",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K06",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K07",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K08",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K09",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K10",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "This is a broad composite rule, and the schema/sink evidence does not require an inventory of all inputs and output interpreters; partial review can produce PASS while an unreviewed sink remains unsafe.",
+      "second_model_recommendation": "Split input validation and context-specific output encoding into atomic acceptance cases, or require complete input/source and output/sink inventories with coverage evidence for every listed item.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K11",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "K12",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "L01",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“documented intentional public access” is insufficient to distinguish genuinely public operations from an undocumented or wrongly classified protected operation.",
+      "second_model_recommendation": "Require an API inventory with owner-attested data/action classification, public-access rationale, and authentication requirement for every operation; label the classification attestation as operational rather than independently machine-verified.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "L02",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "L03",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "The FAIL condition only addresses malformed requests that change protected state, so acceptance of invalid requests without an immediate state change can evade the request-schema-validation control.",
+      "second_model_recommendation": "Require an endpoint/method inventory and define rejection behavior for invalid types, unknown fields, ranges, content types, and methods; make acceptance of an invalid request contrary to its schema a FAIL regardless of immediate state change.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "L04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "L05",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "L06",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“replay controls where warranted” has no decision criterion, allowing a callback with privileged effects to pass without replay protection; source_pointers is also empty despite the documented WSB-derived origin.",
+      "second_model_recommendation": "Define when replay protection is mandatory based on callback effects and delivery semantics, require a callback inventory and bounded replay tests, and add `source_basis: WSB-derived` referencing the L06 origin exception.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "L07",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "M01",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "M02",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "A documented “necessary purpose” is self-asserted and cannot objectively establish data minimization; it can convert collection approval into PASS.",
+      "second_model_recommendation": "Require a field-level inventory linking each collection point to necessity, data class, owner, retention, and less-intrusive alternative review; label necessity determinations as accountable-owner/legal attestations, not machine verification.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "M03",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "M04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "M05",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "M06",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "Purpose, lawful basis, and contractual constraints are operational/legal assertions, but the rule presents register and contract artifacts as sufficient objective verification.",
+      "second_model_recommendation": "Require recipient/category/data-flow reconciliation and explicit owner/supplier attestations with scope, date, and covered services; label these as operational/legal evidence and do not claim independent machine verification.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "N01",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "N02",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "BLOCKER",
+      "second_model_concern": "PASS expressly permits a known affected dependency to remain vulnerable under a dated exception, conflating accepted risk with technical PASS.",
+      "second_model_recommendation": "Change pass_condition so PASS requires remediation or a verified non-exploitable/non-affected determination; represent approved exceptions as a separate EXCEPTION/ACCEPTED_RISK state that remains non-PASS and retains due date and compensating controls.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "N03",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "BLOCKER",
+      "second_model_concern": "PASS permits unsupported production components with a replacement plan and compensating approval, conflating accepted lifecycle risk with a passing control.",
+      "second_model_recommendation": "Require supported production components for PASS; represent any approved unsupported-component plan as EXCEPTION/ACCEPTED_RISK, not PASS, with scope, owner, compensating controls, and expiry.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "N04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "N05",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "Pipeline configuration and sanitized secret-scanning evidence do not establish that all active production secrets are absent from source, logs, and artifacts; limited scans create a false-negative PASS.",
+      "second_model_recommendation": "Require a deployed-secret inventory reconciled to CI/CD repositories, job logs, artifacts, registries, and runtime configuration; record scanner scope/history and supplier attestations where inspection is unavailable, without treating absence of findings as proof.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "N06",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "N07",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“sensitive,” “material,” and “appropriate security test” are undefined, allowing a change classification process to exclude a meaningful production change from review or testing.",
+      "second_model_recommendation": "Define change classes and mandatory review/test evidence for each, including emergency changes and infrastructure/policy changes; require an owner-attested classification record tied to the deployed revision.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "N08",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "O01",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "O02",
+      "second_model_verdict": "FLAGGED",
+      "second_model_severity": "MAJOR",
+      "second_model_concern": "“cost-sensitive operations” and “documented anti-abuse tolerance” are self-defined, so an unbounded or impractical threshold can satisfy PASS.",
+      "second_model_recommendation": "Require an operation inventory, abuse scenarios, quantified per-actor and global rate/concurrency/cost limits, and bounded authorized tests proving enforcement and alert behavior.",
+      "human_independent_signoff": false
+    },
+    {
+      "id": "O03",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "O04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "O05",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "O06",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "O07",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "P01",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "P02",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "P03",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "P04",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "P05",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "P06",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "P07",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "P08",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    },
+    {
+      "id": "P09",
+      "second_model_verdict": "NO_ISSUE_FLAGGED",
+      "second_model_severity": null,
+      "second_model_concern": null,
+      "second_model_recommendation": null,
+      "human_independent_signoff": false
+    }
+  ],
+  "limitation": "Source-independent draft acceptance criteria audit, not website inspection, actual evidence verification or official ASVS conformance."
+}

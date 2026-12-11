@@ -10,11 +10,15 @@ import argparse
 import collections
 import datetime as dt
 import json
+import re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 NEGATIVE_ONLY={"B06","G01","G02","G06"}
 RESULTS={"PASS","FAIL","PARTIAL","UNKNOWN","NOT_TESTED","N/A"}
+FINDINGS={"supports_pass","confirmed_fail","feature_absent","partial",
+          "not_tested","accepted_exception"}
+SAFE_IDENTIFIER=re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$")
 
 
 def read(path: Path):
@@ -26,7 +30,10 @@ def valid_review(e, rule, scope):
         return False
     if not e.get("reviewer_id") or e.get("reviewer_attestation") is not True:
         return False
-    if not e.get("artifact_id") or not e.get("observed_at") or not e.get("evidence_current"):
+    if (not isinstance(e.get("artifact_id"),str)
+            or not SAFE_IDENTIFIER.fullmatch(e["artifact_id"])
+            or not isinstance(e.get("observed_at"),str)
+            or e.get("evidence_current") is not True):
         return False
     try:
         observation_date=dt.date.fromisoformat(str(e["observed_at"])[:10])
@@ -46,9 +53,14 @@ def decide(rule, observations, scope):
     current=[x for x in observations if valid_review(x,rule,scope)]
     invalid=len(observations)-len(current)
     failure=[x for x in current if x.get("finding")=="confirmed_fail"]
+    accepted_risks=[x for x in current if x.get("finding")=="accepted_exception"
+                    or x.get("accepted_risk") is True]
     if failure:
         status="FAIL"
         why="A reviewer confirmed a disallowed outcome within the scoped release"
+    elif accepted_risks:
+        status="PARTIAL"
+        why="Explicitly accepted risk remains non-PASS; review technical control status separately"
     else:
         passed=[x for x in current if x.get("finding")=="supports_pass"]
         na=[x for x in current if x.get("finding")=="feature_absent"]
@@ -56,13 +68,13 @@ def decide(rule, observations, scope):
         if na and passed:
             status="PARTIAL"
             why="Conflicting evidence of scope and feature absence requires review"
-        elif na and all(x.get("owner_approved") and x.get("absence_reason") and
+        elif na and all(x.get("owner_approved") is True and x.get("absence_reason") and
                         x.get("feature_inventory_id") for x in na) and not rule["applicability_question"].lower().startswith("all "):
             status="N/A"
             why="Explicitly evidenced and reviewer/owner-approved feature absence"
         elif passed and any(x.get("criteria_coverage")=="complete" and
                             (rule["id"] not in NEGATIVE_ONLY or
-                             (x.get("lookback_scope") and x.get("triage_reviewed")))
+                              (x.get("lookback_scope") and x.get("triage_reviewed") is True))
                             for x in passed):
             status="PASS"
             why="Reviewer-attested criteria coverage; supporting artifacts not independently validated by this script"
@@ -77,21 +89,30 @@ def decide(rule, observations, scope):
             why="No usable current reviewer-attested, scoped evidence"
     return {"id":rule["id"],"status":status,"proposed_priority":rule["proposed_priority"],
             "evidence_ids":[e["artifact_id"] for e in current],
-            "invalid_evidence_records":invalid,"basis":why}
+            "invalid_evidence_records":invalid,"basis":why,
+            "verification_level":"reviewer_attested_metadata_only",
+            "accepted_risk_records":len(accepted_risks)}
 
 
 def evaluate(data, rules):
+    if not isinstance(data,dict) or not isinstance(data.get("scope"),dict):
+        raise ValueError("Assessment and scope must be JSON objects")
     scope=data.get("scope",{})
     required={"asset_id","release_id","authorized_by","assessed_at"}
     if any(not scope.get(key) for key in required) or data.get("synthetic_or_authorized") not in {"synthetic","authorized"}:
         raise ValueError("Assessment must identify authorized or synthetic asset, release, authorizer and date")
+    for key in ("asset_id","release_id","authorized_by"):
+        if not isinstance(scope[key],str) or not SAFE_IDENTIFIER.fullmatch(scope[key]):
+            raise ValueError(f"Invalid or unsafe {key}; use an opaque ID without secrets")
     dt.date.fromisoformat(scope["assessed_at"])
     evidence=data.get("evidence",[])
     if not isinstance(evidence,list):
         raise ValueError("Evidence must be a list")
     known={r["id"] for r in rules}
-    if any(x.get("control_id") not in known for x in evidence):
-        raise ValueError("Evidence contains control outside draft WSB baseline")
+    if any(not isinstance(x,dict) or x.get("control_id") not in known for x in evidence):
+        raise ValueError("Evidence contains invalid record or control outside WSB baseline")
+    if any(x.get("finding") not in FINDINGS for x in evidence):
+        raise ValueError("Evidence finding must use the fixed result vocabulary")
     items=[]
     for rule in rules:
         items.append(decide(rule,[e for e in evidence if e.get("control_id")==rule["id"]],scope))
@@ -120,6 +141,8 @@ def main():
     if args.output:
         if args.output.resolve()==args.input.resolve():
             raise ValueError("Do not overwrite original evidence")
+        if not args.output.resolve().is_relative_to((ROOT/"results").resolve()):
+            raise ValueError("Only write redacted reports into the gitignored results/ directory")
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(output,encoding="utf-8")
         print(f"Saved redacted decision metadata: {args.output}")

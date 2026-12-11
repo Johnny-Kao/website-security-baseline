@@ -28,6 +28,7 @@ def compile_rules() -> dict:
     master = read_json("controls/catalog.json")
     baseline = master["controls"]
     refs = {x["id"]: x for x in read_json("research/r2-control-reverse-index.json")["items"]}
+    origins = {x["control_id"]: x for x in read_json("research/r2-origin-exceptions.json")["decisions"]}
     result = []
     seen = set()
     for name in FILES:
@@ -48,6 +49,15 @@ def compile_rules() -> dict:
             if catalog is None:
                 raise ValueError(f"{name}:{number}: control not in baseline {control}")
             source = refs[control]["by_source"]
+            source_basis = (
+                {"kind": "WSB_derived", "source": origins[control]["source"],
+                 "pointer": origins[control]["pointer"],
+                 "reason": origins[control]["rationale"]}
+                if not source and control in origins else
+                {"kind": "source_conceptual_reference_not_equivalence"}
+            )
+            if not source and control not in origins:
+                raise ValueError(f"{control}: missing WSB-derived origin explanation")
             review_restriction = (
                 "Negative threat-intelligence or content checks bound only the recorded observation window; "
                 "do not claim the system is malware-free or safe."
@@ -75,6 +85,10 @@ def compile_rules() -> dict:
                 "evidence_freshness": "Configuration/runtime observations must match the deployed release; "
                                       "operational evidence must be within the approved review cycle and state its time window.",
                 "source_pointers": source,
+                "source_basis": source_basis,
+                "verification_level": ("reviewer_attested_operational"
+                                      if collection == "owner_review"
+                                      else "mixed_evidence_still_requires_review"),
                 "scope": "S1–S4 by actual service feature, including CMS administration",
                 "rule_status": "draft_requires_independent_acceptance_review",
             })

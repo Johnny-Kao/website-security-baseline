@@ -26,10 +26,15 @@ Research-stage defensive assurance framework for corporate websites, CMS, member
 - [R3 acceptance criteria and evidence policy](docs/r3-acceptance.md)
 - [R3 130 original-control draft rules](controls/r3-acceptance-rules.json) and [13 unpromoted candidates](controls/r3-candidate-rules.json)
 - [R3 offline rule QC](tools/verify_r3_rules.py) and [conservative evidence summarizer](tools/r3_evaluate.py)
+- [R3 independent model audit and remediation](research/r3-independent-review-2026-12-12.md)
+- [R3 all-control second-model review](research/r3-secondary-model-review.json), [post-fix review](research/r3-postfix-verification.json) and [original reports](research/r3-secondary/raw/)
+- [Proposed versioned identity/cryptography benchmarks](controls/r3-auth-benchmark-v1.json)
+- [R3 semantic regression checks](tools/verify_r3_semantics.py) and [R3 guard mutation tests](tools/test_r3_guards.py)
+- [One-command offline 13-gate QC](tools/run_quality_gates.py) and [GitHub Actions validation](.github/workflows/research-integrity.yml)
 - [Synthetic R3 evidence example](examples/r3-synthetic-evidence.json) and [R3 offline tests](tests/test_r3_rules.py)
 - [Evidence import example](examples/evidence.json)
 
 ## Goal
 A reproducible, configuration-driven assessment report based on reviewed security evidence and documented owner-side controls. Start with evidence import and report generation; live active testing is outside this initial scope. No target scanning, exploit checks, or external execution is implemented.
 
-Status: R2 official-source identity and ID traceability PASS; four separate read-only *model* reviews covered all 345 ASVS clauses. After explicit adjudication of all 42 model-flagged incorrect links, 277 conceptual WSB relations and 68 documented catalog gaps remain. A second human assessor and formal ASVS requirement equivalence signoff remain outstanding. R3 has draft objective PASS/FAIL/evidence criteria for all 130 original controls and 13 unpromoted extensions (B08 merges with B02); offline fixture tests run without site scans. This is not production-validated website safety or ASVS conformance. All priorities are proposed. Do not store production secrets or unredacted findings.
+Status: R2 official-source ID integrity PASS, and a separate model review covered all 345 ASVS clauses. After 42 questioned links were adjudicated, 277 conceptual WSB relations and 68 documented gaps remain; formal ASVS equivalence and second human signoff are NOT established. R3 now has individually authored draft evidence conditions for 130 original controls and 13 unpromoted extensions (B08 merges with B02). A second model flagged 56 issues; 50 corrected and confirmed on first post-fix review, one N03 critique rejected with rationale, five additional partial cases revised using bounded source-linked benchmarks. Offline 13-gate research integrity checks and 17 synthetic unit tests pass; no site or supplier evidence was evaluated. This is not a production website security grade or ASVS certification. Do not store production secrets or unredacted findings.

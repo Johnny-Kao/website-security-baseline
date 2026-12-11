@@ -27,6 +27,7 @@ def main():
     master=read("controls/catalog.json")
     rules=read("controls/r3-acceptance-rules.json")
     rev={r["id"]:r for r in read("research/r2-control-reverse-index.json")["items"]}
+    origins={r["control_id"]:r for r in read("research/r2-origin-exceptions.json")["decisions"]}
     candidates=read("controls/r3-candidate-rules.json")
     extensions=read("controls/r2-governance-extension.json")
     baseline={c["id"]:c for c in master["controls"]}
@@ -39,7 +40,7 @@ def main():
     required={"id","category","requirement","proposed_priority","applicability_question","pass_condition",
               "fail_condition","required_evidence","evidence_modes","collection_plan",
               "review_restriction","falsification_rule","na_rule","evidence_freshness",
-              "source_pointers","scope","rule_status"}
+               "source_pointers","source_basis","verification_level","scope","rule_status"}
     for row in rows:
         ident=row["id"]
         require(set(row)==required,f"{ident}: missing or extra rule fields")
@@ -55,6 +56,15 @@ def main():
         require(set(row["evidence_modes"])<=set("EAIO") and row["evidence_modes"],f"{ident}: evidence mode")
         require(row["collection_plan"] in {"hybrid","owner_review"},f"{ident}: invalid collection plan")
         require(row["source_pointers"]==rev[ident]["by_source"],f"{ident}: source pointer changed")
+        if not row["source_pointers"]:
+            require(ident in origins and row["source_basis"]["kind"]=="WSB_derived"
+                    and row["source_basis"]["pointer"]==origins[ident]["pointer"],
+                    f"{ident}: missing explicit WSB-derived source basis")
+        else:
+            require(row["source_basis"]["kind"]=="source_conceptual_reference_not_equivalence",
+                    f"{ident}: source relationship cannot assert ASVS compliance")
+        require(row["verification_level"] in {"reviewer_attested_operational",
+                "mixed_evidence_still_requires_review"},f"{ident}: unsupported automation claim")
         require(row["rule_status"]=="draft_requires_independent_acceptance_review",f"{ident}: premature signoff")
     for key in ("applicability_question","pass_condition","fail_condition","required_evidence"):
         unique=len({r[key] for r in rows})
