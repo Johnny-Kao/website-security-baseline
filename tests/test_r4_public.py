@@ -28,7 +28,7 @@ class PublicModeTests(unittest.TestCase):
             "artifacts": {"status": "not_attempted"}, "http_redirect": {"status": "not_attempted"},
         }, collected_at="2026-12-12T00:00:00Z")
         states = {row["evidence_state"] for row in report["controls"]}
-        self.assertTrue({"observed", "hint_only", "not_implemented", "requires_auth", "requires_owner"} <= states)
+        self.assertTrue({"observed", "hint_only", "no_evidence", "requires_auth", "requires_owner"} <= states)
         b02 = next(row for row in report["controls"] if row["id"] == "B02")
         self.assertEqual(b02["evidence_state"], "hint_only")
         self.assertEqual(b02["evidence_refs"], ["/collectors/rdap/events"])

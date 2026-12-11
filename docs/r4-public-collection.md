@@ -13,26 +13,35 @@ credentials and query strings. Each HTTP/TLS connection is pinned to a
 previously validated globally-routable address while retaining TLS hostname
 verification. This prevents DNS rebinding between resolution and connection.
 
-It sends only bounded `GET` requests, does not execute JavaScript, submit a
-form, log in, guess sensitive paths, fuzz, brute-force, scan ports, send
-exploit payloads, or follow page-discovered external links. Response HTML and
-asset text are discarded. Cookie values, CSP nonces and URL query/fragment
-values are redacted. Output must remain below gitignored `results/`.
+By default it sends only bounded `GET` requests. It does not execute JavaScript,
+submit a form, log in, guess sensitive paths, fuzz, brute-force, sweep ports,
+send exploit payloads, or follow page-discovered external links.
+An explicitly supplied owner-authored probe profile can request `HEAD`, a
+single harmless-marker `GET`, or a single TCP connect per declared port
+(maximum four ports in total). Response HTML and asset text are discarded.
+Cookie values, CSP nonces, marker contents and URL query/fragment values
+are redacted. Output must remain below gitignored `results/`.
 
 Default fixed HTTPS paths are `/`, `/.well-known/security.txt`, `/robots.txt`,
-and `/sitemap.xml`. HTTPS/HTTP document, crawl, and artifact requests share a
-36-request budget; DNS has a fixed 11-record lookup set and RDAP has at most
-one fixed registry request. Individual requests have a 0.5–20 second timeout. HTML is capped at 256 KiB, public text at 64 KiB,
+and `/sitemap.xml`. HTTPS/HTTP document, crawl, artifact and opt-in profile
+requests share a 36-request budget; DNS has a fixed 11-record lookup set.
+RDAP performs one registry request for .com/.net; other TLDs can use the pinned
+IANA bootstrap plus one explicitly selected RDAP registry request. External public CT and archive lookups
+are separate opt-in requests (maximum two). Individual requests have a
+0.5–20 second timeout. HTML is capped at 256 KiB, public text at 64 KiB,
 sitemaps at 128 KiB, and opt-in assets at 128 KiB. These are collection caps,
 not a claim that a site has no other public surface.
 
 DNS obtains A, AAAA, CAA, NS, MX, TXT, SPF, DMARC, DS, DNSKEY and CNAME with
 per-record `answered`, `no_answer`, `nxdomain`, or `error` status when optional
 `dnspython` is present. A/AAAA target resolution still works using the standard
-library. Generic TXT content is redacted rather than retained. For `.com` and
-`.net`, RDAP is obtained only through hard-coded Verisign RDAP bootstrap
-endpoints, whose own addresses are also revalidated and pinned. No RDAP URL
-received from a server is followed.
+library. Generic TXT content is redacted rather than retained. `.com` and `.net`
+use fixed Verisign RDAP endpoints. For other TLDs, the collector uses the
+official [IANA RFC 9224 RDAP bootstrap](https://data.iana.org/rdap/dns.json),
+only accepting HTTPS services with validated public hostnames, ports and
+paths. Every registry server address is separately revalidated and pinned,
+and no response redirect is followed. If the authoritative registry cannot
+be discovered or its response is invalid, evidence remains unavailable.
 
 From existing public HTTP, DNS and HTML responses the collector also derives
 bounded **indirect hints** for edge providers, CMS/generator/plugin path clues,
@@ -42,7 +51,7 @@ release notes and audit reports. No additional requests are sent for these
 hints. A hint is emitted only if the relevant public field is actually present;
 none establishes the control's internal governance or technical correctness.
 The current 130-ID implementation matrix includes **10 direct-field controls,
-45 indicator controls and 75 IDs without an implemented public source**.
+77 indicator controls and 43 controls requiring nonpublic or authenticated evidence**. The 77 indicators include optional provider lookups and owner-declared probe profiles, not 77 successful scans.
 
 Plain HTTP root observation is opt-in and never follows its redirect. A
 redirect may be observed once more only with
@@ -65,6 +74,21 @@ python3 -m r4_public --target authorized.example.com --ack-authorized
 python3 -m r4_public --target authorized.example.com --ack-authorized \
   --include-http-redirect --allow-same-registrable-redirect \
   --crawl-pages 5 --collect-static-assets --asset-bytes 65536
+
+# Optional external certificate-transparency and archive metadata (two
+# independent public-provider requests; no live target scanning).
+python3 -m r4_public --target authorized.example.com --ack-authorized --public-intel
+
+# After saving a public hostname feed under results/public-threat-indicators.txt:
+python3 -m r4_public --target authorized.example.com --ack-authorized \
+  --threat-feed-file results/public-threat-indicators.txt \
+  --threat-feed-category phishing
+
+# Explicitly authorized, operator-declared probe targets only.
+# Copy and edit the example plan's target and known paths first.
+cp examples/r4-public-probe-plan.example.json results/probe-plan.json
+python3 -m r4_public --target authorized.example.com --ack-authorized \
+  --probe-plan results/probe-plan.json
 ```
 
 `--crawl-pages` defaults to zero and is limited to 20. It follows only observed
@@ -76,6 +100,44 @@ SHA-256 digest—not source text. Neither feature follows external origins.
 
 Optional extended DNS support uses `requirements-public.txt`; it is not
 installed or used by offline CI.
+
+## Optional external sources and controlled probes
+
+`--public-intel` performs exact-hostname metadata lookups through fixed,
+public CT (`crt.sh`) and Internet Archive CDX (`web.archive.org`) endpoints.
+Each is resolved and IP-pinned with HTTPS certificate verification. Results
+are limited to observed hostnames, archive timestamps and coarse public
+path classes/depth counts (never historical raw URL paths).
+Upstream errors, rate limits and incomplete records are recorded as errors,
+not evidence of safety. Neither provider's URL redirects are followed.
+
+`--threat-feed-file` accepts a pre-downloaded **public** newline-separated
+hostname or URL indicator list (up to 4 MiB). The feed must be inside
+`results/`, and the report records its SHA-256, entry count and *exact*
+hostname hit count; it does not copy the feed. The project does not imply
+that a missing hit proves the site is free of phishing or malware.
+Use `--threat-feed-category phishing` or `malware` to identify the
+specific evidence category. The default `unspecified` cannot imply
+phishing- or malware-specific evidence, even when a domain matches.
+Users must check the feed's license, freshness, usage rights and provenance.
+
+`--probe-plan` accepts a JSON profile under `results/` only. A starting
+template is in [examples/r4-public-probe-plan.example.json](../examples/r4-public-probe-plan.example.json).
+The target must match the CLI hostname. No profile is used by default.
+It is limited to 28 explicitly declared operations, 4 TCP ports, HTTPS on
+prevalidated IPs, and simple absolute paths without query strings or
+encoded traversal. No cookies or credentials are sent. Supported operations
+are HEAD (status/headers only), one GET with a **harmless random marker**
+(reflection boolean, never injection verdict), and one TCP connect to a
+specified port (reachability observation, not a network policy verdict).
+No response bodies, marker contents or source code are saved.
+
+Some security controls (SQL parameterization, authorization, MFA, tenant
+isolation, backup integrity, audit logs) still cannot be *verified* by
+these probes. A configured endpoint probe only demonstrates an external
+observation relevant to that control; it does not claim its implementation
+or absence of a vulnerability. No probe profile should be applied to a
+third-party site without explicit scope authorization.
 
 ## 130-ID evidence mapping
 

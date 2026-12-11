@@ -1,0 +1,32 @@
+{
+  "schema_version": "r4-probe-plan-1",
+  "target": "example.org",
+  "checks": [
+    {
+      "id": "C01",
+      "kind": "tcp",
+      "port": 443
+    },
+    {
+      "id": "C04",
+      "kind": "head",
+      "path": "/known-admin-entrypoint"
+    },
+    {
+      "id": "F05",
+      "kind": "head",
+      "path": "/known-health-or-debug-entrypoint"
+    },
+    {
+      "id": "K03",
+      "kind": "marker",
+      "path": "/known-search-endpoint",
+      "parameter": "q"
+    },
+    {
+      "id": "L01",
+      "kind": "head",
+      "path": "/known-public-api-route"
+    }
+  ]
+}

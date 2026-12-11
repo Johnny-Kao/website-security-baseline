@@ -18,7 +18,7 @@ from r4_public.mapping import SOURCES  # noqa: E402
 def main():
     mapping = load_mapping()
     counts = collections.Counter(item["public_coverage"] for item in mapping)
-    if set(counts) != {"observable", "indicator", "not_covered_v0_1"}:
+    if set(counts) != {"observable", "indicator", "nonpublic_required"}:
         raise AssertionError(f"Unexpected R4 coverage classes: {counts}")
     if len(mapping) != 130 or not set(x for r in mapping for x in r["sources"]).issubset(SOURCES):
         raise AssertionError("R4 mapping incomplete or unused/unknown collector exists")
@@ -59,7 +59,7 @@ def main():
     if modes != expected or report["summary"]["planned_modes"] != dict(sorted(expected.items())):
         raise AssertionError(f"External test plan not 130-ID complete or misclassified: {modes}")
     print(f"PASS: R4 mapping for 130 controls ({counts['observable']} direct scopes, "
-          f"{counts['indicator']} indicator scopes, {counts['not_covered_v0_1']} not implemented scopes)")
+          f"{counts['indicator']} indicator scopes, {counts['nonpublic_required']} require nonpublic evidence)")
     print("PASS: external-scan research maps 130 IDs; 27 passive, 28 active, 22 auth, 32 clues, 21 owner-side")
     print("PASS: synthetic offline report contains source references and no security verdict")
     return 0

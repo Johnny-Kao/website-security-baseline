@@ -14,21 +14,29 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {"dns", "rdap", "http", "tls", "http_redirect", "security_txt",
-           "robots_txt", "sitemap", "html", "crawl", "artifacts", "legal_pages", "public_hints"}
-COVERAGE = {"observable", "indicator", "not_covered_v0_1"}
+           "robots_txt", "sitemap", "html", "crawl", "artifacts", "legal_pages",
+           "public_hints", "ct", "archive", "reputation_feed", "authorized_probes"}
+COVERAGE = {"observable", "indicator", "nonpublic_required"}
 EXTERNAL_MODES = {"public_passive", "authorized_probe", "authenticated_blackbox",
                   "external_clue", "owner_required"}
 
 # Report-local JSON pointers, not generic "collector ran" assertions.
 EVIDENCE_PATHS = {
     "A01": ["/collectors/dns/addresses", "/collectors/rdap/domain"],
+    "A02": ["/collectors/security_txt/fields/contact"],
     "A03": ["/collectors/public_hints/links/supplier"],
+    "A05": ["/collectors/ct/matching_names"],
     "A06": ["/collectors/security_txt/fields/contact"],
     "B02": ["/collectors/rdap/events", "/collectors/rdap/registrar"],
     "B03": ["/collectors/dns/records/CNAME", "/collectors/dns/addresses"],
     "B04": ["/collectors/dns/records/DS", "/collectors/dns/records/DNSKEY"],
     "B05": ["/collectors/dns/records/CAA"],
+    "B06": ["/collectors/reputation_feed/exact_hostname_matches"],
     "B07": ["/collectors/dns/records/NS", "/collectors/dns/addresses"],
+    "C01": ["/collectors/authorized_probes/by_control/C01"],
+    "C02": ["/collectors/authorized_probes/by_control/C02"],
+    "C03": ["/collectors/authorized_probes/by_control/C03"],
+    "C04": ["/collectors/authorized_probes/by_control/C04"],
     "C06": ["/collectors/public_hints/edge/provider_indicators"],
     "C07": ["/collectors/public_hints/edge/provider_indicators"],
     "C08": ["/collectors/dns/addresses"],
@@ -50,16 +58,40 @@ EVIDENCE_PATHS = {
     "E09": ["/collectors/http/response_headers/server", "/collectors/http/response_headers/x-powered-by"],
     "E10": ["/collectors/http/response_headers/cross-origin-opener-policy", "/collectors/http/response_headers/cross-origin-embedder-policy", "/collectors/http/response_headers/cross-origin-resource-policy"],
     "F06": ["/collectors/http/http_status_code"],
+    "F01": ["/collectors/authorized_probes/by_control/F01"],
+    "F02": ["/collectors/public_hints/links/source_repo"],
+    "F03": ["/collectors/authorized_probes/by_control/F03"],
+    "F04": ["/collectors/authorized_probes/by_control/F04"],
+    "F05": ["/collectors/authorized_probes/by_control/F05"],
+    "F07": ["/collectors/authorized_probes/by_control/F07"],
     "F08": ["/collectors/html/resources/scripts", "/collectors/artifacts/items"],
+    "G01": ["/collectors/reputation_feed/malware_matches"],
+    "G02": ["/collectors/reputation_feed/phishing_matches"],
     "G03": ["/collectors/html/resources/links"],
     "G04": ["/collectors/html/external_hostnames", "/collectors/artifacts/items"],
+    "G05": ["/collectors/archive/captures"],
+    "G06": ["/collectors/archive/captures"],
     "G07": ["/collectors/html/resources/iframes", "/collectors/html/resources/scripts"],
     "G08": ["/collectors/public_hints/frontend/sri_references"],
     "H01": ["/collectors/public_hints/technology/os_hints"],
     "H02": ["/collectors/public_hints/technology/runtime_hints"],
     "H03": ["/collectors/public_hints/technology/cms_signatures"],
     "H04": ["/collectors/public_hints/technology/plugin_path_hints"],
+    "H05": ["/collectors/public_hints/technology/cms_signatures",
+            "/collectors/public_hints/technology/runtime_hints"],
+    "I04": ["/collectors/authorized_probes/by_control/I04"],
     "I07": ["/collectors/http/cookie_attributes"], "M03": ["/collectors/tls/negotiated_protocol"],
+    "K01": ["/collectors/authorized_probes/by_control/K01"],
+    "K02": ["/collectors/authorized_probes/by_control/K02"],
+    "K03": ["/collectors/authorized_probes/by_control/K03"],
+    "K05": ["/collectors/authorized_probes/by_control/K05"],
+    "K07": ["/collectors/authorized_probes/by_control/K07"],
+    "K08": ["/collectors/authorized_probes/by_control/K08"],
+    "K09": ["/collectors/authorized_probes/by_control/K09"],
+    "K10": ["/collectors/authorized_probes/by_control/K10"],
+    "L01": ["/collectors/authorized_probes/by_control/L01"],
+    "L03": ["/collectors/authorized_probes/by_control/L03"],
+    "L05": ["/collectors/authorized_probes/by_control/L05"],
     "M02": ["/collectors/public_hints/links/privacy"],
     "M05": ["/collectors/public_hints/links/privacy"],
     "M06": ["/collectors/legal_pages/candidates"],
@@ -67,11 +99,13 @@ EVIDENCE_PATHS = {
     "N02": ["/collectors/public_hints/technology/library_filename_versions"],
     "N03": ["/collectors/public_hints/links/releases"],
     "N04": ["/collectors/html/resources/scripts", "/collectors/html/resources/stylesheets"],
+    "N05": ["/collectors/public_hints/links/source_repo"],
     "N07": ["/collectors/public_hints/links/source_repo"],
     "N08": ["/collectors/public_hints/links/source_repo"],
     "O03": ["/collectors/public_hints/links/status"],
     "P06": ["/collectors/public_hints/links/advisories"],
     "P07": ["/collectors/public_hints/links/audits"],
+    "P05": ["/collectors/public_hints/links/status"],
     "P08": ["/collectors/security_txt/fields/contact"],
     "P09": ["/collectors/public_hints/links/advisories"],
 }
@@ -110,7 +144,7 @@ def load_mapping(root: Path = ROOT) -> list[dict]:
         sources = [] if raw_sources == "-" else raw_sources.split(",")
         if (control in seen or control not in expected or coverage not in COVERAGE
                 or len(sources) != len(set(sources)) or set(sources) - SOURCES
-                or ((coverage == "not_covered_v0_1") != (not sources))):
+                or ((coverage == "nonpublic_required") != (not sources))):
             raise ValueError(f"R4 mapping line {number}: invalid control/source coverage")
         seen.add(control)
         mapping.append({"id": control, "requirement": expected[control]["requirement"],
@@ -144,6 +178,17 @@ def _is_supported_evidence(pointer: str, observations: dict) -> bool:
     # An empty root response cookie list does not prove any cookie attributes.
     if pointer.endswith("/cookie_attributes"):
         return isinstance(item, list) and len(item) > 0
+    if pointer in {
+        "/collectors/reputation_feed/exact_hostname_matches",
+        "/collectors/reputation_feed/malware_matches",
+        "/collectors/reputation_feed/phishing_matches",
+    }:
+        return type(item) is int and item > 0
+    if "/authorized_probes/by_control/" in pointer:
+        return isinstance(item, list) and any(
+            isinstance(observation, dict) and observation.get("status") == "collected"
+            for observation in item
+        )
     # A normalized HTTP header map includes explicit null for absent headers:
     # that is a valid scoped observation, not a security PASS/FAIL.
     if item is None:

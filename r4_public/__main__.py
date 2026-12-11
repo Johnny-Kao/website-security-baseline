@@ -28,6 +28,14 @@ def main() -> int:
                     help="Opt in to bounded same-host HTTPS public-link crawl (0-20; default 0)")
     ap.add_argument("--collect-static-assets", action="store_true",
                     help="Opt in to bounded same-host script/stylesheet metadata acquisition; source is discarded")
+    ap.add_argument("--public-intel", action="store_true",
+                    help="Opt in to two bounded read-only public CT/Wayback lookups; may fail due to provider limits")
+    ap.add_argument("--threat-feed-file", type=Path,
+                    help="Optional public hostname-indicator text feed stored under gitignored results/")
+    ap.add_argument("--threat-feed-category", choices=["unspecified", "malware", "phishing"],
+                    default="unspecified", help="Operator-declared feed type. Unspecified is used only for B06; cannot establish G01 or G02.")
+    ap.add_argument("--probe-plan", type=Path,
+                    help="Optional explicitly authorized public endpoint/TCP/harmless-marker plan in results/; never used by default")
     ap.add_argument("--asset-bytes", type=int, default=128 * 1024,
                     help="Maximum bytes read per opt-in static asset (1024-131072)")
     ap.add_argument("--timeout", type=float, default=5.0)
@@ -56,7 +64,11 @@ def main() -> int:
                                 crawl_pages=args.crawl_pages,
                                 collect_static_assets=args.collect_static_assets,
                                 asset_bytes=args.asset_bytes,
-                                allow_same_registrable_redirect=args.allow_same_registrable_redirect)
+                                allow_same_registrable_redirect=args.allow_same_registrable_redirect,
+                                public_intel=args.public_intel,
+                                threat_feed_file=args.threat_feed_file,
+                                threat_feed_category=args.threat_feed_category,
+                                probe_plan_file=args.probe_plan)
     except (PublicTargetError, ValueError) as exc:
         ap.error(str(exc))
     dest.parent.mkdir(parents=True, exist_ok=True)

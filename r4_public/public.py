@@ -33,6 +33,8 @@ RDAP_BOOTSTRAP = {
     "com": ("rdap.verisign.com", "/com/v1/domain/{}"),
     "net": ("rdap.verisign.com", "/net/v1/domain/{}"),
 }
+IANA_RDAP_HOST = "data.iana.org"
+IANA_RDAP_PATH = "/rdap/dns.json"
 HTTP_HEADERS = {"strict-transport-security", "content-security-policy",
     "content-security-policy-report-only", "x-frame-options", "x-content-type-options",
     "referrer-policy", "permissions-policy", "access-control-allow-origin",
@@ -321,12 +323,79 @@ def _dns_details(hostname: str, ips: list[str], timeout: float) -> dict:
     return result
 
 
-def _rdap_details(hostname: str, timeout: float) -> dict:
+def _select_iana_rdap_service(hostname: str, source: dict) -> tuple[str, str] | None:
+    """Choose the longest matching IANA RDAP service; fail closed on unsafe URLs."""
+    matches = []
+    for item in source.get("services", []):
+        if not isinstance(item, list) or len(item) != 2:
+            continue
+        suffixes, urls = item
+        if not isinstance(suffixes, list) or not isinstance(urls, list):
+            continue
+        for suffix in suffixes:
+            if not isinstance(suffix, str):
+                continue
+            suffix = suffix.lstrip(".").lower()
+            if hostname != suffix and not hostname.endswith("." + suffix):
+                continue
+            for url in urls:
+                if not isinstance(url, str):
+                    continue
+                try:
+                    parsed = urlsplit(url)
+                    server = normalize_target(parsed.hostname or "")
+                    port = parsed.port
+                except (ValueError, PublicTargetError):
+                    continue
+                prefix = parsed.path or "/"
+                if (parsed.scheme != "https" or port not in (None, 443)
+                        or parsed.username or parsed.password or parsed.query or parsed.fragment
+                        or len(prefix) > 180 or not re.fullmatch(r"/[A-Za-z0-9._~/-]*", prefix)
+                        or any(seg in (".", "..") for seg in prefix.split("/"))):
+                    continue
+                matches.append((len(suffix.split(".")), server,
+                                prefix.rstrip("/") + "/domain/{}"))
+    if not matches:
+        return None
+    _, server, template = sorted(matches, key=lambda row: -row[0])[0]
+    return server, template
+
+
+def _rdap_service(hostname: str, timeout: float) -> tuple[str, str, str] | dict:
     tld = hostname.rsplit(".", 1)[-1]
-    if tld not in RDAP_BOOTSTRAP: return {"status": "not_attempted", "reason": "No pinned allowlisted RDAP bootstrap for this TLD"}
-    server, template = RDAP_BOOTSTRAP[tld]
+    if tld in RDAP_BOOTSTRAP:
+        server, template = RDAP_BOOTSTRAP[tld]
+        return server, template, "fixed_verisign"
+    try:
+        ips = resolve_public_ips(IANA_RDAP_HOST)
+    except PublicTargetError as exc:
+        return {"status": "error", "reason": "iana_bootstrap_dns_error", "error_class": type(exc).__name__}
+    meta, _, body = _fetch(IANA_RDAP_HOST, ips[0], IANA_RDAP_PATH, secure=True,
+                           timeout=timeout, max_bytes=512 * 1024,
+                           accept="application/json")
+    if (meta.get("status") != "collected" or meta.get("http_status_code") != 200
+            or meta.get("body_truncated")):
+        return {"status": "error", "reason": "iana_bootstrap_unavailable",
+                "http_status_code": meta.get("http_status_code")}
+    try:
+        registry = json.loads(body.decode("utf-8"))
+    except (ValueError, UnicodeError):
+        return {"status": "error", "reason": "iana_bootstrap_not_json"}
+    if not isinstance(registry, dict) or not isinstance(registry.get("services"), list):
+        return {"status": "error", "reason": "invalid_iana_bootstrap"}
+    service = _select_iana_rdap_service(hostname, registry)
+    if service is None:
+        return {"status": "not_attempted", "reason": "No safe IANA registry service for TLD"}
+    return *service, "iana_rfc9224"
+
+
+def _rdap_details(hostname: str, timeout: float) -> dict:
+    selected = _rdap_service(hostname, timeout)
+    if isinstance(selected, dict):
+        return selected
+    server, template, bootstrap_source = selected
     try: ips = resolve_public_ips(server)
-    except PublicTargetError as exc: return {"status": "error", "error_class": type(exc).__name__, "reason": "Allowlisted RDAP server unavailable"}
+    except PublicTargetError as exc: return {"status": "error", "error_class": type(exc).__name__, "reason": "Bootstrap RDAP server unavailable"}
     meta, _, body = _fetch(server, ips[0], template.format(hostname), secure=True, timeout=timeout, max_bytes=MAX_TEXT_BYTES, accept="application/rdap+json,application/json;q=0.9")
     if meta["status"] != "collected": return {"status": "error", "request": meta, "bootstrap": server}
     if meta.get("http_status_code") != 200 or meta.get("body_truncated"):
@@ -348,7 +417,8 @@ def _rdap_details(hostname: str, timeout: float) -> dict:
     for entity in raw_entities[:20]:
         if isinstance(entity, dict) and "registrar" in entity.get("roles", []):
             registrar = str(entity.get("handle") or "published registrar entity")[:160]; break
-    return {"status": "collected", "bootstrap": server, "domain": str(raw.get("ldhName", hostname))[:253].lower(), "registrar": registrar or None,
+    return {"status": "collected", "bootstrap": server, "bootstrap_source": bootstrap_source,
+            "domain": str(raw.get("ldhName", hostname))[:253].lower(), "registrar": registrar or None,
             "events": events, "statuses": [str(x)[:80] for x in raw_statuses[:20]], "ip_connected": ips[0], "raw_response_stored": False}
 
 
@@ -482,12 +552,25 @@ def build_report(hostname: str, ips: list[str], observations: dict, *, collected
 
 def collect_public(hostname: str, *, include_http_redirect: bool = False, timeout: float = TIMEOUT,
                    crawl_pages: int = 0, collect_static_assets: bool = False, asset_bytes: int = MAX_ASSET_BYTES,
-                   allow_same_registrable_redirect: bool = False) -> dict:
+                    allow_same_registrable_redirect: bool = False,
+                    public_intel: bool = False,
+                    threat_feed_file=None, threat_feed_category: str = "unspecified",
+                    probe_plan_file=None) -> dict:
     """Collect a capped public observation set. All network entry points are fixed/validated."""
     normalized = normalize_target(hostname)
     if not 0.5 <= timeout <= 20: raise ValueError("Timeout must be between 0.5 and 20 seconds")
     if not 0 <= crawl_pages <= MAX_CRAWL_PAGES: raise ValueError(f"crawl_pages must be 0..{MAX_CRAWL_PAGES}")
     if not 1024 <= asset_bytes <= MAX_ASSET_BYTES: raise ValueError(f"asset_bytes must be 1024..{MAX_ASSET_BYTES}")
+    from pathlib import Path
+    from .intelligence import collect_intel
+    from .profiles import load_plan, run_probes
+    from .mapping import ROOT
+    private_dir = (ROOT / "results").resolve()
+    if threat_feed_file is not None:
+        threat_feed_file = Path(threat_feed_file).expanduser().resolve()
+        if not threat_feed_file.is_relative_to(private_dir):
+            raise ValueError("Threat feed must be under private results/ directory")
+    checks = load_plan(Path(probe_plan_file), normalized, private_dir) if probe_plan_file else []
     ips = resolve_public_ips(normalized); ip = ips[0]
     root, tls, body = _fetch(normalized, ip, "/", secure=True, timeout=timeout, max_bytes=MAX_HTML_BYTES)
     security_meta, _, security_body = _fetch(normalized, ip, "/.well-known/security.txt", secure=True, timeout=timeout, max_bytes=MAX_TEXT_BYTES)
@@ -496,6 +579,9 @@ def collect_public(hostname: str, *, include_http_redirect: bool = False, timeou
     html = _parse_html(root, body, normalized); robots = _robots(robots_meta, robots_body, normalized); sitemap = _sitemap(sitemap_meta, sitemap_body, normalized)
     dns = _dns_details(normalized, ips, timeout)
     observations = {"dns": dns, "rdap": _rdap_details(normalized, timeout), "tls": tls or {"status": "error", "reason": "HTTPS TLS handshake unavailable"}, "http": root, "html": html, "security_txt": _security_txt(security_meta, security_body, normalized), "robots_txt": robots, "sitemap": sitemap, "legal_pages": _legal_pages(html), "public_hints": _public_hints(root, html, dns), "http_redirect": {"status": "not_attempted", "reason": "Optional port-80 root GET disabled"}}
+    observations.update(collect_intel(normalized, timeout=timeout, enabled=public_intel,
+                                      feed_file=threat_feed_file,
+                                      feed_category=threat_feed_category))
     used = 4
     if include_http_redirect:
         redirect, _, _ = _fetch(normalized, ip, "/", secure=False, timeout=timeout, max_bytes=0); used += 1
@@ -512,7 +598,13 @@ def collect_public(hostname: str, *, include_http_redirect: bool = False, timeou
     remaining = MAX_REQUESTS - used
     observations["crawl"] = _crawl(normalized, ip, html, sitemap, pages=crawl_pages, timeout=timeout, request_budget=remaining); used += len(observations["crawl"].get("pages", []))
     observations["artifacts"] = _artifacts(normalized, ip, html, enabled=collect_static_assets, byte_cap=asset_bytes, timeout=timeout, request_budget=MAX_REQUESTS - used)
-    observations["request_budget"] = {"status": "collected", "max_requests": MAX_REQUESTS, "requests_used": used + len(observations["artifacts"].get("items", [])), "timeout_per_request_seconds": timeout}
+    used += len(observations["artifacts"].get("items", []))
+    observations["authorized_probes"] = run_probes(normalized, ip, checks, timeout, max(0, MAX_REQUESTS - used))
+    used += observations["authorized_probes"].get("requests_used", 0)
+    observations["request_budget"] = {"status": "collected", "max_requests": MAX_REQUESTS,
+                                      "requests_used": used,
+                                      "timeout_per_request_seconds": timeout,
+                                      "third_party_intel_requests_max": 2}
     return build_report(normalized, ips, observations)
 
 
