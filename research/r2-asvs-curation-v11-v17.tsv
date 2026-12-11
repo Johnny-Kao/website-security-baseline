@@ -1,0 +1,121 @@
+# ASVS 5.0.0 v11-v17 | ID | most specific WSB concept(s) or - | clause-specific rationale
+V11.1.1|M07|Document key lifecycle governance and allowed sharing
+V11.1.2|M07|Inventory cryptographic keys algorithms and certificates
+V11.1.3|M07|Discover cryptographic use in the deployed system
+V11.1.4|M07|Maintain migration planning for future cryptographic standards
+V11.2.1|M01|Use trustworthy validated cryptographic implementations
+V11.2.2|M07|Design crypto agility and algorithm or key replacement
+V11.2.3|M01|Enforce adequate cryptographic security strength
+V11.2.4|M01|Avoid timing side channels in cryptographic operations
+V11.2.5|M01|Fail securely on cryptographic errors
+V11.3.1|M01|Reject weak encryption modes or padding
+V11.3.2|M01|Use approved authenticated encryption modes
+V11.3.3|M01|Protect encrypted-data integrity with authenticated encryption
+V11.3.4|M01|Avoid reusing encryption nonces and IVs
+V11.3.5|M01|Ensure safe ordering of encryption and message authentication
+V11.4.1|M01|Use current approved hashes for crypto operations
+V11.4.2|I03|Use purpose-built password hashing with current work factor
+V11.4.3|M01|Apply collision-resistant digests for digital signatures
+V11.4.4|M01|Use strong key derivation from passphrases
+V11.5.1|I06,M01|Generate non-guessable values with a CSPRNG
+V11.5.2|M01|Keep random-number generation safe under load
+V11.6.1|M01|Use approved signing and key-generation algorithms
+V11.6.2|M01|Use secure key exchange parameters
+V11.7.1|-|High-assurance in-use full-memory encryption lacks specific WSB objective
+V11.7.2|M01|Minimize cleartext lifetime during processing
+V12.1.1|D05|Allow current secure TLS protocol versions
+V12.1.2|D06|Configure approved TLS cipher suites with appropriate preference
+V12.1.3|D04|Validate client certificates before mTLS identity decisions
+V12.1.4|D04|Implement certificate revocation verification where appropriate
+V12.1.5|-|ECH support is a specialized conditional network privacy requirement
+V12.2.1|D01|Encrypt external HTTP-based connectivity without fallback
+V12.2.2|D03,D04|Use publicly trusted external TLS certificates
+V12.3.1|M03|Encrypt system management and backend communication links
+V12.3.2|D04|Validate remote certificates when acting as TLS client
+V12.3.3|M03|Protect internal application service traffic
+V12.3.4|D04,M03|Validate appropriate trust roots for internal TLS
+V12.3.5|C05,M03|Mutually authenticate backend services
+V13.1.1|A01|Document inbound and outbound application dependencies
+V13.1.2|O01|Document connection pool and concurrency safeguards
+V13.1.3|O01|Define resource cleanup timeouts retry limits and backoff
+V13.1.4|M07|Maintain a threat-informed secret rotation schedule
+V13.2.1|L01,J05|Authenticate backend service-to-service communication
+V13.2.2|J05|Apply least privileges for service integrations
+V13.2.3|H07|Reject default backend service credentials
+V13.2.4|K06|Allowlist outbound services and destinations
+V13.2.5|K06|Enforce outbound allowlist for server resource loads
+V13.2.6|O01|Apply bounded concurrency and retries for service connections
+V13.3.1|F02,M07,N05|Manage backend secrets and keep secrets out of build artifacts
+V13.3.2|J05|Limit access to cryptographic and service secrets
+V13.3.3|M07|Isolate cryptographic material in designated security services
+V13.3.4|M07|Expire and rotate application secrets by policy
+V13.4.1|F04|Prevent exposure of VCS metadata in production
+V13.4.2|F05|Disable production debugging capabilities
+V13.4.3|F07|Disable unintended web directory listings
+V13.4.4|C01|Block HTTP TRACE when not needed
+V13.4.5|F05|Avoid exposed internal API docs and monitoring endpoints
+V13.4.6|F06|Suppress detailed backend version disclosure
+V13.4.7|F01|Restrict public web file types
+V14.1.1|A04|Classify and inventory sensitive processed data
+V14.1.2|M01|Document handling rules per data sensitivity class
+V14.2.1|F02|Keep secrets and tokens out of URLs and query strings
+V14.2.2|E08|Avoid untrusted caching of sensitive backend responses
+V14.2.3|M06|Prevent trackers receiving sensitive data without authorization
+V14.2.4|M01|Apply classified-data storage and processing protections
+V14.2.5|E08|Avoid cache-deception of sensitive dynamic responses
+V14.2.6|L04|Minimize and mask sensitive API results
+V14.2.7|M05|Delete outdated sensitive information on schedule
+V14.2.8|M02|Remove sensitive metadata from uploaded files
+V14.3.1|I09|Clear client auth-related data after session termination
+V14.3.2|E08|Set no-store cache directives for sensitive content
+V14.3.3|E08|Keep sensitive data out of persistent browser storage
+V15.1.1|N09|Define component vulnerability remediation time limits
+V15.1.2|N01|Inventory dependencies and trusted upstream sources
+V15.1.3|O01|Document expensive operations and resource safeguards
+V15.1.4|N01|Identify potentially risky third-party components
+V15.1.5|N07|Document dangerous application functionality
+V15.2.1|N02|Enforce dependency update and remediation deadlines
+V15.2.2|O01|Apply defined high-cost function safeguards
+V15.2.3|H05|Exclude unused test and development functions from production
+V15.2.4|N01|Prevent dependency confusion and transitive provenance drift
+V15.2.5|C05|Isolate high-risk components and sensitive operations
+V15.3.1|L04|Return only authorized fields from objects
+V15.3.2|K06|Do not trust redirects when fetching external resources
+V15.3.3|J02,L04|Prevent mass assignment and write overposting
+V15.3.4|C06|Use validated proxy-provided client identity and IP
+V15.3.5|K10|Avoid security logic type confusion
+V15.3.6|K10|Prevent client JavaScript prototype pollution
+V15.3.7|L03|Resolve HTTP parameter pollution safely
+V15.4.1|K12|Synchronize shared concurrent state
+V15.4.2|K12|Make checked-and-used resource transitions atomic
+V15.4.3|K12|Prevent inconsistent locking and deadlock
+V15.4.4|O01|Avoid resource starvation under contention
+V16.1.1|P01,P02|Document event logs by system layer
+V16.2.1|P01|Include required time actor and action metadata in logs
+V16.2.2|P02|Use synchronized timestamps with explicit timezone
+V16.2.3|P02|Restrict log sinks to approved destinations
+V16.2.4|P02|Use correlatable structured logs
+V16.2.5|M04|Apply sensitive-data minimization to logs
+V16.3.1|P01|Log successful and unsuccessful authentication events
+V16.3.2|P01|Log rejected authorization decisions without secrets
+V16.3.3|P01|Record attempts to bypass security controls
+V16.3.4|P01|Record unexpected errors and control failures
+V16.4.1|P03|Sanitize log entries against injection
+V16.4.2|P03|Protect logs against modification or unauthorized reading
+V16.4.3|P03|Send security logs to isolated analysis systems
+V16.5.1|F06|Use neutral unexpected-error messages
+V16.5.2|O01|Maintain secure behavior when upstream dependencies fail
+V16.5.3|K12|Fail closed when security operations or validation fail
+V16.5.4|P01|Define top-level exception handler with logging
+V17.1.1|C02|Prevent TURN relay access to reserved internal destinations
+V17.1.2|O01|Protect TURN relays against resource exhaustion
+V17.2.1|M07|Protect DTLS certificate keys in media services
+V17.2.2|D06|Apply secure DTLS-SRTP cipher policies
+V17.2.3|L01|Authenticate SRTP packets to prevent injection
+V17.2.4|O01|Reject malformed SRTP without losing availability
+V17.2.5|O01|Sustain media processing under SRTP floods
+V17.2.6|K12|Address DTLS ClientHello race conditions
+V17.2.7|O01|Preserve media recording during SRTP abuse
+V17.2.8|D04|Verify SDP fingerprint against DTLS certificate
+V17.3.1|L05|Rate limit abusive signaling requests
+V17.3.2|L03|Handle malformed signaling safely

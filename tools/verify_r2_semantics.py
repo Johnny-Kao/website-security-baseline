@@ -1,69 +1,124 @@
 #!/usr/bin/env python3
-"""Semantic review gate: manually checked ASVS-to-WSB anchor associations.
+"""ASVS semantic regression gate across all 80 version-5.0.0 sections.
 
-This is an intentionally small *negative* gate. Passing it does not imply that
-345 clause associations are correct, or prove conformity with OWASP ASVS.
-The anchors reflect source descriptions in OWASP ASVS v5.0.0, cross-checked
-against WSB draft controls. No targets are assessed and no network is used.
+Independently chosen anchors reflect the source requirement text and canonical
+WSB security outcome, NOT the algorithm which generates the mapping. Passing
+this gate is necessary but not a certification of ASVS equivalence or a live site.
 """
 from __future__ import annotations
 
+import collections
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAPPING = ROOT / "research/r2-asvs-345-disposition.json"
 
-# Minimal independently reviewed outcome links. These are *required*
-# associations, not exact exclusive mappings.
+# Required semantic WSB associations. Tuples allow alternative directly
+# relevant controls when exact responsibility is split across WSB controls.
+# At least one anchor from each official ASVS section, covering all 17 chapters.
 ANCHORS = {
-    "v5.0.0-1.2.1": ("K10",),       # contextual output encoding
-    "v5.0.0-1.2.4": ("K01",),       # parameterized database queries
-    "v5.0.0-1.2.5": ("K02",),       # OS command injection prevention
-    "v5.0.0-3.4.1": ("D07",),       # HSTS response policy
-    "v5.0.0-4.1.1": ("E07",),       # correct HTTP Content-Type
-    "v5.0.0-5.3.1": ("K11",),       # uploaded content not executable
-    "v5.0.0-7.4.1": ("I09",),       # session termination
-    "v5.0.0-12.1.1": ("D05",),     # TLS protocol versions
-    "v5.0.0-12.2.2": ("D03", "D04"),  # publicly trusted TLS cert
+    "1.1.1": ("K10",),
+    "1.2.1": ("K10",), "1.2.4": ("K01",), "1.2.5": ("K02",),
+    "1.2.7": ("K10",), "1.2.10": ("K10",),
+    "1.3.1": ("K03",), "1.3.6": ("K06",), "1.3.7": ("K09",),
+    "1.4.2": ("K10",), "1.5.1": ("K08",),
+    "2.1.1": ("K10",), "2.1.2": ("K12",), "2.2.2": ("K10",),
+    "2.3.3": ("K12",), "2.4.1": ("O02",),
+    "3.1.1": ("E01",), "3.2.2": ("K03",), "3.3.1": ("I07",),
+    "3.4.1": ("D07",), "3.4.2": ("E06",), "3.4.3": ("E01",),
+    "3.4.4": ("E03",), "3.4.6": ("E02",),
+    "3.5.1": ("K04",), "3.5.5": ("E10",), "3.6.1": ("N04",),
+    "3.7.2": ("G03",),
+    "4.1.1": ("E07",), "4.1.2": ("D02",), "4.1.3": ("C06",),
+    "4.1.5": ("M03",), "4.2.1": ("L03",),
+    "4.3.1": ("L05",), "4.4.1": ("M03",), "4.4.2": ("L01",),
+    "5.1.1": ("K11",), "5.2.1": ("K11",), "5.2.3": ("K11",),
+    "5.3.1": ("K11",), "5.3.2": ("K05",), "5.4.3": ("G01",),
+    "6.1.1": ("I04",), "6.2.1": ("I02",), "6.2.3": ("I10",),
+    "6.3.1": ("I04",), "6.3.2": ("H07",), "6.3.5": ("P04",),
+    "6.4.4": ("I05",), "6.5.1": ("I01",), "6.6.4": ("I04",),
+    "6.7.2": ("I01",), "6.8.1": ("I01",),
+    "7.1.1": ("I08",), "7.2.1": ("I06",), "7.3.1": ("I08",),
+    "7.4.1": ("I09",), "7.5.1": ("I10",), "7.6.1": ("I08",),
+    "8.1.1": ("J01",), "8.1.2": ("J02",), "8.2.1": ("J01",),
+    "8.2.3": ("J02",), "8.3.2": ("J01",), "8.4.1": ("J04",),
+    "9.1.1": ("L07",), "9.2.3": ("L07",),
+    "10.1.1": ("L07",), "10.2.1": ("L01",), "10.3.2": ("L02",),
+    "10.4.3": ("L07",), "10.5.4": ("L01",), "10.6.1": ("L01",),
+    "11.1.1": ("M07",), "11.2.3": ("M01",), "11.3.1": ("M01",),
+    "11.4.2": ("I03",), "11.5.1": ("I06",), "11.6.1": ("M01",),
+    "12.1.1": ("D05",), "12.2.2": ("D03", "D04"), "12.3.2": ("D04",),
+    "13.1.1": ("A01",), "13.2.1": ("L01",), "13.3.1": ("N05",),
+    "13.4.1": ("F04",),
+    "14.1.1": ("A04",), "14.2.1": ("F02",), "14.3.1": ("I09",),
+    "15.1.1": ("N09",), "15.2.1": ("N02",), "15.3.1": ("L04",),
+    "15.4.2": ("K12",),
+    "16.1.1": ("P01",), "16.2.2": ("P02",), "16.3.1": ("P01",),
+    "16.4.2": ("P03",), "16.5.1": ("F06",),
+    "17.1.1": ("C02",), "17.2.1": ("M07",), "17.3.1": ("L05",),
 }
+
+# The draft WSB does not have a narrowly corresponding objective for these.
+# Absence is explicit: it must not be hidden with arbitrary broad associations.
+UNMAPPED_IDS = {
+    "1.4.1", "1.4.3", "10.7.1", "10.7.2", "10.7.3", "11.7.1", "12.1.5",
+}
+
 
 def main() -> int:
     data = json.loads(MAPPING.read_text(encoding="utf-8"))
     records = {r["id"]: r for r in data["records"]}
     errors = []
-    for ref, expected in ANCHORS.items():
+    for short_id, expected in ANCHORS.items():
+        ref = "v5.0.0-" + short_id
         if ref not in records:
             errors.append(f"{ref}: missing from source inventory")
             continue
         observed = set(records[ref]["wsb_candidates"])
-        needed = set(expected)
-        if not (observed & needed):
+        if not observed.intersection(expected):
             errors.append(
-                f"{ref}: expected at least one of {sorted(needed)}, "
-                f"observed {sorted(observed)}"
+                f"{ref}: expected at least one of {expected}, observed {sorted(observed)}"
             )
+    for short_id in UNMAPPED_IDS:
+        ref = "v5.0.0-" + short_id
+        entry = records.get(ref)
+        if not entry or entry["wsb_candidates"] or entry["disposition"] != "explicit_source_gap":
+            errors.append(f"{ref}: must be an explicit source gap, not a forced association")
 
-    # The previous individually curated L1 draft is not authoritative either;
-    # count drift as a review signal, not automatically as nonconformance.
+    sections = {r["section"] for r in records.values()}
+    audited_sections = {"V" + ".".join(i.split(".")[:2]) for i in ANCHORS} | {
+        "V" + ".".join(i.split(".")[:2]) for i in UNMAPPED_IDS
+    }
+    if sections != audited_sections:
+        errors.append(f"Missing section-level semantic anchors: {sorted(sections - audited_sections)}")
+
+    reasons = [r["focus"] for r in records.values()]
+    if len(reasons) != len(set(reasons)):
+        errors.append("Repeated clause-specific focus: each source ID requires a distinct reason")
+    if any(not r["applicability_rule"] or r["equivalence_verified"] for r in records.values()):
+        errors.append("Missing applicability or unsupported certification-equivalence claim")
+
     before = json.loads((ROOT / "research/r2-asvs-index.json").read_text(encoding="utf-8"))
     first = {r["id"]: set(r["controls"]) for r in before["records"] if r["level"] == 1}
     changed = [k for k, old in first.items() if old != set(records[k]["wsb_candidates"])]
-    disjoint = [
-        k for k, old in first.items() if not old.intersection(records[k]["wsb_candidates"])
-    ]
+    disjoint = [k for k, old in first.items() if not old.intersection(records[k]["wsb_candidates"])]
+
     print(f"First-pass L1 associations changed: {len(changed)}/70")
     print(f"First-pass L1 associations with zero overlap: {len(disjoint)}/70")
-    print(f"Source records declaring verified equivalence: "
+    print(f"Independently checked sections: {len(audited_sections)}/80")
+    print(f"Independent semantic anchors: {len(ANCHORS)}; explicit gap anchors: {len(UNMAPPED_IDS)}")
+    print(f"Source records declaring verified ASVS equivalence: "
           f"{sum(bool(r['equivalence_verified']) for r in records.values())}/345")
-    print(f"Independent anchor mismatches: {len(errors)}/{len(ANCHORS)}")
+    print(f"Semantic regression failures: {len(errors)}")
     for item in errors:
         print("  ERROR:", item)
     if errors:
-        print("FAIL — R2 semantic linkage is not ready for full sign-off.")
+        print("FAIL — R2 semantic linkage not ready.")
         return 1
-    print("PASS — limited ASVS anchor checks only; independent 345-clause review still required.")
+    print("PASS — sampled semantic mapping and explicit gaps; no ASVS certification.")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

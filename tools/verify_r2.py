@@ -44,7 +44,7 @@ def main():
             "ASVS level distribution")
     require(len({r["section"] for r in a}) == 80, "ASVS section count")
     allowed = {"baseline_objective_related", "feature_conditional",
-               "enhanced_assurance_reference", "separate_source_requirement"}
+               "enhanced_assurance_reference", "explicit_source_gap"}
     require(all(r["disposition"] in allowed and r["applicability_rule"]
                 and r["reason"] and r["focus"] and not r["equivalence_verified"]
                 for r in a), "ASVS dispositions/limitations missing")
@@ -95,7 +95,7 @@ def main():
     require(unresolved == set(reverse["unreferenced_controls"]),
             "Unreferenced controls inconsistent")
     origin = read("research/r2-origin-exceptions.json")["decisions"]
-    require(len(origin) == len({r["control_id"] for r in origin}) == len(unresolved) == 23
+    require(len(origin) == len({r["control_id"] for r in origin}) == len(unresolved) == 22
             and {r["control_id"] for r in origin} == unresolved,
             "Reverse-index exceptions incomplete")
     require(all(r["rationale"] and r["source"] and r["pointer"] and r["decision"]
@@ -126,7 +126,7 @@ def main():
     print("  IPA: 47 implementation options; 24 Chapter-2 topics across seven sections")
     print("  Internet.nl: 39 website subtests in five categories")
     print("  External source topic crosswalk: 99 unique pointers")
-    print("  Reverse traceability: 143 controls, 23 explicit origin exceptions")
+    print(f"  Reverse traceability: 143 controls, {len(origin)} explicit origin exceptions")
     print("  Distinction preserved: source association is NOT ASVS certification")
     return 0
 

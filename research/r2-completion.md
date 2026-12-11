@@ -1,6 +1,6 @@
 # R2 Closure — Source Traceability and Scope Disposition
 
-> **Superseded gate interpretation (audit 2026-12-12):** This document records a valid *structural* traceability PASS, not completion of the user-requested source-by-source semantic reconciliation. An [independent review](r2-independent-review-2026-12-12.md) found at least nine incorrect ASVS-to-WSB links. Full R2 sign-off is **BLOCKED** until those mapping errors and unresolved clause-level decisions are reviewed. Preserve the historical records below for traceability.
+> **Historical snapshot, superseded.** This document contains the earlier structural PASS and earlier count of 23 source-origin exceptions. The [independent audit](r2-independent-review-2026-12-12.md) identified nine wrong semantic associations. Those were corrected with a new explicitly curated map and 101-anchor regression test, documented in the [current R2 remediation](r2-semantic-remediation.md); current count is 22 origin exceptions. All original tables below are preserved for historical traceability.
 
 **Review date:** 2026-12-12 JST
 

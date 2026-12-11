@@ -1,0 +1,104 @@
+# ASVS 5.0.0 v1-v5 | ID | most specific WSB concept(s) or - | clause-specific rationale
+V1.1.1|K10|Canonical decoding once and before trusted validation
+V1.1.2|K10|Encode at the final interpreter boundary
+V1.2.1|K10|Context-sensitive output encoding for documents and responses
+V1.2.2|K10,G03|URL component encoding and restricted URL schemes
+V1.2.3|K03,K10|JavaScript and JSON output encoding
+V1.2.4|K01|Parameterized database operations and injection prevention
+V1.2.5|K02|Safe OS command invocation
+V1.2.6|K10|LDAP query injection prevention
+V1.2.7|K10|XPath query injection prevention
+V1.2.8|K10|Safe LaTeX processor configuration
+V1.2.9|K10|Escape untrusted regular-expression metacharacters
+V1.2.10|K10|Spreadsheet formula injection prevention on export
+V1.3.1|K03|Sanitize author-supplied rich HTML
+V1.3.2|K09,K10|Restrict dynamic code and expression evaluation
+V1.3.3|K10|Sanitize data for dangerous destination contexts
+V1.3.4|K03,K11|Constrain active content in uploaded SVG
+V1.3.5|K03,K09|Sanitize user-supplied styles and scriptable templates
+V1.3.6|K06|Allowlist outbound request targets for SSRF
+V1.3.7|K09|Do not assemble executable templates from untrusted input
+V1.3.8|K10|Restrict unsafe JNDI lookup contexts
+V1.3.9|K10|Prevent injection into caching or memcache commands
+V1.3.10|K10|Safe interpretation of format strings
+V1.3.11|K07|Sanitize mail protocol command inputs
+V1.3.12|K10,O01|Avoid catastrophic regex backtracking resource abuse
+V1.4.1|-|Native memory-safe string and buffer operations need a specialized code rule
+V1.4.2|K10|Native integer range and overflow validation
+V1.4.3|-|Lifetime-safe native resource and pointer handling is not explicitly modeled
+V1.5.1|K08|Harden XML parser to prevent unsafe entity resolution
+V1.5.2|K08|Reject unsafe untrusted object deserialization
+V1.5.3|K08|Cross-parser format and encoding consistency
+V2.1.1|K10|Document field validation schemas and expected formats
+V2.1.2|K12|Document correlated field and contextual consistency
+V2.1.3|K12|Document functional quotas and business limits
+V2.2.1|K10|Apply positive constraints to business-relevant input
+V2.2.2|K10|Validate at a trusted service boundary
+V2.2.3|K12|Enforce coherent combinations of related data
+V2.3.1|K12|Enforce sequential business workflow transitions
+V2.3.2|K12|Enforce documented process and transaction limits
+V2.3.3|K12|Atomic commit or rollback for business operations
+V2.3.4|K12|Lock limited-quantity resources against double booking
+V2.3.5|K12|Multi-party approval for high-value state changes
+V2.4.1|O02,I04|Prevent high-volume automated abuse of costly workflows
+V2.4.2|O02|Limit implausibly rapid sensitive transaction execution
+V3.1.1|E01|Document browser security capability requirements
+V3.2.1|E07,K11|Restrict unintended browser execution context for files and API data
+V3.2.2|K03|Render plain text without HTML interpretation
+V3.2.3|K03|Protect JavaScript DOM namespace against clobbering
+V3.3.1|I07|Secure and appropriately prefixed cookies
+V3.3.2|I07|SameSite cookie policy for trust boundaries
+V3.3.3|I07|Use host-only cookie prefix where sharing is unnecessary
+V3.3.4|I07|HttpOnly cookies for secrets not exposed to scripts
+V3.3.5|I07|Constrain cookie size for reliable browser behavior
+V3.4.1|D07|Set enforceable HSTS header with appropriate duration
+V3.4.2|E06|Constrain CORS allowed origins and sensitive responses
+V3.4.3|E01|CSP restrictions on executable content
+V3.4.4|E03|Prevent MIME sniffing through response headers
+V3.4.5|E04|Control referrer data leakage
+V3.4.6|E02,E01|Use CSP frame-ancestors for framing controls
+V3.4.7|E01,P04|Configure CSP violation reporting
+V3.4.8|E10|Set cross-origin window opener isolation
+V3.5.1|K04|Protect sensitive changes without relying on CORS preflight
+V3.5.2|K04,E06|Ensure sensitive cross-origin requests require validated preflight
+V3.5.3|K04|Use safe HTTP method semantics for sensitive operations
+V3.5.4|E10,C05|Isolate separate applications by hostname
+V3.5.5|E10|Validate postMessage origin and content
+V3.5.6|E10|Disable insecure JSONP capabilities
+V3.5.7|F08|Do not publish authorization-sensitive data in script resources
+V3.5.8|E10,J01|Restrict unintended embedding of authenticated resources
+V3.6.1|N04|Pin and verify externally loaded static client assets
+V3.7.1|N03|Retire obsolete insecure client technologies
+V3.7.2|G03|Allowlist external redirect destinations
+V3.7.3|G03|Notify users of untrusted outbound navigation
+V3.7.4|D07|Evaluate HSTS preload for eligible domain
+V3.7.5|E01|Document behavior when browser security features are absent
+V4.1.1|E07|Match content-type and charset to actual response body
+V4.1.2|D02|Distinguish browser HTTPS redirect from API transport assurance
+V4.1.3|C06,L03|Do not trust user-controlled reverse-proxy identity headers
+V4.1.4|L03|Restrict unsupported HTTP methods
+V4.1.5|M03|Sign high-sensitivity messages end-to-end where needed
+V4.2.1|L03|Prevent inconsistent HTTP request framing across intermediaries
+V4.2.2|L03|Generate unambiguous HTTP message framing
+V4.2.3|L03|Reject incompatible HTTP/2 and HTTP/3 connection headers
+V4.2.4|K07,L03|Reject malformed newline sequences in protocol headers
+V4.2.5|L03,O01|Bound constructed upstream URI and header size
+V4.3.1|L05|Bound GraphQL nested query cost
+V4.3.2|L03|Limit production GraphQL schema introspection
+V4.4.1|M03|Require WSS for WebSocket traffic
+V4.4.2|L01|Validate WebSocket handshake origin
+V4.4.3|I06|Apply secure tokens for WebSocket sessions
+V4.4.4|I06|Bind WebSocket token transition to authenticated HTTPS session
+V5.1.1|K11|Document safe file types size and downloadable-file handling
+V5.2.1|K11,O01|Enforce upload resource limits
+V5.2.2|K11|Validate uploaded type against file contents
+V5.2.3|K11,O01|Prevent decompression expansion abuse
+V5.2.4|K11,O01|Apply per-user upload and storage quotas
+V5.2.5|K11|Restrict symlinks inside uploaded archives
+V5.2.6|K11,O01|Reject decompression-intensive oversized images
+V5.3.1|K11|Prevent direct server execution of stored untrusted files
+V5.3.2|K05|Reject unsafe user-controlled file paths
+V5.3.3|K05|Prevent archive path traversal during unpacking
+V5.4.1|K11|Sanitize filenames and set safe download disposition
+V5.4.2|K07,K11|Encode download filenames in headers
+V5.4.3|G01,K11|Scan untrusted downloaded or uploaded content for known malware

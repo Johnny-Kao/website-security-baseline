@@ -1,5 +1,7 @@
 # Independent review — R2 semantic mapping (2026-12-12)
 
+> **Historical failure report for commit `fcf5af4`.** The nine known incorrect links and mapping-generation root cause have been remediated; see [current R2 remediation](r2-semantic-remediation.md). Counts and FAIL statuses below describe the *earlier* implementation, not the current HEAD.
+
 **Decision: FULL R2 SIGN-OFF NOT ACCEPTED.**
 
 The previously reported `python3 tools/verify_r2.py` PASS is a **structural traceability gate** only. It confirms IDs, counts, references and bookkeeping, not that the underlying security requirement points to the appropriate WSB outcome. We independently reran the script on commit `fcf5af4` and confirmed that GitHub `main` matched the local HEAD.

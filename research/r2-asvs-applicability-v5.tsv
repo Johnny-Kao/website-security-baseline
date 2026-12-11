@@ -1,0 +1,81 @@
+# Section | feature/role | review applicability (absence requires documented evidence)
+V1.1|Input canonicalization and output encoding|Any dynamic input parsing or serialization at an application trust boundary
+V1.2|Injection-safe contexts|Any dynamic queries rendering exports or protocol message construction
+V1.3|Sanitization sinks|Any user-controlled input reaching an interpreter template cache or external request
+V1.4|Native or memory-unsafe components|Only when deployed application or linked native library has memory-unsafe code exposure
+V1.5|Parsing and deserialization|Only when XML object deserialization or multiple structured-data parsers are used
+V2.1|Documented validation rules|Any input field or business decision with defined constraints
+V2.2|Service-side input validation|Any untrusted input used to make application decisions
+V2.3|Stateful business workflows|Only where business workflow transitions or shared transactions occur
+V2.4|High-cost business operations|Only where user-initiated processes could be automated or resource-consuming
+V3.1|Browser security baseline|Browser-rendered application with defined client security support expectations
+V3.2|Browser rendering of dynamic content|Any browser-facing API response text data or untrusted media
+V3.3|Browser cookies|Only when cookies are set; session cookies make scope security-critical
+V3.4|HTTP browser security policies|Browser-rendered HTTPS application with response header policy
+V3.5|Cross-origin browser interactions|Only when browser endpoints perform state changes or cross-origin communication
+V3.6|Third-party browser assets|Only when static scripts fonts styles or assets load from a separate origin
+V3.7|Browser client interoperability|Only when relevant redirects client technologies or HSTS preloading are used
+V4.1|HTTP request and response policy|HTTP services and intermediary layers; signatures only for higher-risk messages
+V4.2|HTTP message parsing and framing|Only where HTTP traffic traverses parsing proxies gateways or server components
+V4.3|GraphQL and query APIs|Only if a GraphQL endpoint or dynamic query-expression interface exists
+V4.4|WebSocket services|Only if the system uses or terminates WebSocket channels
+V5.1|File handling design|Only if uploads user files or generated downloads are supported
+V5.2|File upload processing|Only if upload or compressed-file processing occurs
+V5.3|Untrusted filesystem artifacts|Only if user-provided files are stored or processed
+V5.4|Untrusted download names and files|Only if files or attachments are returned to users
+V6.1|Authentication threat model|Any user or administrator authentication mechanism; CMS backend counts
+V6.2|Locally managed passwords|Only if the application accepts user-managed passwords; assess identity-provider responsibility otherwise
+V6.3|Authentication strength and anti-abuse|Any user/admin authentication flow and documented factors
+V6.4|Recovery and activation|Only if users or administrators can recover activate or reset accounts
+V6.5|MFA challenges and secrets|Only if TOTP recovery codes push or other out-of-band factors are in use
+V6.6|Telephony and push authentication|Only if phone SMS or push authentication is offered
+V6.7|Cryptographic authentication factors|Only if cryptographic device challenges or signed assertions are in use
+V6.8|Federated external identity providers|Only if application consumes assertions from one or more external IdPs
+V7.1|Session lifecycle policy|Any logged-in application or CMS admin session
+V7.2|Session token issuance|Any authenticated client or admin session
+V7.3|Session expiration|Any authenticated client or admin session
+V7.4|Session termination|Any authenticated client or admin session
+V7.5|Sensitive account transactions|Authenticated account changes or high-impact operations
+V7.6|Federated sessions|Only where a distinct identity provider and relying party coordinate sessions
+V8.1|Authorization requirements|Where application has roles protected functions data access or field restrictions
+V8.2|Authorization enforcement|Where authenticated users or services have restricted functions or records
+V8.3|Authorization evaluation and revocation|Any privilege change delegated authorization or service-side policy decision
+V8.4|Multi-tenancy and administrative interfaces|Tenant isolation only for multi-tenant deployments; hardened admin access if present
+V9.1|Signed or MACed tokens|Only if self-contained tokens such as JWTs are issued or accepted
+V9.2|Self-contained token claims|Only if signed or MACed tokens are used for authorization or identity
+V10.1|OAuth clients and token pathways|Only if OAuth or OIDC tokens are handled by system clients
+V10.2|OAuth authorization-code clients|Only if application acts as OAuth client using an authorization code flow
+V10.3|OAuth resource server|Only if system accepts delegated OAuth access tokens
+V10.4|OAuth authorization server|Only if organization operates the OAuth authorization server role; not inherited by ordinary clients
+V10.5|OIDC relying party|Only if application authenticates through OIDC identity tokens
+V10.6|OpenID provider|Only if organization operates the OpenID provider server role
+V10.7|OAuth authorization server consent|Only if the organization operates a delegated-authorization consent service
+V11.1|Cryptographic key governance|Only if app or hosting provider manages keys certificates or signing secrets
+V11.2|Application cryptography implementation|Only if application uses cryptographic operations beyond transport
+V11.3|Encrypted stored and processed data|Only if data encryption is implemented by app or delegated provider
+V11.4|Cryptographic hashing and password KDF|Only if app hashes passwords derives keys or digitally signs messages
+V11.5|Secure random generation|Only if unpredictable values are generated by app or dependencies
+V11.6|Key generation and key exchange|Only if cryptographic key management or exchange is in scope
+V11.7|In-use sensitive data protection|Only for high-assurance sensitive processing where in-use memory protection is relevant
+V12.1|TLS protocol settings|Any public or private TLS termination endpoint in the assessed system
+V12.2|Public-facing transport and certificates|External HTTPS services and public TLS certificate validation
+V12.3|Internal encrypted communications|Where backend service or management connections exist
+V13.1|External dependencies and resource policies|Where app accesses data stores remote APIs or other managed resources
+V13.2|Service-to-service access|Where backend system components authenticate to one another
+V13.3|Secrets and key storage|Where deployed system uses backend credentials keys or signing secrets
+V13.4|Production exposure hardening|Any deployed web host or managed service regardless of frontend technology
+V14.1|Sensitive data classification|Any nonpublic information held processed or transmitted
+V14.2|Protected data transmission and storage|Only when confidential personal or regulated data is handled
+V14.3|Browser-side session data|Any browser app retaining user-specific confidential or authenticated data
+V15.1|Supply chain risk definition|All sites with third-party dependencies or managed components
+V15.2|Deployment dependency hygiene|All sites with deployable third-party or runtime components
+V15.3|Safe data transfer and middleware|Dynamic APIs proxy requests or user-input transformations as used
+V15.4|Concurrent or stateful code|Only where shared state threads locks or atomic transitions are present
+V16.1|Logging policy|Any operational site; supplier-held logs require provider evidence
+V16.2|Log contents and retention|Any operational site and its log storage destination
+V16.3|Security event logs|Any authentication authorization or application security control
+V16.4|Log integrity and isolation|Any important security or operational log pipeline
+V16.5|Secure error handling|Any dynamic backend or publicly exposed software component
+V17.1|TURN relay infrastructure|Only if system operates TURN relay for real-time communication
+V17.2|WebRTC media and DTLS/SRTP|Only if system provides a media server using DTLS-SRTP
+V17.3|WebRTC signaling servers|Only if system operates signaling for real-time communication
