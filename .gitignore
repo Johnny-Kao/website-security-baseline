@@ -1,0 +1,8 @@
+# Local assessment data may contain confidential information
+/results/
+/evidence-local/
+/config.local.*
+.env
+.env.*
+*.pem
+*.key

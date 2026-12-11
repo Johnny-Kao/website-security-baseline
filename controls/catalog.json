@@ -1,0 +1,2009 @@
+{
+  "schema_version": "0.1",
+  "status": "draft",
+  "control_count": 130,
+  "controls": [
+    {
+      "id": "A01",
+      "category": "Governance",
+      "requirement": "Asset inventory for websites, domains and services",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "A02",
+      "category": "Governance",
+      "requirement": "Named service and security owners",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "A03",
+      "category": "Governance",
+      "requirement": "Defined hosting and supplier responsibilities",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "A04",
+      "category": "Governance",
+      "requirement": "Data sensitivity and business risk classification",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "A05",
+      "category": "Governance",
+      "requirement": "Retired services and environments decommissioned",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "A06",
+      "category": "Governance",
+      "requirement": "Security reporting contact",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "B01",
+      "category": "Domain and DNS",
+      "requirement": "MFA for registrar and DNS administration",
+      "priority": "P0",
+      "candidate_sources": [
+        "INL",
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "B02",
+      "category": "Domain and DNS",
+      "requirement": "Domain ownership and renewal management",
+      "priority": "P1",
+      "candidate_sources": [
+        "INL",
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "B03",
+      "category": "Domain and DNS",
+      "requirement": "Valid DNS configuration and service destinations",
+      "priority": "P1",
+      "candidate_sources": [
+        "INL",
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "B04",
+      "category": "Domain and DNS",
+      "requirement": "Valid DNSSEC trust chain",
+      "priority": "P2",
+      "candidate_sources": [
+        "INL",
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "B05",
+      "category": "Domain and DNS",
+      "requirement": "Appropriate CAA policy",
+      "priority": "P2",
+      "candidate_sources": [
+        "INL",
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "B06",
+      "category": "Domain and DNS",
+      "requirement": "No known malicious reputation findings in assessed evidence",
+      "priority": "P0",
+      "candidate_sources": [
+        "INL",
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "B07",
+      "category": "Domain and DNS",
+      "requirement": "DNS reliability and protection",
+      "priority": "P1",
+      "candidate_sources": [
+        "INL",
+        "CAN",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "C01",
+      "category": "Infrastructure",
+      "requirement": "Only necessary network services approved",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS",
+        "INL"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "C02",
+      "category": "Infrastructure",
+      "requirement": "Least privilege firewall configuration",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS",
+        "INL"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "C03",
+      "category": "Infrastructure",
+      "requirement": "Nonpublic database access restricted",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS",
+        "INL"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "C04",
+      "category": "Infrastructure",
+      "requirement": "Restricted management interfaces",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS",
+        "INL"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "C05",
+      "category": "Infrastructure",
+      "requirement": "Appropriate web application and database separation",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS",
+        "INL"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "C06",
+      "category": "Infrastructure",
+      "requirement": "Risk-appropriate proxy or WAF controls",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS",
+        "INL"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "C07",
+      "category": "Infrastructure",
+      "requirement": "Risk-appropriate DDoS protection",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS",
+        "INL"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "C08",
+      "category": "Infrastructure",
+      "requirement": "Consistent IPv4 and IPv6 security policy",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS",
+        "INL"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "D01",
+      "category": "Transport and PKI",
+      "requirement": "HTTPS across in-scope services",
+      "priority": "P0",
+      "candidate_sources": [
+        "INL",
+        "OSH",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "D02",
+      "category": "Transport and PKI",
+      "requirement": "HTTP upgrades to HTTPS or is disabled",
+      "priority": "P0",
+      "candidate_sources": [
+        "INL",
+        "OSH",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "D03",
+      "category": "Transport and PKI",
+      "requirement": "Valid hostname-matching certificate",
+      "priority": "P0",
+      "candidate_sources": [
+        "INL",
+        "OSH",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "D04",
+      "category": "Transport and PKI",
+      "requirement": "Trusted certificate chain",
+      "priority": "P0",
+      "candidate_sources": [
+        "INL",
+        "OSH",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "D05",
+      "category": "Transport and PKI",
+      "requirement": "Secure TLS protocol policy",
+      "priority": "P0",
+      "candidate_sources": [
+        "INL",
+        "OSH",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "D06",
+      "category": "Transport and PKI",
+      "requirement": "Secure cryptographic configuration",
+      "priority": "P0",
+      "candidate_sources": [
+        "INL",
+        "OSH",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "D07",
+      "category": "Transport and PKI",
+      "requirement": "Appropriate HSTS policy",
+      "priority": "P1",
+      "candidate_sources": [
+        "INL",
+        "OSH",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "D08",
+      "category": "Transport and PKI",
+      "requirement": "No insecure mixed content",
+      "priority": "P0",
+      "candidate_sources": [
+        "INL",
+        "OSH",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "E01",
+      "category": "HTTP and browser",
+      "requirement": "Appropriate content security policy",
+      "priority": "P1",
+      "candidate_sources": [
+        "OSH",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "E02",
+      "category": "HTTP and browser",
+      "requirement": "Framing restrictions",
+      "priority": "P1",
+      "candidate_sources": [
+        "OSH",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "E03",
+      "category": "HTTP and browser",
+      "requirement": "MIME sniffing protection",
+      "priority": "P1",
+      "candidate_sources": [
+        "OSH",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "E04",
+      "category": "HTTP and browser",
+      "requirement": "Referrer disclosure policy",
+      "priority": "P1",
+      "candidate_sources": [
+        "OSH",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "E05",
+      "category": "HTTP and browser",
+      "requirement": "Browser permissions restrictions",
+      "priority": "P2",
+      "candidate_sources": [
+        "OSH",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "E06",
+      "category": "HTTP and browser",
+      "requirement": "CORS aligned with trust boundaries",
+      "priority": "P1",
+      "candidate_sources": [
+        "OSH",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "E07",
+      "category": "HTTP and browser",
+      "requirement": "Correct content types",
+      "priority": "P1",
+      "candidate_sources": [
+        "OSH",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "E08",
+      "category": "HTTP and browser",
+      "requirement": "Sensitive responses protected from inappropriate caching",
+      "priority": "P0",
+      "candidate_sources": [
+        "OSH",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "E09",
+      "category": "HTTP and browser",
+      "requirement": "Minimize unnecessary identifying headers",
+      "priority": "P2",
+      "candidate_sources": [
+        "OSH",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "E10",
+      "category": "HTTP and browser",
+      "requirement": "Appropriate cross-origin isolation",
+      "priority": "P2",
+      "candidate_sources": [
+        "OSH",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "F01",
+      "category": "Information protection",
+      "requirement": "Private configuration protected",
+      "priority": "P0",
+      "candidate_sources": [
+        "IPA-D",
+        "IPA-O",
+        "CAN",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "F02",
+      "category": "Information protection",
+      "requirement": "Secrets protected",
+      "priority": "P0",
+      "candidate_sources": [
+        "IPA-D",
+        "IPA-O",
+        "CAN",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "F03",
+      "category": "Information protection",
+      "requirement": "Database and backup artifacts protected",
+      "priority": "P0",
+      "candidate_sources": [
+        "IPA-D",
+        "IPA-O",
+        "CAN",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "F04",
+      "category": "Information protection",
+      "requirement": "Private source and revision history protected",
+      "priority": "P0",
+      "candidate_sources": [
+        "IPA-D",
+        "IPA-O",
+        "CAN",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "F05",
+      "category": "Information protection",
+      "requirement": "Development and debugging access restricted",
+      "priority": "P0",
+      "candidate_sources": [
+        "IPA-D",
+        "IPA-O",
+        "CAN",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "F06",
+      "category": "Information protection",
+      "requirement": "Safe error responses",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-D",
+        "IPA-O",
+        "CAN",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "F07",
+      "category": "Information protection",
+      "requirement": "Unintended directory browsing prevented",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-D",
+        "IPA-O",
+        "CAN",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "F08",
+      "category": "Information protection",
+      "requirement": "No secrets in public frontend artifacts",
+      "priority": "P0",
+      "candidate_sources": [
+        "IPA-D",
+        "IPA-O",
+        "CAN",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "F09",
+      "category": "Information protection",
+      "requirement": "Nonpublic records protected from indexing by access controls",
+      "priority": "P0",
+      "candidate_sources": [
+        "IPA-D",
+        "IPA-O",
+        "CAN",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "G01",
+      "category": "Content integrity",
+      "requirement": "No known malware findings in assessed evidence",
+      "priority": "P0",
+      "candidate_sources": [
+        "AUS",
+        "IPA-O"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "G02",
+      "category": "Content integrity",
+      "requirement": "No known phishing findings in assessed evidence",
+      "priority": "P0",
+      "candidate_sources": [
+        "AUS",
+        "IPA-O"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "G03",
+      "category": "Content integrity",
+      "requirement": "Approved redirect destinations",
+      "priority": "P0",
+      "candidate_sources": [
+        "AUS",
+        "IPA-O"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "G04",
+      "category": "Content integrity",
+      "requirement": "Approved advertising and scripts",
+      "priority": "P0",
+      "candidate_sources": [
+        "AUS",
+        "IPA-O"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "G05",
+      "category": "Content integrity",
+      "requirement": "Authorized content changes only",
+      "priority": "P0",
+      "candidate_sources": [
+        "AUS",
+        "IPA-O"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "G06",
+      "category": "Content integrity",
+      "requirement": "No known SEO spam in assessed evidence",
+      "priority": "P0",
+      "candidate_sources": [
+        "AUS",
+        "IPA-O"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "G07",
+      "category": "Content integrity",
+      "requirement": "Managed embedded content providers",
+      "priority": "P1",
+      "candidate_sources": [
+        "AUS",
+        "IPA-O"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "G08",
+      "category": "Content integrity",
+      "requirement": "Content and deployment integrity monitoring",
+      "priority": "P1",
+      "candidate_sources": [
+        "AUS",
+        "IPA-O"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "H01",
+      "category": "Host and CMS",
+      "requirement": "Supported operating systems",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "H02",
+      "category": "Host and CMS",
+      "requirement": "Patched server and runtime",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "H03",
+      "category": "Host and CMS",
+      "requirement": "Patched CMS core",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "H04",
+      "category": "Host and CMS",
+      "requirement": "Patched extensions and themes",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "H05",
+      "category": "Host and CMS",
+      "requirement": "Unused extensions and services removed",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "H06",
+      "category": "Host and CMS",
+      "requirement": "Least privilege filesystem permissions",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "H07",
+      "category": "Host and CMS",
+      "requirement": "Unnecessary or default admin accounts removed",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "H08",
+      "category": "Host and CMS",
+      "requirement": "Production separated from development",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "IPA-O",
+        "AUS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "I01",
+      "category": "Identity and session",
+      "requirement": "Administrator MFA",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "I02",
+      "category": "Identity and session",
+      "requirement": "Appropriate password policy",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "I03",
+      "category": "Identity and session",
+      "requirement": "Secure password hashing",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "I04",
+      "category": "Identity and session",
+      "requirement": "Login abuse safeguards",
+      "priority": "P1",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "I05",
+      "category": "Identity and session",
+      "requirement": "Secure account recovery",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "I06",
+      "category": "Identity and session",
+      "requirement": "Secure session identifiers",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "I07",
+      "category": "Identity and session",
+      "requirement": "Appropriate cookie attributes",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "I08",
+      "category": "Identity and session",
+      "requirement": "Session expiration",
+      "priority": "P1",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "I09",
+      "category": "Identity and session",
+      "requirement": "Session invalidation at logout",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "I10",
+      "category": "Identity and session",
+      "requirement": "Additional authentication for sensitive actions",
+      "priority": "P1",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "J01",
+      "category": "Authorization",
+      "requirement": "Server-side authorization",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "J02",
+      "category": "Authorization",
+      "requirement": "User data isolation",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "J03",
+      "category": "Authorization",
+      "requirement": "Administrative privilege separation",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "J04",
+      "category": "Authorization",
+      "requirement": "Tenant isolation",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "J05",
+      "category": "Authorization",
+      "requirement": "Least privilege service accounts",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "J06",
+      "category": "Authorization",
+      "requirement": "Timely account revocation",
+      "priority": "P1",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "J07",
+      "category": "Authorization",
+      "requirement": "Audit records for privileged changes",
+      "priority": "P1",
+      "candidate_sources": [
+        "ASVS",
+        "CAN",
+        "IPA-D"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K01",
+      "category": "Application security",
+      "requirement": "Parameterized database access",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K02",
+      "category": "Application security",
+      "requirement": "Safe operating-system command handling",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K03",
+      "category": "Application security",
+      "requirement": "Safe browser rendering",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K04",
+      "category": "Application security",
+      "requirement": "Protection of state-changing requests",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K05",
+      "category": "Application security",
+      "requirement": "Safe file and path handling",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K06",
+      "category": "Application security",
+      "requirement": "Restricted outbound requests",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K07",
+      "category": "Application security",
+      "requirement": "Safe protocol header construction",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K08",
+      "category": "Application security",
+      "requirement": "Safe deserialization",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K09",
+      "category": "Application security",
+      "requirement": "Safe template rendering",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K10",
+      "category": "Application security",
+      "requirement": "Input validation and output encoding",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K11",
+      "category": "Application security",
+      "requirement": "Safe file upload and download",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "K12",
+      "category": "Application security",
+      "requirement": "Business rules and state transition integrity",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS",
+        "IPA-D",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "L01",
+      "category": "API and integration",
+      "requirement": "Appropriate API authentication",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "L02",
+      "category": "API and integration",
+      "requirement": "Resource and operation authorization",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "L03",
+      "category": "API and integration",
+      "requirement": "Request schema validation",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "L04",
+      "category": "API and integration",
+      "requirement": "Minimal response data",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "L05",
+      "category": "API and integration",
+      "requirement": "Resource and request limits",
+      "priority": "P1",
+      "candidate_sources": [
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "L06",
+      "category": "API and integration",
+      "requirement": "Trusted integration and webhook verification",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "L07",
+      "category": "API and integration",
+      "requirement": "Token lifetime scope and revocation",
+      "priority": "P0",
+      "candidate_sources": [
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "M01",
+      "category": "Data and privacy",
+      "requirement": "Sensitive storage protection",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "M02",
+      "category": "Data and privacy",
+      "requirement": "Data collection minimization",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "M03",
+      "category": "Data and privacy",
+      "requirement": "Protected data transmission",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "M04",
+      "category": "Data and privacy",
+      "requirement": "Sensitive values excluded from logs",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "M05",
+      "category": "Data and privacy",
+      "requirement": "Retention and deletion policy",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "M06",
+      "category": "Data and privacy",
+      "requirement": "Third-party data sharing governance",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "MOZ",
+        "ASVS"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "N01",
+      "category": "Supply chain and deployment",
+      "requirement": "Dependency inventory",
+      "priority": "P1",
+      "candidate_sources": [
+        "MOZ",
+        "ASVS",
+        "IPA-O",
+        "CAN"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "N02",
+      "category": "Supply chain and deployment",
+      "requirement": "High-risk dependency findings addressed",
+      "priority": "P0",
+      "candidate_sources": [
+        "MOZ",
+        "ASVS",
+        "IPA-O",
+        "CAN"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "N03",
+      "category": "Supply chain and deployment",
+      "requirement": "End-of-life component replacement plan",
+      "priority": "P1",
+      "candidate_sources": [
+        "MOZ",
+        "ASVS",
+        "IPA-O",
+        "CAN"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "N04",
+      "category": "Supply chain and deployment",
+      "requirement": "Third-party frontend integrity protection",
+      "priority": "P1",
+      "candidate_sources": [
+        "MOZ",
+        "ASVS",
+        "IPA-O",
+        "CAN"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "N05",
+      "category": "Supply chain and deployment",
+      "requirement": "Secrets protected in build and deployment",
+      "priority": "P0",
+      "candidate_sources": [
+        "MOZ",
+        "ASVS",
+        "IPA-O",
+        "CAN"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "N06",
+      "category": "Supply chain and deployment",
+      "requirement": "Restricted deployment permissions",
+      "priority": "P0",
+      "candidate_sources": [
+        "MOZ",
+        "ASVS",
+        "IPA-O",
+        "CAN"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "N07",
+      "category": "Supply chain and deployment",
+      "requirement": "Review and test changes",
+      "priority": "P1",
+      "candidate_sources": [
+        "MOZ",
+        "ASVS",
+        "IPA-O",
+        "CAN"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "N08",
+      "category": "Supply chain and deployment",
+      "requirement": "Regression verification for security fixes",
+      "priority": "P1",
+      "candidate_sources": [
+        "MOZ",
+        "ASVS",
+        "IPA-O",
+        "CAN"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "O01",
+      "category": "Availability and recovery",
+      "requirement": "Resource limits",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "O02",
+      "category": "Availability and recovery",
+      "requirement": "High-cost operation abuse safeguards",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "O03",
+      "category": "Availability and recovery",
+      "requirement": "Uptime monitoring",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "O04",
+      "category": "Availability and recovery",
+      "requirement": "Automated backups",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "O05",
+      "category": "Availability and recovery",
+      "requirement": "Backup isolation and access protection",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "O06",
+      "category": "Availability and recovery",
+      "requirement": "Restore exercise evidence",
+      "priority": "P0",
+      "candidate_sources": [
+        "CAN",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "O07",
+      "category": "Availability and recovery",
+      "requirement": "Recovery and rollback capability",
+      "priority": "P1",
+      "candidate_sources": [
+        "CAN",
+        "AUS",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "P01",
+      "category": "Security operations",
+      "requirement": "Important security event logging",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "AUS",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "P02",
+      "category": "Security operations",
+      "requirement": "Appropriate log retention",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "AUS",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "P03",
+      "category": "Security operations",
+      "requirement": "Log access and integrity protection",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "AUS",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "P04",
+      "category": "Security operations",
+      "requirement": "Security alerts",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "AUS",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "P05",
+      "category": "Security operations",
+      "requirement": "Malware and defacement detection capability",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "AUS",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "P06",
+      "category": "Security operations",
+      "requirement": "Security advisory review",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "AUS",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "P07",
+      "category": "Security operations",
+      "requirement": "Periodic security assessment",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "AUS",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "P08",
+      "category": "Security operations",
+      "requirement": "Incident response contacts and procedure",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "AUS",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    },
+    {
+      "id": "P09",
+      "category": "Security operations",
+      "requirement": "Remediation verification records",
+      "priority": "P1",
+      "candidate_sources": [
+        "IPA-O",
+        "AUS",
+        "CAN",
+        "MOZ"
+      ],
+      "mapping_status": "unverified",
+      "applicability": null,
+      "evidence_requirements": null,
+      "acceptance_criteria": null
+    }
+  ]
+}
