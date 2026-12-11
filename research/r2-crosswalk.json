@@ -1,0 +1,1514 @@
+{
+  "status": "partial",
+  "review_date": "2026-12-12",
+  "definitions": {
+    "covered": "intent overlap only; no equivalence or verification claim",
+    "partial": "known overlap or incomplete review",
+    "conditional": "feature or risk dependent",
+    "gap": "candidate missing outcome",
+    "excluded-specific": "not adopted as mandatory; reason recorded"
+  },
+  "rows": [
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "1",
+      "controls": [
+        "F01",
+        "F03",
+        "F09"
+      ],
+      "disposition": "partial",
+      "note": "Include cleanup of previously disclosed data.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "2",
+      "controls": [
+        "A05"
+      ],
+      "disposition": "covered",
+      "note": "Retired services and pages.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "3",
+      "controls": [
+        "N07",
+        "P07"
+      ],
+      "disposition": "partial",
+      "note": "Require release assurance review.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "4",
+      "controls": [
+        "H03",
+        "H04",
+        "N01",
+        "N02",
+        "P06"
+      ],
+      "disposition": "covered",
+      "note": "Inventory and updates.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "5",
+      "controls": [
+        "F06"
+      ],
+      "disposition": "covered",
+      "note": "Error disclosure policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "6",
+      "controls": [
+        "P01",
+        "P02"
+      ],
+      "disposition": "partial",
+      "note": "Document periodic log review.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "7",
+      "controls": [
+        "D01",
+        "M03"
+      ],
+      "disposition": "covered",
+      "note": "Transport confidentiality.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "8",
+      "controls": [
+        "I02",
+        "I04",
+        "P04"
+      ],
+      "disposition": "partial",
+      "note": "User awareness and abuse safeguards.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "9",
+      "controls": [
+        "H01",
+        "H02",
+        "N07"
+      ],
+      "disposition": "covered",
+      "note": "Updates and regression review.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "10",
+      "controls": [
+        "C01",
+        "H05",
+        "A05"
+      ],
+      "disposition": "covered",
+      "note": "Service retirement.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "11",
+      "controls": [
+        "H07",
+        "J06"
+      ],
+      "disposition": "partial",
+      "note": "Include management workstation accounts and periodic recertification.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "12",
+      "controls": [
+        "I02",
+        "I01"
+      ],
+      "disposition": "partial",
+      "note": "Apply current password guidance rather than complexity alone.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "13",
+      "controls": [
+        "H06",
+        "F01"
+      ],
+      "disposition": "covered",
+      "note": "Filesystem access policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "14",
+      "controls": [
+        "P01",
+        "P02"
+      ],
+      "disposition": "partial",
+      "note": "Periodic review.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "15",
+      "controls": [
+        "C02",
+        "C05"
+      ],
+      "disposition": "partial",
+      "note": "Network boundaries and approved communication policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "16",
+      "controls": [
+        "C02"
+      ],
+      "disposition": "covered",
+      "note": "Firewall policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "17",
+      "controls": [
+        "C06",
+        "P04"
+      ],
+      "disposition": "partial",
+      "note": "Risk-based protection and alerting; not mandatory product choice.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "18",
+      "controls": [
+        "P01",
+        "P02"
+      ],
+      "disposition": "partial",
+      "note": "Network log retention and review.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "19",
+      "controls": [
+        "A03"
+      ],
+      "disposition": "partial",
+      "note": "Document provider evidence and responsibility.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "IPA-O",
+      "version": "2019-03-06",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html",
+      "pointer": "20",
+      "controls": [
+        "P07",
+        "P09"
+      ],
+      "disposition": "partial",
+      "note": "Independent review where justified; assessment scope documented.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "RRA",
+      "controls": [
+        "A04"
+      ],
+      "disposition": "partial",
+      "note": "Release risk decision.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Security review",
+      "controls": [
+        "P07",
+        "N07"
+      ],
+      "disposition": "partial",
+      "note": "Release approval.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "User content display",
+      "controls": [
+        "K03",
+        "K10"
+      ],
+      "disposition": "covered",
+      "note": "Safe rendering policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "User content storage",
+      "controls": [
+        "M01",
+        "K10"
+      ],
+      "disposition": "covered",
+      "note": "Data handling policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "PII",
+      "controls": [
+        "M02",
+        "M06"
+      ],
+      "disposition": "partial",
+      "note": "Applicable privacy policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Password storage",
+      "controls": [
+        "I03"
+      ],
+      "disposition": "covered",
+      "note": "Use current guidance; specific algorithms subject to policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "HTTP headers",
+      "controls": [
+        "D07",
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "disposition": "covered",
+      "note": "Browser policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "State change protection",
+      "controls": [
+        "K04"
+      ],
+      "disposition": "covered",
+      "note": "Application policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Dependencies",
+      "controls": [
+        "N02"
+      ],
+      "disposition": "covered",
+      "note": "Dependency review.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Automated testing",
+      "controls": [
+        "N07",
+        "N08"
+      ],
+      "disposition": "partial",
+      "note": "Release quality evidence.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Emergency contact",
+      "controls": [
+        "A02",
+        "P08"
+      ],
+      "disposition": "partial",
+      "note": "Do not require Mozilla-specific contributors.json.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Deploy authority",
+      "controls": [
+        "N06"
+      ],
+      "disposition": "covered",
+      "note": "Release permissions.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Data storage",
+      "controls": [
+        "M01"
+      ],
+      "disposition": "covered",
+      "note": "Storage governance.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Backups",
+      "controls": [
+        "O04"
+      ],
+      "disposition": "covered",
+      "note": "Backup policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Data access",
+      "controls": [
+        "F03",
+        "M01"
+      ],
+      "disposition": "covered",
+      "note": "Data access policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Node LTS",
+      "controls": [
+        "H02"
+      ],
+      "disposition": "conditional",
+      "note": "Only for relevant runtime.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Logs and monitoring",
+      "controls": [
+        "P01",
+        "P02",
+        "P04"
+      ],
+      "disposition": "covered",
+      "note": "Operational assurance.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Uptime",
+      "controls": [
+        "O03"
+      ],
+      "disposition": "conditional",
+      "note": "Business need determines monitoring.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "MOZ",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://mozillafoundation.github.io/engineering-handbook/devops/go-live/",
+      "pointer": "Logentries",
+      "controls": [
+        "P01",
+        "P04"
+      ],
+      "disposition": "excluded-specific",
+      "note": "Vendor-specific implementation, preserve outcome.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "1.1",
+      "controls": [
+        "A04"
+      ],
+      "disposition": "partial",
+      "note": "Data classification.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "3.1",
+      "controls": [
+        "C05"
+      ],
+      "disposition": "covered",
+      "note": "Separation policy.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "3.2",
+      "controls": [
+        "C06"
+      ],
+      "disposition": "conditional",
+      "note": "Risk-based edge protection.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "3.3",
+      "controls": [
+        "O07"
+      ],
+      "disposition": "partial",
+      "note": "Resilience and redundancy.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "3.4",
+      "controls": [
+        "C04"
+      ],
+      "disposition": "covered",
+      "note": "Administrative boundaries.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "4.1",
+      "controls": [
+        "J01",
+        "J02",
+        "J03",
+        "J04",
+        "J05"
+      ],
+      "disposition": "partial",
+      "note": "Formal access policy review.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "5.1",
+      "controls": [
+        "I02"
+      ],
+      "disposition": "covered",
+      "note": "Current password policy.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "5.2",
+      "controls": [
+        "I01"
+      ],
+      "disposition": "partial",
+      "note": "Evaluate wider account MFA.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "5.3",
+      "controls": [
+        "I05"
+      ],
+      "disposition": "covered",
+      "note": "Recovery policy.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "5.4",
+      "controls": [
+        "D01",
+        "I03",
+        "F02"
+      ],
+      "disposition": "partial",
+      "note": "Credential protection and usability.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "5.5",
+      "controls": [
+        "I04"
+      ],
+      "disposition": "covered",
+      "note": "Abuse prevention policy.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "6.1–6.6",
+      "controls": [
+        "I06",
+        "I07",
+        "I08",
+        "I10",
+        "K04"
+      ],
+      "disposition": "partial",
+      "note": "Session policy; use current framework guidance.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "7.1–7.9",
+      "controls": [
+        "K10",
+        "K11",
+        "F06"
+      ],
+      "disposition": "partial",
+      "note": "Owner-side input and file handling assurance; exact clauses not reconciled.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "7.10",
+      "controls": [
+        "K12"
+      ],
+      "disposition": "covered",
+      "note": "Business integrity review.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "7.11",
+      "controls": [
+        "P07"
+      ],
+      "disposition": "conditional",
+      "note": "Independent authorized review; no automated testing procedure.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "8.1",
+      "controls": [
+        "F07"
+      ],
+      "disposition": "covered",
+      "note": "Directory policy.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "8.2",
+      "controls": [
+        "A05",
+        "F01"
+      ],
+      "disposition": "partial",
+      "note": "Retire unused artifacts.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "8.3",
+      "controls": [
+        "H05",
+        "H06",
+        "C01"
+      ],
+      "disposition": "covered",
+      "note": "Hardening policy.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "8.4",
+      "controls": [
+        "E08"
+      ],
+      "disposition": "covered",
+      "note": "Credential cache policy.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "8.5",
+      "controls": [
+        "P07",
+        "N02"
+      ],
+      "disposition": "partial",
+      "note": "Owner-provided security assessment evidence.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "8.6",
+      "controls": [
+        "N06",
+        "N07"
+      ],
+      "disposition": "partial",
+      "note": "Controlled deployment; automation conditional.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "9.1",
+      "controls": [
+        "P01",
+        "P02",
+        "P04"
+      ],
+      "disposition": "partial",
+      "note": "Periodic review and escalation.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "9.2",
+      "controls": [
+        "P08"
+      ],
+      "disposition": "covered",
+      "note": "Incident readiness.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "9.3",
+      "controls": [
+        "H01",
+        "H02",
+        "N02",
+        "P06"
+      ],
+      "disposition": "partial",
+      "note": "Patch policy and exceptions.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "9.4",
+      "controls": [],
+      "disposition": "gap",
+      "note": "Workforce training.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "CAN",
+      "version": "rev 1, 2021-10-06",
+      "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-your-website-itsm60005",
+      "pointer": "10",
+      "controls": [
+        "A06",
+        "P08"
+      ],
+      "disposition": "conditional",
+      "note": "Peer and government contacts; not universal mandatory controls.",
+      "review_granularity": "section/checklist"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "MFA",
+      "controls": [
+        "I01"
+      ],
+      "disposition": "covered",
+      "note": "Admin account assurance.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "Passwords",
+      "controls": [
+        "I02"
+      ],
+      "disposition": "covered",
+      "note": "Password policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "Domain",
+      "controls": [
+        "B02"
+      ],
+      "disposition": "partial",
+      "note": "Continuity of ownership and renewal.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "HTTPS",
+      "controls": [
+        "D01"
+      ],
+      "disposition": "covered",
+      "note": "Transport policy.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "Admin privileges",
+      "controls": [
+        "J03",
+        "J06"
+      ],
+      "disposition": "partial",
+      "note": "Periodic recertification.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "Hosting backups",
+      "controls": [
+        "A03",
+        "O04",
+        "O05"
+      ],
+      "disposition": "partial",
+      "note": "Provider backup location and evidence.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "Hosting malware prevention",
+      "controls": [
+        "A03",
+        "P05",
+        "C02"
+      ],
+      "disposition": "partial",
+      "note": "Provider assurance.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "Hosting standards",
+      "controls": [
+        "A03",
+        "B07",
+        "C07",
+        "M06"
+      ],
+      "disposition": "partial",
+      "note": "Jurisdiction and contractual responsibilities.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "Backups",
+      "controls": [
+        "O04"
+      ],
+      "disposition": "covered",
+      "note": "Include essential media and content.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "Updates",
+      "controls": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "N02"
+      ],
+      "disposition": "covered",
+      "note": "Include managed devices where relevant.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "Review",
+      "controls": [
+        "P05",
+        "P06",
+        "P07"
+      ],
+      "disposition": "partial",
+      "note": "Routine owner review.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "AUS",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://www.cyber.gov.au/guidance/secure-your-website",
+      "pointer": "Report and recover",
+      "controls": [
+        "P08",
+        "O06"
+      ],
+      "disposition": "partial",
+      "note": "Reporting obligations and escalation.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "OSH",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://secure-headers-project.owasp.org/response-headers/",
+      "pointer": "Transport",
+      "controls": [
+        "D07"
+      ],
+      "disposition": "covered",
+      "note": "HSTS.",
+      "review_granularity": "policy family"
+    },
+    {
+      "source": "OSH",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://secure-headers-project.owasp.org/response-headers/",
+      "pointer": "Framing",
+      "controls": [
+        "E02"
+      ],
+      "disposition": "covered",
+      "note": "Framing policy.",
+      "review_granularity": "policy family"
+    },
+    {
+      "source": "OSH",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://secure-headers-project.owasp.org/response-headers/",
+      "pointer": "Content and media",
+      "controls": [
+        "E01",
+        "E03"
+      ],
+      "disposition": "covered",
+      "note": "Content and type policy.",
+      "review_granularity": "policy family"
+    },
+    {
+      "source": "OSH",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://secure-headers-project.owasp.org/response-headers/",
+      "pointer": "Referrer",
+      "controls": [
+        "E04"
+      ],
+      "disposition": "covered",
+      "note": "Referrer policy.",
+      "review_granularity": "policy family"
+    },
+    {
+      "source": "OSH",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://secure-headers-project.owasp.org/response-headers/",
+      "pointer": "Browser permissions",
+      "controls": [
+        "E05"
+      ],
+      "disposition": "conditional",
+      "note": "Working draft in source.",
+      "review_granularity": "policy family"
+    },
+    {
+      "source": "OSH",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://secure-headers-project.owasp.org/response-headers/",
+      "pointer": "Cross-origin policies",
+      "controls": [
+        "E10"
+      ],
+      "disposition": "conditional",
+      "note": "Feature-specific compatibility.",
+      "review_granularity": "policy family"
+    },
+    {
+      "source": "OSH",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://secure-headers-project.owasp.org/response-headers/",
+      "pointer": "Cache control",
+      "controls": [
+        "E08"
+      ],
+      "disposition": "covered",
+      "note": "Data sensitivity.",
+      "review_granularity": "policy family"
+    },
+    {
+      "source": "OSH",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://secure-headers-project.owasp.org/response-headers/",
+      "pointer": "Other active headers",
+      "controls": [
+        "E01",
+        "E10"
+      ],
+      "disposition": "partial",
+      "note": "Site-specific browser lifecycle review; not all headers required.",
+      "review_granularity": "policy family"
+    },
+    {
+      "source": "OSH",
+      "version": "living page, reviewed 2026-12-12",
+      "url": "https://secure-headers-project.owasp.org/response-headers/",
+      "pointer": "Deprecated headers",
+      "controls": [],
+      "disposition": "excluded-specific",
+      "note": "Do not award credit for deprecated controls; review legacy dependencies.",
+      "review_granularity": "policy family"
+    },
+    {
+      "source": "IPA-D",
+      "version": "chapter index only",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/",
+      "pointer": "1.1–1.3",
+      "controls": [
+        "K01",
+        "K02",
+        "K05"
+      ],
+      "disposition": "partial",
+      "note": "Chapter-level association only.",
+      "review_granularity": "chapter index"
+    },
+    {
+      "source": "IPA-D",
+      "version": "chapter index only",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/",
+      "pointer": "1.4",
+      "controls": [
+        "I06",
+        "I07",
+        "I08",
+        "I09"
+      ],
+      "disposition": "partial",
+      "note": "Chapter-level association only.",
+      "review_granularity": "chapter index"
+    },
+    {
+      "source": "IPA-D",
+      "version": "chapter index only",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/",
+      "pointer": "1.5–1.8",
+      "controls": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "disposition": "partial",
+      "note": "Chapter-level association only.",
+      "review_granularity": "chapter index"
+    },
+    {
+      "source": "IPA-D",
+      "version": "chapter index only",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/",
+      "pointer": "1.9",
+      "controls": [
+        "E02"
+      ],
+      "disposition": "partial",
+      "note": "Chapter-level association only.",
+      "review_granularity": "chapter index"
+    },
+    {
+      "source": "IPA-D",
+      "version": "chapter index only",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/",
+      "pointer": "1.10",
+      "controls": [],
+      "disposition": "gap",
+      "note": "Conditional native component assurance.",
+      "review_granularity": "chapter index"
+    },
+    {
+      "source": "IPA-D",
+      "version": "chapter index only",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/",
+      "pointer": "1.11",
+      "controls": [
+        "J01",
+        "J02",
+        "J03"
+      ],
+      "disposition": "partial",
+      "note": "Chapter-level association only.",
+      "review_granularity": "chapter index"
+    },
+    {
+      "source": "INL",
+      "version": "report explanation footer v1.12.1",
+      "url": "https://internet.nl/faqs/report/",
+      "pointer": "IPv6",
+      "controls": [
+        "C08"
+      ],
+      "disposition": "partial",
+      "note": "Connectivity standard is not identical to security.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "INL",
+      "version": "report explanation footer v1.12.1",
+      "url": "https://internet.nl/faqs/report/",
+      "pointer": "DNSSEC",
+      "controls": [
+        "B04"
+      ],
+      "disposition": "covered",
+      "note": "Trust chain standard.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "INL",
+      "version": "report explanation footer v1.12.1",
+      "url": "https://internet.nl/faqs/report/",
+      "pointer": "HTTPS",
+      "controls": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07"
+      ],
+      "disposition": "partial",
+      "note": "Subtests not reconciled.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "INL",
+      "version": "report explanation footer v1.12.1",
+      "url": "https://internet.nl/faqs/report/",
+      "pointer": "Security options",
+      "controls": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "A06"
+      ],
+      "disposition": "partial",
+      "note": "Subtests not reconciled.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "INL",
+      "version": "report explanation footer v1.12.1",
+      "url": "https://internet.nl/faqs/report/",
+      "pointer": "RPKI",
+      "controls": [],
+      "disposition": "gap",
+      "note": "Conditional routing assurance.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "INL",
+      "version": "report explanation footer v1.12.1",
+      "url": "https://internet.nl/faqs/report/",
+      "pointer": "Email and connection tests",
+      "controls": [],
+      "disposition": "excluded-specific",
+      "note": "Separate services, possible optional future scope.",
+      "review_granularity": "checklist or topic"
+    },
+    {
+      "source": "INL",
+      "version": "report explanation footer v1.12.1",
+      "url": "https://internet.nl/faqs/report/",
+      "pointer": "Norm and score",
+      "controls": [],
+      "disposition": "excluded-specific",
+      "note": "Source score is not overall security assurance.",
+      "review_granularity": "checklist or topic"
+    }
+  ],
+  "asvs": {
+    "version": "5.0.0",
+    "source": "https://asvs.owasp.org/downloads/",
+    "blob_sha": "184cf3b04a8fe1809dbed8b6e73be7a6fbaf8689",
+    "total": 345,
+    "level_counts": [
+      70,
+      183,
+      92
+    ],
+    "granularity": "chapter-level orientation; not a requirement-level reconciliation",
+    "chapters": [
+      {
+        "chapter": "V1",
+        "level_counts": [
+          8,
+          19,
+          3
+        ],
+        "candidate_domains": [
+          "K"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V2",
+        "level_counts": [
+          4,
+          7,
+          2
+        ],
+        "candidate_domains": [
+          "K"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V3",
+        "level_counts": [
+          8,
+          11,
+          12
+        ],
+        "candidate_domains": [
+          "E",
+          "K"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V4",
+        "level_counts": [
+          2,
+          8,
+          6
+        ],
+        "candidate_domains": [
+          "L"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V5",
+        "level_counts": [
+          4,
+          5,
+          4
+        ],
+        "candidate_domains": [
+          "F",
+          "K"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V6",
+        "level_counts": [
+          13,
+          22,
+          12
+        ],
+        "candidate_domains": [
+          "I"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V7",
+        "level_counts": [
+          6,
+          12,
+          1
+        ],
+        "candidate_domains": [
+          "I"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V8",
+        "level_counts": [
+          4,
+          3,
+          6
+        ],
+        "candidate_domains": [
+          "J"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V9",
+        "level_counts": [
+          4,
+          3,
+          0
+        ],
+        "candidate_domains": [
+          "I",
+          "L"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V10",
+        "level_counts": [
+          5,
+          24,
+          7
+        ],
+        "candidate_domains": [
+          "I",
+          "L"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V11",
+        "level_counts": [
+          3,
+          11,
+          10
+        ],
+        "candidate_domains": [
+          "D",
+          "M"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V12",
+        "level_counts": [
+          3,
+          6,
+          3
+        ],
+        "candidate_domains": [
+          "D",
+          "M"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V13",
+        "level_counts": [
+          1,
+          12,
+          8
+        ],
+        "candidate_domains": [
+          "C",
+          "F",
+          "H",
+          "N"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V14",
+        "level_counts": [
+          2,
+          7,
+          4
+        ],
+        "candidate_domains": [
+          "M"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V15",
+        "level_counts": [
+          3,
+          10,
+          8
+        ],
+        "candidate_domains": [
+          "A",
+          "K",
+          "N"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V16",
+        "level_counts": [
+          0,
+          16,
+          1
+        ],
+        "candidate_domains": [
+          "F",
+          "P"
+        ],
+        "disposition": "unresolved"
+      },
+      {
+        "chapter": "V17",
+        "level_counts": [
+          0,
+          7,
+          5
+        ],
+        "candidate_domains": [
+          "L"
+        ],
+        "disposition": "unresolved"
+      }
+    ]
+  }
+}
