@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .mapping import ROOT, load_mapping
 from .public import PublicTargetError, collect_public, report_json
+from .reporting import export_csv
 
 DEFAULT_OUTPUT = ROOT / "results" / "r4-public-observations.json"
 
@@ -24,12 +25,14 @@ def main() -> int:
                     help="Optionally send one no-cookie plain HTTP GET / to observe redirect, without following")
     ap.add_argument("--allow-same-registrable-redirect", action="store_true",
                      help="With --include-http-redirect, observe one HTTPS canonical www/non-www target after fresh DNS validation")
+    ap.add_argument("--follow-https-canonical", action="store_true",
+                    help="Collect one HTTPS 301/302/307/308 www/non-www canonical root and its fixed public metadata (no other redirects)")
     ap.add_argument("--crawl-pages", type=int, default=0,
                     help="Opt in to bounded same-host HTTPS public-link crawl (0-20; default 0)")
     ap.add_argument("--collect-static-assets", action="store_true",
                     help="Opt in to bounded same-host script/stylesheet metadata acquisition; source is discarded")
     ap.add_argument("--public-intel", action="store_true",
-                    help="Opt in to two bounded read-only public CT/Wayback lookups; may fail due to provider limits")
+                    help="Opt in to up to three bounded CT/Archive requests (crt.sh, conditional Cert Spotter fallback, Wayback)")
     ap.add_argument("--threat-feed-file", type=Path,
                     help="Optional public hostname-indicator text feed stored under gitignored results/")
     ap.add_argument("--threat-feed-category", choices=["unspecified", "malware", "phishing"],
@@ -57,6 +60,8 @@ def main() -> int:
     dest = args.output.expanduser().resolve()
     if not dest.is_relative_to((ROOT / "results").resolve()):
         ap.error("Reports can only be saved under the gitignored results/ directory")
+    if dest.suffix.lower() != ".json":
+        ap.error("The JSON report path must end with .json; a CSV file is generated alongside it")
     try:
         report = collect_public(args.target,
                                 include_http_redirect=args.include_http_redirect,
@@ -65,6 +70,7 @@ def main() -> int:
                                 collect_static_assets=args.collect_static_assets,
                                 asset_bytes=args.asset_bytes,
                                 allow_same_registrable_redirect=args.allow_same_registrable_redirect,
+                                follow_https_canonical=args.follow_https_canonical,
                                 public_intel=args.public_intel,
                                 threat_feed_file=args.threat_feed_file,
                                 threat_feed_category=args.threat_feed_category,
@@ -73,7 +79,10 @@ def main() -> int:
         ap.error(str(exc))
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(report_json(report), encoding="utf-8")
+    csv_path = dest.with_suffix(".csv")
+    csv_path.write_text(export_csv(report), encoding="utf-8")
     print(f"Saved public observations: {dest}")
+    print(f"Saved 130-control evidence table: {csv_path}")
     print("Evidence state counts:", report["summary"]["evidence_states"])
     print("No vulnerability, safety, compliance or ASVS PASS/FAIL evaluation was performed.")
     return 0

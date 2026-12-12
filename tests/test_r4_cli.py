@@ -52,8 +52,14 @@ class PublicCliTests(unittest.TestCase):
                  contextlib.redirect_stdout(out):
                 self.assertEqual(main(), 0)
             result = json.loads(report_path.read_text(encoding="utf-8"))
+            import csv
+            csv_path = report_path.with_suffix(".csv")
+            self.assertTrue(csv_path.is_file())
+            with csv_path.open(newline="", encoding="utf-8") as input_file:
+                self.assertEqual(len(list(csv.DictReader(input_file))), 130)
             self.assertEqual(result["summary"]["total_controls"], 130)
             self.assertIn("Evidence state counts:", out.getvalue())
+            self.assertIn("Saved 130-control evidence table:", out.getvalue())
             self.assertNotIn("Collection status counts:", out.getvalue())
 
     def test_refuses_output_outside_private_results_directory(self):

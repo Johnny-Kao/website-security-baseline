@@ -157,14 +157,22 @@ def _cookies_from_headers(pairs: list[tuple[str, str]]) -> list[dict]:
     return result
 
 
-def _safe_headers(pairs: list[tuple[str, str]], hostname: str, scheme: str = "https") -> dict[str, str | None]:
-    result: dict[str, str | None] = {name: None for name in sorted(HTTP_HEADERS)}
+def _safe_headers(pairs: list[tuple[str, str]], hostname: str, scheme: str = "https") -> dict[str, str | bool | None]:
+    result: dict[str, str | bool | None] = {name: None for name in sorted(HTTP_HEADERS)}
     for name, value in pairs:
         key = name.lower().strip()
         if key not in result or result[key] is not None:
             continue
         if key == "location":
-            result[key] = _safe_url(value, f"{scheme}://{hostname}/")
+            base = f"{scheme}://{hostname}/"
+            result[key] = _safe_url(value, base)
+            try:
+                raw_location = urlsplit(urljoin(base, value))
+                result["location_had_query_or_fragment"] = bool(
+                    raw_location.query or raw_location.fragment
+                )
+            except ValueError:
+                result["location_had_query_or_fragment"] = True
             continue
         clean = value.replace("\r", " ").replace("\n", " ")[:2048]
         if key.startswith("content-security-policy"):
@@ -541,11 +549,63 @@ def _artifacts(hostname: str, ip: str, html: dict, *, enabled: bool, byte_cap: i
     return {"status": "collected", "byte_cap_per_item": byte_cap, "items": items, "same_host_https_only": True, "source_text_stored": False}
 
 
+def _collect_https_canonical(hostname: str, root: dict, timeout: float) -> dict:
+    """Opt-in: one exact HTTPS www/non-www redirect, with no recursive redirects."""
+    if root.get("status") != "collected" or root.get("http_status_code") not in {301, 302, 307, 308}:
+        return {"status": "not_attempted", "reason": "Entry HTTPS response is not a redirect", "requests_used": 0}
+    location = (root.get("response_headers") or {}).get("location")
+    if not location:
+        return {"status": "not_attempted", "reason": "No usable public Location header", "requests_used": 0}
+    if root.get("response_headers", {}).get("location_had_query_or_fragment"):
+        return {"status": "not_attempted", "reason": "Canonical destination had redacted URL parameters", "requests_used": 0}
+    try:
+        url = urlsplit(location)
+        next_host = normalize_target(url.hostname or "")
+        safe = (url.scheme == "https" and url.port in (None, 443)
+                and not url.username and not url.password and not url.query and not url.fragment
+                and url.path in ("", "/") and next_host != hostname
+                and _same_registrable_domain(hostname, next_host))
+    except (PublicTargetError, ValueError):
+        safe = False
+    if not safe:
+        return {"status": "not_attempted", "reason": "Redirect is not exact canonical HTTPS root", "requests_used": 0}
+    try:
+        ips = resolve_public_ips(next_host)
+    except PublicTargetError as exc:
+        return {"status": "error", "error_class": type(exc).__name__, "reason": "Canonical target DNS rejected", "requests_used": 0}
+    ip = ips[0]
+    meta, tls, body = _fetch(next_host, ip, "/", secure=True, timeout=timeout, max_bytes=MAX_HTML_BYTES)
+    # The redirected host has been explicitly selected; only four fixed GETs.
+    if meta.get("status") != "collected":
+        return {"status": "error", "hostname": next_host, "http": meta, "requests_used": 1}
+    html = _parse_html(meta, body, next_host)
+    sec_meta, _, sec_body = _fetch(next_host, ip, "/.well-known/security.txt", secure=True,
+                                   timeout=timeout, max_bytes=MAX_TEXT_BYTES)
+    robots_meta, _, robots_body = _fetch(next_host, ip, "/robots.txt", secure=True,
+                                         timeout=timeout, max_bytes=MAX_TEXT_BYTES)
+    sitemap_meta, _, sitemap_body = _fetch(next_host, ip, "/sitemap.xml", secure=True,
+                                           timeout=timeout, max_bytes=MAX_SITEMAP_BYTES)
+    return {
+        "status": "collected", "hostname": next_host, "resolved_public_ips": ips,
+        "redirect_source_hostname": hostname, "redirects_followed": 1, "requests_used": 4,
+        "http": meta, "tls": tls or {"status": "error", "reason": "No canonical TLS details"},
+        "html": html, "security_txt": _security_txt(sec_meta, sec_body, next_host),
+        "robots_txt": _robots(robots_meta, robots_body, next_host),
+        "sitemap": _sitemap(sitemap_meta, sitemap_body, next_host),
+        "legal_pages": _legal_pages(html),
+        "public_hints": _public_hints(meta, html, {"status": "not_attempted", "records": {}}),
+        "raw_bodies_stored": False,
+        "limitation": "One explicitly permitted www/non-www canonical HTTPS root only; no other redirects followed",
+    }
+
+
 def build_report(hostname: str, ips: list[str], observations: dict, *, collected_at: str | None = None) -> dict:
     mapping = load_mapping(); controls = project_controls(mapping, observations)
+    canonical = observations.get("canonical", {})
     return {"schema_version": "r4-public-1.0", "report_kind": "external_black_box_information_gathering_not_security_assessment",
             "collected_at_utc": collected_at or dt.datetime.now(dt.timezone.utc).isoformat(),
-            "target": {"hostname": hostname, "resolved_public_addresses": ips},
+             "target": {"hostname": hostname, "resolved_public_addresses": ips,
+                        "canonical_observed_hostname": canonical.get("hostname") if canonical.get("status") == "collected" else None},
             "safety": {"host_explicitly_authorized": True, "no_form_submissions": True, "no_fuzzing": True, "no_port_scan": True, "no_external_page_link_following": True, "no_security_pass_fail": True, "raw_bodies_stored": False},
             "collectors": observations, "controls": controls, "summary": summarize(mapping, controls, observations)}
 
@@ -553,6 +613,7 @@ def build_report(hostname: str, ips: list[str], observations: dict, *, collected
 def collect_public(hostname: str, *, include_http_redirect: bool = False, timeout: float = TIMEOUT,
                    crawl_pages: int = 0, collect_static_assets: bool = False, asset_bytes: int = MAX_ASSET_BYTES,
                     allow_same_registrable_redirect: bool = False,
+                    follow_https_canonical: bool = False,
                     public_intel: bool = False,
                     threat_feed_file=None, threat_feed_category: str = "unspecified",
                     probe_plan_file=None) -> dict:
@@ -583,28 +644,61 @@ def collect_public(hostname: str, *, include_http_redirect: bool = False, timeou
                                       feed_file=threat_feed_file,
                                       feed_category=threat_feed_category))
     used = 4
+    observations["canonical"] = (
+        _collect_https_canonical(normalized, root, timeout)
+        if follow_https_canonical else
+        {"status": "not_attempted", "reason": "Opt-in canonical HTTPS collection disabled", "requests_used": 0}
+    )
+    used += observations["canonical"].get("requests_used", 0)
     if include_http_redirect:
         redirect, _, _ = _fetch(normalized, ip, "/", secure=False, timeout=timeout, max_bytes=0); used += 1
-        observations["http_redirect"] = {"status": redirect["status"], "http_status_code": redirect.get("http_status_code"), "location": (redirect.get("response_headers") or {}).get("location"), "ip_connected": ip, "redirects_followed": False, "error_class": redirect.get("error_class")}
+        observations["http_redirect"] = {
+            "status": redirect["status"],
+            "http_status_code": redirect.get("http_status_code"),
+            "location": (redirect.get("response_headers") or {}).get("location"),
+            "location_had_query_or_fragment": bool(
+                (redirect.get("response_headers") or {}).get("location_had_query_or_fragment")
+            ),
+            "ip_connected": ip,
+            "redirects_followed": False,
+            "error_class": redirect.get("error_class"),
+        }
         location = observations["http_redirect"]["location"]
-        if allow_same_registrable_redirect and location:
-            parsed = urlsplit(location)
-            if parsed.scheme == "https" and parsed.hostname and _same_registrable_domain(normalized, parsed.hostname) and used < MAX_REQUESTS:
+        if (allow_same_registrable_redirect and location
+                and not (redirect.get("response_headers") or {}).get("location_had_query_or_fragment")):
+            try:
+                parsed = urlsplit(location)
+                checked_host = normalize_target(parsed.hostname or "")
+                permitted = (parsed.scheme == "https" and parsed.port in (None, 443)
+                             and parsed.path in ("", "/") and not parsed.query and not parsed.fragment
+                             and not parsed.username and not parsed.password
+                             and _same_registrable_domain(normalized, checked_host))
+            except (ValueError, PublicTargetError):
+                permitted = False
+            if permitted and used < MAX_REQUESTS:
                 try:
-                    redirect_ips = resolve_public_ips(parsed.hostname)
-                    meta, _, _ = _fetch(parsed.hostname, redirect_ips[0], parsed.path or "/", secure=True, timeout=timeout, max_bytes=0); used += 1
-                    observations["http_redirect"]["same_registrable_redirect_observation"] = {"status": meta["status"], "hostname": parsed.hostname, "path": parsed.path or "/", "ip_connected": redirect_ips[0], "redirects_followed": False}
+                    redirect_ips = resolve_public_ips(checked_host)
+                    meta, _, _ = _fetch(checked_host, redirect_ips[0], "/", secure=True, timeout=timeout, max_bytes=0); used += 1
+                    observations["http_redirect"]["same_registrable_redirect_observation"] = {"status": meta["status"], "hostname": checked_host, "path": "/", "ip_connected": redirect_ips[0], "redirects_followed": False}
                 except PublicTargetError as exc: observations["http_redirect"]["same_registrable_redirect_observation"] = {"status": "error", "error_class": type(exc).__name__}
     remaining = MAX_REQUESTS - used
-    observations["crawl"] = _crawl(normalized, ip, html, sitemap, pages=crawl_pages, timeout=timeout, request_budget=remaining); used += len(observations["crawl"].get("pages", []))
-    observations["artifacts"] = _artifacts(normalized, ip, html, enabled=collect_static_assets, byte_cap=asset_bytes, timeout=timeout, request_budget=MAX_REQUESTS - used)
+    active_host, active_ip, active_html, active_sitemap = normalized, ip, html, sitemap
+    if observations["canonical"].get("status") == "collected":
+        active_host = observations["canonical"]["hostname"]
+        active_ip = observations["canonical"]["resolved_public_ips"][0]
+        active_html = observations["canonical"]["html"]
+        active_sitemap = observations["canonical"]["sitemap"]
+    observations["crawl"] = _crawl(active_host, active_ip, active_html, active_sitemap, pages=crawl_pages, timeout=timeout, request_budget=remaining); used += len(observations["crawl"].get("pages", []))
+    observations["crawl"]["hostname"] = active_host
+    observations["artifacts"] = _artifacts(active_host, active_ip, active_html, enabled=collect_static_assets, byte_cap=asset_bytes, timeout=timeout, request_budget=MAX_REQUESTS - used)
+    observations["artifacts"]["hostname"] = active_host
     used += len(observations["artifacts"].get("items", []))
     observations["authorized_probes"] = run_probes(normalized, ip, checks, timeout, max(0, MAX_REQUESTS - used))
     used += observations["authorized_probes"].get("requests_used", 0)
     observations["request_budget"] = {"status": "collected", "max_requests": MAX_REQUESTS,
                                       "requests_used": used,
                                       "timeout_per_request_seconds": timeout,
-                                      "third_party_intel_requests_max": 2}
+                                      "third_party_intel_requests_max": 3}
     return build_report(normalized, ips, observations)
 
 

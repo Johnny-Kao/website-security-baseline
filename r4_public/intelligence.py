@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode, urlsplit
 
 CT_HOST = "crt.sh"
+CT_FALLBACK_HOST = "api.certspotter.com"
 ARCHIVE_HOST = "web.archive.org"
 MAX_BODY = 256 * 1024
 MAX_NAMES = 48
@@ -49,28 +50,48 @@ def _json_from_response(host: str, path: str, timeout: float) -> tuple[dict | li
 
 def collect_ct(hostname: str, timeout: float) -> dict:
     # Exact-domain certificate names, not an unbounded wildcard across unrelated assets.
-    # crt.sh is a third-party volunteer endpoint; its availability is not guaranteed.
+    # crt.sh may return 502; Cert Spotter has an officially documented,
+    # unauthenticated evaluation API for active/unexpired issuances only.
     path = "/?" + urlencode({"q": hostname, "output": "json"})
     value, meta = _json_from_response(CT_HOST, path, timeout)
+    source = CT_HOST
+    fallback = None
     if meta["status"] != "collected":
-        return meta
+        fallback_path = "/v1/issuances?" + urlencode({
+            "domain": hostname, "include_subdomains": "true", "expand": "dns_names"
+        })
+        value, fallback = _json_from_response(CT_FALLBACK_HOST, fallback_path, timeout)
+        if fallback["status"] != "collected":
+            return {"status": "error", "service": "certificate_transparency",
+                    "primary": meta, "fallback": fallback,
+                    "reason": "both_public_ct_sources_unavailable"}
+        source = CT_FALLBACK_HOST
     if not isinstance(value, list):
-        return {"status": "error", "service": CT_HOST, "reason": "unexpected_json_shape"}
+        return {"status": "error", "service": source, "reason": "unexpected_json_shape"}
     names: set[str] = set()
     observed_count = 0
     for cert in value[:250]:
         if not isinstance(cert, dict):
             continue
         observed_count += 1
-        for raw in str(cert.get("name_value") or "").splitlines()[:20]:
+        records = (cert.get("dns_names", []) if source == CT_FALLBACK_HOST
+                   else str(cert.get("name_value") or "").splitlines())
+        if not isinstance(records, list):
+            continue
+        for raw in records[:20]:
+            if not isinstance(raw, str):
+                continue
             name = raw.strip().lower().removeprefix("*.")
             if name == hostname or name.endswith("." + hostname):
                 if len(names) < MAX_NAMES:
                     names.add(name)
-    return {"status": "collected", "service": CT_HOST, "source": "public_certificate_transparency_view",
+    return {"status": "collected", "service": source,
+            "source": "public_certificate_transparency_view",
+            "fallback_used": source == CT_FALLBACK_HOST,
+            "coverage_window": "currently_unexpired_certificates_only" if source == CT_FALLBACK_HOST else "published_ct_database_sample",
             "matching_names": sorted(names), "records_examined": observed_count,
             "record_limit": 250, "names_truncated_or_not_exhaustive": len(value) > 250,
-            "limitation": "CT records may be missing, delayed or include retired/non-owned hostnames"}
+            "limitation": "Sources are incomplete and rate-limited; candidate names are not verified owned/live assets"}
 
 
 def collect_archive(hostname: str, timeout: float) -> dict:

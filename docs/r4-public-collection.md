@@ -26,8 +26,10 @@ Default fixed HTTPS paths are `/`, `/.well-known/security.txt`, `/robots.txt`,
 and `/sitemap.xml`. HTTPS/HTTP document, crawl, artifact and opt-in profile
 requests share a 36-request budget; DNS has a fixed 11-record lookup set.
 RDAP performs one registry request for .com/.net; other TLDs can use the pinned
-IANA bootstrap plus one explicitly selected RDAP registry request. External public CT and archive lookups
-are separate opt-in requests (maximum two). Individual requests have a
+IANA bootstrap plus one explicitly selected RDAP registry request. External
+public CT and archive lookups are separate opt-in requests (at most three:
+crt.sh, a Cert Spotter fallback only if crt.sh fails, and the Internet Archive).
+Individual requests have a
 0.5–20 second timeout. HTML is capped at 256 KiB, public text at 64 KiB,
 sitemaps at 128 KiB, and opt-in assets at 128 KiB. These are collection caps,
 not a claim that a site has no other public surface.
@@ -61,6 +63,19 @@ and pinning. This exists for canonical redirects such as `google.com` to
 `www.google.com`; it is never automatic. Nothing probes Google or any other
 live target in tests or CI.
 
+**HTTPS canonical collection:** `--follow-https-canonical` independently
+permits one 301/302/307/308 root redirect between an origin and its exact
+`www.` variant, such as `google.com` to `www.google.com`. It revalidates
+the destination's publicly routable DNS addresses, pins the HTTPS connection,
+verifies the certificate and collects the destination's root HTML, TLS,
+Headers, `security.txt`, `robots.txt`, and `sitemap.xml`. It uses four
+of the shared 36-request budget. The original origin observations are
+preserved, and the new results are separately attributed to
+`collectors.canonical.hostname`. Paths, login, other subdomains, query
+parameters and recursive redirect chains are not followed. Public crawl or
+static-asset options, if enabled, operate on the canonical host and only
+within its observed scope; the default remains no crawl and no downloads.
+
 ## CLI
 
 ```sh
@@ -75,9 +90,9 @@ python3 -m r4_public --target authorized.example.com --ack-authorized \
   --include-http-redirect --allow-same-registrable-redirect \
   --crawl-pages 5 --collect-static-assets --asset-bytes 65536
 
-# Optional external certificate-transparency and archive metadata (two
-# independent public-provider requests; no live target scanning).
-python3 -m r4_public --target authorized.example.com --ack-authorized --public-intel
+# Optional HTTPS canonical collection and public CT/archive lookups:
+python3 -m r4_public --target authorized.example.com --ack-authorized \
+  --follow-https-canonical --public-intel
 
 # After saving a public hostname feed under results/public-threat-indicators.txt:
 python3 -m r4_public --target authorized.example.com --ack-authorized \
@@ -101,10 +116,25 @@ SHA-256 digest—not source text. Neither feature follows external origins.
 Optional extended DNS support uses `requirements-public.txt`; it is not
 installed or used by offline CI.
 
+**Output:** Each CLI run writes two private files under `results/`:
+`r4-public-observations.json` (the complete machine-readable evidence graph)
+and `r4-public-observations.csv` (130 control rows for direct inspection in
+spreadsheet tools). Custom `--output results/my-scan.json` also creates
+`results/my-scan.csv`. Columns include observed values, scoped evidence
+JSON pointers, source attempts, evidence state, limitations, and the planned
+acquisition method. An explicitly absent header is described as absent on
+that particular response, never a security FAIL. Cells are CSV-escaped to
+prevent spreadsheet formulas from executing. No raw HTML, cookies or
+authentication material is intentionally saved; review files before sharing.
+
 ## Optional external sources and controlled probes
 
 `--public-intel` performs exact-hostname metadata lookups through fixed,
 public CT (`crt.sh`) and Internet Archive CDX (`web.archive.org`) endpoints.
+If `crt.sh` fails (including HTTP 502), a single bounded
+[SSLMate Cert Spotter API v1](https://sslmate.com/help/reference/ct_search_api_v1)
+lookup may be attempted. The fallback is restricted to **currently unexpired
+certificates**, so historical coverage is not equivalent to crt.sh.
 Each is resolved and IP-pinned with HTTPS certificate verification. Results
 are limited to observed hostnames, archive timestamps and coarse public
 path classes/depth counts (never historical raw URL paths).

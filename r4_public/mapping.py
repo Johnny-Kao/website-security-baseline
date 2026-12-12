@@ -15,7 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {"dns", "rdap", "http", "tls", "http_redirect", "security_txt",
            "robots_txt", "sitemap", "html", "crawl", "artifacts", "legal_pages",
-           "public_hints", "ct", "archive", "reputation_feed", "authorized_probes"}
+           "public_hints", "ct", "archive", "reputation_feed", "authorized_probes", "canonical"}
+CANONICAL_EVIDENCE_SOURCES = {
+    "http", "tls", "html", "security_txt", "legal_pages", "public_hints",
+}
 COVERAGE = {"observable", "indicator", "nonpublic_required"}
 EXTERNAL_MODES = {"public_passive", "authorized_probe", "authenticated_blackbox",
                   "external_clue", "owner_required"}
@@ -41,7 +44,8 @@ EVIDENCE_PATHS = {
     "C07": ["/collectors/public_hints/edge/provider_indicators"],
     "C08": ["/collectors/dns/addresses"],
     "D01": ["/collectors/http/http_status_code", "/collectors/tls/negotiated_protocol"],
-    "D02": ["/collectors/http_redirect/http_status_code", "/collectors/http_redirect/location"],
+    "D02": ["/collectors/http_redirect/http_status_code", "/collectors/http_redirect/location",
+            "/collectors/http_redirect/location_had_query_or_fragment"],
     "D03": ["/collectors/tls/certificate/subject_alt_names", "/collectors/tls/certificate/not_after"],
     "D04": ["/collectors/tls/trust_checked_by"], "D05": ["/collectors/tls/negotiated_protocol"],
     "D06": ["/collectors/tls/negotiated_cipher"],
@@ -147,10 +151,20 @@ def load_mapping(root: Path = ROOT) -> list[dict]:
                 or ((coverage == "nonpublic_required") != (not sources))):
             raise ValueError(f"R4 mapping line {number}: invalid control/source coverage")
         seen.add(control)
+        evidence_paths = EVIDENCE_PATHS.get(control, [f"/collectors/{s}" for s in sources])
+        if "canonical" in sources:
+            # Every canonical evidence ref has a real nested observation; never
+            # reinterpret entry-root response metadata as a canonical page.
+            evidence_paths = evidence_paths + [
+                p.replace("/collectors/", "/collectors/canonical/", 1)
+                for p in evidence_paths
+                if any(p.startswith(f"/collectors/{source}/")
+                       for source in CANONICAL_EVIDENCE_SOURCES)
+            ]
         mapping.append({"id": control, "requirement": expected[control]["requirement"],
                         "priority": expected[control]["priority"], "public_coverage": coverage,
                         "sources": sources, "limitation": limitation,
-                        "evidence_paths": EVIDENCE_PATHS.get(control, [f"/collectors/{s}" for s in sources]),
+                        "evidence_paths": evidence_paths,
                         **plans[control]})
     if seen != set(expected) or len(mapping) != catalog["control_count"] == 130:
         raise ValueError(f"R4 mapping incomplete; missing={sorted(set(expected) - seen)}")
@@ -192,9 +206,13 @@ def _is_supported_evidence(pointer: str, observations: dict) -> bool:
     # A normalized HTTP header map includes explicit null for absent headers:
     # that is a valid scoped observation, not a security PASS/FAIL.
     if item is None:
-        return (pointer.startswith("/collectors/http/response_headers/")
-                and observations.get("http", {}).get("status") == "collected"
-                and observations.get("http", {}).get("http_status_code") is not None)
+        if pointer.startswith("/collectors/http/response_headers/"):
+            response = observations.get("http", {})
+        elif pointer.startswith("/collectors/canonical/http/response_headers/"):
+            response = observations.get("canonical", {}).get("http", {})
+        else:
+            return False
+        return response.get("status") == "collected" and response.get("http_status_code") is not None
     if isinstance(item, dict):
         if "status" in item:
             return item["status"] in {"answered", "no_answer", "nxdomain", "collected", "partial"}

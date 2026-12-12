@@ -1,10 +1,10 @@
 # ID | current public evidence scope: observable/indicator/nonpublic_required | implemented collectors or - | evidence scope limitation
 A01|indicator|dns,rdap|Public host, DNS and registry surface only; cannot enumerate organization assets
-A02|indicator|security_txt|Published security contact is a clue; named internal service/security owner unverified
-A03|indicator|public_hints|Observed supplier or subprocessor disclosure links only; contract and actual responsibilities unknown
+A02|indicator|security_txt,canonical|Published security contact is a clue; named internal service/security owner unverified
+A03|indicator|public_hints,canonical|Observed supplier or subprocessor disclosure links only; contract and actual responsibilities unknown
 A04|nonpublic_required|-|Data sensitivity and business impact classification requires owner records
 A05|indicator|ct|CT certificate names are historical clues only; retired-host status still needs an authorized asset inventory
-A06|indicator|security_txt,legal_pages|Published security contact or policy links may be observed; monitoring is not established
+A06|indicator|security_txt,legal_pages,canonical|Published security contact or policy links may be observed; monitoring is not established
 B01|nonpublic_required|-|Registrar account MFA policy is internal
 B02|indicator|rdap|Allowlisted registry RDAP can expose published registration events; ownership and renewal process are not proven
 B03|indicator|dns|Public DNS destinations observed; provider ownership and dangling services are unverified
@@ -17,49 +17,49 @@ C02|indicator|authorized_probes|Known-port ingress reachability only; actual fir
 C03|indicator|authorized_probes|Explicit database port TCP reachability only; ACL enforcement unverified
 C04|indicator|authorized_probes|Approved management URL HEAD response only; access policy unverified
 C05|nonpublic_required|-|Application and database trust separation requires internal architecture
-C06|indicator|public_hints|Public edge-provider fingerprint only; WAF rules or enforcement unknown
-C07|indicator|public_hints|Public edge-provider fingerprint only; DDoS capacity or protection unknown
+C06|indicator|public_hints,canonical|Public edge-provider fingerprint only; WAF rules or enforcement unknown
+C07|indicator|public_hints,canonical|Public edge-provider fingerprint only; DDoS capacity or protection unknown
 C08|indicator|dns|Public IPv4 and IPv6 addresses observed; cross-family firewall policy unknown
-D01|indicator|http,tls|A public HTTPS origin can be observed, not all service endpoints
+D01|indicator|http,tls,canonical|A public HTTPS origin can be observed, not all service endpoints
 D02|indicator|http_redirect|One port-80 root redirect observation; APIs and other paths not checked
-D03|observable|tls|One hostname TLS certificate subject SAN and validity observation
-D04|indicator|tls|Verified or failed trust handshake at one endpoint; other clients may differ
-D05|indicator|tls|Only negotiated protocol version; not full accepted protocol list
-D06|indicator|tls|Only negotiated cipher of one connection; not server cipher policy
-D07|observable|http|Strict-Transport-Security header on root HTTPS response
-D08|indicator|html|Only inline referenced resources of sampled HTML; no complete browser trace
-E01|observable|http|Content-Security-Policy headers from root response only
-E02|observable|http|CSP frame-ancestors and X-Frame-Options response header observations
-E03|observable|http|X-Content-Type-Options from sampled response
-E04|observable|http|Referrer-Policy from sampled response
-E05|observable|http|Permissions-Policy from sampled response
-E06|indicator|http|CORS response headers for no-Origin request only; origin matrix not tested
-E07|indicator|http|Content-Type and charset only for root response
-E08|indicator|http|Cache-Control and related headers for root response; sensitive pages unknown
-E09|observable|http|Server and X-Powered-By response headers from root only
-E10|observable|http|COOP COEP and CORP headers on sampled response
+D03|observable|tls,canonical|One hostname TLS certificate subject SAN and validity observation
+D04|indicator|tls,canonical|Verified or failed trust handshake at one endpoint; other clients may differ
+D05|indicator|tls,canonical|Only negotiated protocol version; not full accepted protocol list
+D06|indicator|tls,canonical|Only negotiated cipher of one connection; not server cipher policy
+D07|observable|http,canonical|Strict-Transport-Security header on root HTTPS response
+D08|indicator|html,canonical|Only inline referenced resources of sampled HTML; no complete browser trace
+E01|observable|http,canonical|Content-Security-Policy headers from root response only
+E02|observable|http,canonical|CSP frame-ancestors and X-Frame-Options response header observations
+E03|observable|http,canonical|X-Content-Type-Options from sampled response
+E04|observable|http,canonical|Referrer-Policy from sampled response
+E05|observable|http,canonical|Permissions-Policy from sampled response
+E06|indicator|http,canonical|CORS response headers for no-Origin request only; origin matrix not tested
+E07|indicator|http,canonical|Content-Type and charset only for root response
+E08|indicator|http,canonical|Cache-Control and related headers for root response; sensitive pages unknown
+E09|observable|http,canonical|Server and X-Powered-By response headers from root only
+E10|observable|http,canonical|COOP COEP and CORP headers on sampled response
 F01|indicator|authorized_probes|Approved public configuration-path HEAD only; response body never stored
-F02|indicator|public_hints|Linked public source repo clue only; cannot prove secret exposure
+F02|indicator|public_hints,canonical|Linked public source repo clue only; cannot prove secret exposure
 F03|indicator|authorized_probes|Approved public backup route HEAD only; protected storage unknown
 F04|indicator|authorized_probes|Approved source metadata route HEAD only; private repository contents untested
 F05|indicator|authorized_probes|Approved public debug route HEAD only; debug controls not fully tested
-F06|indicator|http|Only natural response status; no intentional error generation
+F06|indicator|http,canonical|Only natural response status; no intentional error generation
 F07|indicator|authorized_probes|Approved directory URL HEAD only; no enumeration or brute forcing
-F08|indicator|html,artifacts|Public bundle references and opt-in bounded same-host artifact metadata are visible; source is not retained or analyzed
+F08|indicator|html,artifacts,canonical|Public bundle references and opt-in bounded same-host artifact metadata are visible; source is not retained or analyzed
 F09|nonpublic_required|-|Nonpublic records require authentication policy review
 G01|indicator|reputation_feed|Provided public malicious URL indicator match only; negative does not prove absence
 G02|indicator|reputation_feed|Provided public phishing indicator match only; feed quality/date unknown
-G03|indicator|html|Published outbound links only; no open redirect tests
-G04|indicator|html|Third-party scripts referenced; supplier approval unknown
+G03|indicator|html,canonical|Published outbound links only; no open redirect tests
+G04|indicator|html,canonical|Third-party scripts referenced; supplier approval unknown
 G05|indicator|archive|Public archival snapshots provide history clues, not publisher authorization
 G06|indicator|archive|Sparse public archive samples provide limited indexed-content clues
-G07|indicator|html|Embedded iframe and script origins visible; governance unknown
-G08|indicator|public_hints|Public Subresource Integrity attributes only; change-monitoring operations unknown
-H01|indicator|public_hints|Public OS banner/version hints only; installed OS support status unverified
-H02|indicator|public_hints|Public runtime banner/version hints only; deployed patch level unverified
-H03|indicator|public_hints|Public CMS asset path or generator hint only; core revision unverified
-H04|indicator|public_hints|Public plugin path references only; installed extensions unverified
-H05|indicator|public_hints|Observed public runtime/CMS fingerprints only; unused internal services unverified
+G07|indicator|html,canonical|Embedded iframe and script origins visible; governance unknown
+G08|indicator|public_hints,canonical|Public Subresource Integrity attributes only; change-monitoring operations unknown
+H01|indicator|public_hints,canonical|Public OS banner/version hints only; installed OS support status unverified
+H02|indicator|public_hints,canonical|Public runtime banner/version hints only; deployed patch level unverified
+H03|indicator|public_hints,canonical|Public CMS asset path or generator hint only; core revision unverified
+H04|indicator|public_hints,canonical|Public plugin path references only; installed extensions unverified
+H05|indicator|public_hints,canonical|Observed public runtime/CMS fingerprints only; unused internal services unverified
 H06|nonpublic_required|-|Filesystem permissions require internal information
 H07|nonpublic_required|-|No account enumeration or default login testing
 H08|nonpublic_required|-|Development and production isolation is internal
@@ -69,7 +69,7 @@ I03|nonpublic_required|-|Password storage parameters not publicly observable
 I04|indicator|authorized_probes|One approved anonymous auth route metadata observation only; no brute force
 I05|nonpublic_required|-|No recovery workflow probing in public mode
 I06|nonpublic_required|-|Session identifier security needs authenticated session analysis
-I07|indicator|http|Set-Cookie response attributes from unauthenticated root only
+I07|indicator|http,canonical|Set-Cookie response attributes from unauthenticated root only
 I08|nonpublic_required|-|Session expiration requires authenticated lifecycle evidence
 I09|nonpublic_required|-|Logout invalidation requires authenticated tests
 I10|nonpublic_required|-|Step-up authentication requires authorized functional tests
@@ -100,22 +100,22 @@ L05|indicator|authorized_probes|Single HEAD observation only, no rate/size/load 
 L06|nonpublic_required|-|Webhook signatures require supplier or internal data
 L07|nonpublic_required|-|Bearer token lifecycle requires authenticated evidence
 M01|nonpublic_required|-|Encryption at rest cannot be inferred from public HTTPS
-M02|indicator|public_hints|Privacy disclosure link observed only; actual data minimization unverified
-M03|indicator|tls|Public TLS connection observed; internal transport boundaries unknown
+M02|indicator|public_hints,canonical|Privacy disclosure link observed only; actual data minimization unverified
+M03|indicator|tls,canonical|Public TLS connection observed; internal transport boundaries unknown
 M04|nonpublic_required|-|Sensitive log redaction requires internal log evidence
-M05|indicator|public_hints|Published privacy policy link only; retention implementation unverified
-M06|indicator|legal_pages|Candidate published privacy/legal links may be observed; agreements and actual transfers require internal documents
-N01|indicator|public_hints|Public frontend filename version clues only; full SBOM unavailable
-N02|indicator|public_hints|Public package filename version clues only; vulnerability triage not inferred
-N03|indicator|public_hints|Public release or migration notice link only; owner roadmap unknown
-N04|indicator|html|Public script and SRI attributes visible, not build provenance
-N05|indicator|public_hints|Public repo link only; CI secret policies unverified
+M05|indicator|public_hints,canonical|Published privacy policy link only; retention implementation unverified
+M06|indicator|legal_pages,canonical|Candidate published privacy/legal links may be observed; agreements and actual transfers require internal documents
+N01|indicator|public_hints,canonical|Public frontend filename version clues only; full SBOM unavailable
+N02|indicator|public_hints,canonical|Public package filename version clues only; vulnerability triage not inferred
+N03|indicator|public_hints,canonical|Public release or migration notice link only; owner roadmap unknown
+N04|indicator|html,canonical|Public script and SRI attributes visible, not build provenance
+N05|indicator|public_hints,canonical|Public repo link only; CI secret policies unverified
 N06|nonpublic_required|-|Deployment IAM permissions require internal evidence
-N07|indicator|public_hints|Published source repository link only; release review records unverified
-N08|indicator|public_hints|Published source repository link only; regression coverage unverified
+N07|indicator|public_hints,canonical|Published source repository link only; release review records unverified
+N08|indicator|public_hints,canonical|Published source repository link only; regression coverage unverified
 O01|nonpublic_required|-|No resource exhaustion or load tests in public mode
 O02|nonpublic_required|-|No abuse or rate limit exercising in public mode
-O03|indicator|public_hints|Published status-service link only; owner-side uptime alerts unverified
+O03|indicator|public_hints,canonical|Published status-service link only; owner-side uptime alerts unverified
 O04|nonpublic_required|-|Backup schedules/results require authorized records
 O05|nonpublic_required|-|Backup isolation requires internal storage policy
 O06|nonpublic_required|-|Recovery exercise evidence requires actual records
@@ -124,8 +124,8 @@ P01|nonpublic_required|-|Event logging requires internal event stream
 P02|nonpublic_required|-|Log retention requires log store policy
 P03|nonpublic_required|-|Log integrity protection requires IAM/configuration
 P04|nonpublic_required|-|Alert delivery requires owner-side configuration
-P05|indicator|public_hints|Published status-service link only; monitoring controls unverified
-P06|indicator|public_hints|Published advisory link only; internal triage review unverified
-P07|indicator|public_hints|Published audit or trust report link only; actual review scope unverified
-P08|indicator|security_txt|Published security contact may be observed; response procedure unknown
-P09|indicator|public_hints|Published advisory link only; remediation verification records unknown
+P05|indicator|public_hints,canonical|Published status-service link only; monitoring controls unverified
+P06|indicator|public_hints,canonical|Published advisory link only; internal triage review unverified
+P07|indicator|public_hints,canonical|Published audit or trust report link only; actual review scope unverified
+P08|indicator|security_txt,canonical|Published security contact may be observed; response procedure unknown
+P09|indicator|public_hints,canonical|Published advisory link only; remediation verification records unknown

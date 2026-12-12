@@ -33,6 +33,35 @@ class PublicIntelligenceTests(unittest.TestCase):
         self.assertEqual(request.call_args.args[0], "crt.sh")
         self.assertNotIn("name_value", observed)
 
+    def test_ct_falls_back_to_official_certspotter_only_if_crtsh_failed(self):
+        certs = [
+            {"dns_names": ["example.org", "www.example.org", "*.a.example.org"]},
+            {"dns_names": ["notexample.org", "other.com"]},
+        ]
+        calls = []
+        def request(host, path, timeout):
+            calls.append((host, path))
+            if host == "crt.sh":
+                return {"status": "collected", "http_status_code": 502,
+                        "body_truncated": False}, b""
+            self.assertEqual(host, "api.certspotter.com")
+            return {"status": "collected", "http_status_code": 200,
+                    "body_truncated": False}, json.dumps(certs).encode()
+
+        with patch("r4_public.intelligence._request", side_effect=request):
+            result = collect_ct("example.org", 2)
+        self.assertEqual(result["status"], "collected")
+        self.assertTrue(result["fallback_used"])
+        self.assertEqual(result["service"], "api.certspotter.com")
+        self.assertEqual(result["coverage_window"], "currently_unexpired_certificates_only")
+        self.assertEqual(result["matching_names"], [
+            "a.example.org", "example.org", "www.example.org"
+        ])
+        self.assertEqual([name for name, _ in calls],
+                         ["crt.sh", "api.certspotter.com"])
+        self.assertIn("include_subdomains=true", calls[1][1])
+        self.assertNotIn("other.com", json.dumps(result))
+
     def test_archive_filters_external_and_strips_query(self):
         captures = [
             ["timestamp", "original", "statuscode"],
