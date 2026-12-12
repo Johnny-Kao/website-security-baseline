@@ -14,7 +14,11 @@ from typing import Any
 COLUMNS = (
     "control_id",
     "requirement",
+    "external_scope",
+    "collection_attempted",
+    "active_probe_attempted",
     "evidence_state",
+    "evidence_gap_reason",
     "public_coverage",
     "observations",
     "evidence_refs",
@@ -61,13 +65,17 @@ def _csv_safe(value: Any) -> str:
     return text
 
 
-def export_csv(report: dict) -> str:
+def export_csv(report: dict, *, external_only: bool = False) -> str:
     if report.get("summary", {}).get("total_controls") != 130 or len(report.get("controls", [])) != 130:
         raise ValueError("R4 CSV requires an exact 130-control report")
+    controls = ([item for item in report["controls"] if item.get("external_scope")]
+                if external_only else report["controls"])
+    if external_only and len(controls) != 87:
+        raise ValueError("R4 external-only CSV requires exactly 87 scoped controls")
     output = io.StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=COLUMNS)
     writer.writeheader()
-    for item in report["controls"]:
+    for item in controls:
         observations = []
         for path in item.get("evidence_refs", [])[:12]:
             found, value = resolve_pointer(report, path)
@@ -78,7 +86,11 @@ def export_csv(report: dict) -> str:
         writer.writerow({key: _csv_safe(val) for key, val in {
             "control_id": item["id"],
             "requirement": item["requirement"],
+            "external_scope": "true" if item.get("external_scope") else "false",
+            "collection_attempted": "true" if item.get("collection_attempted") else "false",
+            "active_probe_attempted": "true" if item.get("active_probe_attempted") else "false",
             "evidence_state": item["evidence_state"],
+            "evidence_gap_reason": item.get("evidence_gap_reason") or "",
             "public_coverage": item["public_coverage"],
             "observations": " ; ".join(observations)[:MAX_EVIDENCE_PREVIEW],
             "evidence_refs": " ; ".join(item.get("evidence_refs", [])),

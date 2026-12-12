@@ -57,9 +57,17 @@ class PublicCliTests(unittest.TestCase):
             self.assertTrue(csv_path.is_file())
             with csv_path.open(newline="", encoding="utf-8") as input_file:
                 self.assertEqual(len(list(csv.DictReader(input_file))), 130)
+            external_path = report_path.with_name(report_path.stem + "-external-87.csv")
+            self.assertTrue(external_path.is_file())
+            with external_path.open(newline="", encoding="utf-8") as input_file:
+                self.assertEqual(len(list(csv.DictReader(input_file))), 87)
             self.assertEqual(result["summary"]["total_controls"], 130)
+            self.assertEqual(result["summary"]["external_acceptance"]["denominator"], 87)
             self.assertIn("Evidence state counts:", out.getvalue())
             self.assertIn("Saved 130-control evidence table:", out.getvalue())
+            self.assertIn("External-only (87):", out.getvalue())
+            self.assertIn("Authorized active probe controls actually executed: 0/28",
+                          out.getvalue())
             self.assertNotIn("Collection status counts:", out.getvalue())
 
     def test_refuses_output_outside_private_results_directory(self):

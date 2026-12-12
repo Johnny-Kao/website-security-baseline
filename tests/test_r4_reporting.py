@@ -63,6 +63,21 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(by["O06"]["evidence_state"], "requires_owner")
         self.assertEqual(by["O06"]["observations"], "")
         self.assertEqual(by["I07"]["evidence_state"], "hint_only")
+        self.assertEqual(by["J02"]["external_scope"], "false")
+        self.assertEqual(by["D07"]["external_scope"], "true")
+        self.assertEqual(by["D07"]["collection_attempted"], "true")
+        self.assertEqual(by["D07"]["active_probe_attempted"], "false")
+        self.assertEqual(by["O06"]["evidence_gap_reason"], "requires_owner")
+        self.assertEqual(by["D07"]["evidence_gap_reason"], "")
+
+    def test_external_only_csv_has_exactly_87_rows(self):
+        report = self.fixture()
+        rows = list(csv.DictReader(io.StringIO(export_csv(report, external_only=True))))
+        self.assertEqual(len(rows), 87)
+        self.assertTrue(all(row["external_scope"] == "true" for row in rows))
+        self.assertFalse(any(row["evidence_state"] in {"requires_auth", "requires_owner"}
+                             for row in rows))
+        self.assertEqual(len({row["control_id"] for row in rows}), 87)
 
     def test_pointer_must_exist_even_if_null_value(self):
         report = self.fixture()

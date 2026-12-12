@@ -81,9 +81,20 @@ def main() -> int:
     dest.write_text(report_json(report), encoding="utf-8")
     csv_path = dest.with_suffix(".csv")
     csv_path.write_text(export_csv(report), encoding="utf-8")
+    external_path = dest.with_name(dest.stem + "-external-87.csv")
+    external_path.write_text(export_csv(report, external_only=True), encoding="utf-8")
     print(f"Saved public observations: {dest}")
     print(f"Saved 130-control evidence table: {csv_path}")
+    print(f"Saved 87-control external acceptance table: {external_path}")
     print("Evidence state counts:", report["summary"]["evidence_states"])
+    external = report["summary"]["external_acceptance"]
+    print(f"External-only (87): mapped={external['implemented_source_paths']}, "
+          f"collector_attempted={external['collector_attempted']}, "
+          f"with_evidence={external['with_public_evidence']}, "
+          f"no_evidence={external['without_public_evidence']}.")
+    print(f"Authorized active probe controls actually executed: "
+          f"{external['active_probe_attempted']}/{external['authorized_probe_controls']}.")
+    print(f"Non-public controls excluded: {report['summary']['excluded_from_external_denominator']['total']}")
     print("No vulnerability, safety, compliance or ASVS PASS/FAIL evaluation was performed.")
     return 0
 

@@ -58,9 +58,21 @@ def main():
                 "external_clue": 32, "owner_required": 21}
     if modes != expected or report["summary"]["planned_modes"] != dict(sorted(expected.items())):
         raise AssertionError(f"External test plan not 130-ID complete or misclassified: {modes}")
+    scope = report["summary"]["external_acceptance"]
+    excluded = report["summary"]["excluded_from_external_denominator"]
+    if (scope["denominator"] != 87
+            or scope["implemented_source_paths"] != 87
+            or scope["collector_attempted"] > 87
+            or scope["authorized_probe_controls"] != 28
+            or scope["active_probe_attempted"] != 0
+            or scope["with_public_evidence"] + scope["without_public_evidence"] != 87
+            or sum(scope["no_evidence_reasons"].values()) != scope["without_public_evidence"]
+            or excluded != {"total": 43, "requires_auth": 22, "requires_owner": 21}):
+        raise AssertionError("External acceptance must use 87-only denominator and exclude 43")
     print(f"PASS: R4 mapping for 130 controls ({counts['observable']} direct scopes, "
           f"{counts['indicator']} indicator scopes, {counts['nonpublic_required']} require nonpublic evidence)")
     print("PASS: external-scan research maps 130 IDs; 27 passive, 28 active, 22 auth, 32 clues, 21 owner-side")
+    print("PASS: external acceptance separates source mapping, executed collection and evidence: 87 in scope, 43 excluded")
     print("PASS: synthetic offline report contains source references and no security verdict")
     return 0
 

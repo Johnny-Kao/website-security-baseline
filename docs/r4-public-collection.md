@@ -53,7 +53,48 @@ release notes and audit reports. No additional requests are sent for these
 hints. A hint is emitted only if the relevant public field is actually present;
 none establishes the control's internal governance or technical correctness.
 The current 130-ID implementation matrix includes **10 direct-field controls,
-77 indicator controls and 43 controls requiring nonpublic or authenticated evidence**. The 77 indicators include optional provider lookups and owner-declared probe profiles, not 77 successful scans.
+77 indicator controls and 43 controls requiring nonpublic or authenticated evidence**.
+The 77 indicators include optional provider lookups and owner-declared probe
+profiles, not 77 successful scans.
+
+## R4 external-only acceptance contract
+
+**The R4 Public Scanner's denominator is 87, not 130.** Each report keeps all
+130 control IDs for catalog traceability but excludes 22
+`authenticated_blackbox` and 21 `owner_required` controls from external
+scanner coverage and engineering acceptance.
+
+The JSON `summary.external_acceptance` explicitly separates:
+
+1. `implemented_source_paths`: 87/87 controls have a mapped collector path;
+   this is capability wiring, **not** proof that the check ran or was verified.
+2. `collector_attempted`: external controls with at least one collector
+   executed, including source errors. This can be a *passive observation of an
+   authorized-probe-class control*, **not necessarily an active probe**.
+   `active_probe_attempted` separately counts the actual, control-specific
+   profile operations; no configured probe means **not run (0/28)**.
+3. `with_public_evidence`: external controls with at least one report-local,
+   verifiable observation or indirect hint. This is **not security PASS/FAIL**.
+4. `without_public_evidence` and `no_evidence_reasons`: separately
+   `not_requested`, `source_error`, or `no_matching_public_field`.
+
+The report additionally provides `summary.external_acceptance.by_mode` for
+27 passive, 28 owner-authorized probe and 32 public-clue controls. Each
+`controls[]` row has `external_scope`, `collection_attempted`,
+`active_probe_attempted`, per-ID `source_attempts`, `evidence_refs` and
+`evidence_gap_reason`. One configured active probe never marks the other
+unexecuted IDs as attempted.
+`summary.excluded_from_external_denominator` reports the remaining 43 without
+pretending they were scanned.
+
+When `--crawl-pages` is enabled, collected same-host page responses now add
+source-specific HTTP header observations and bounded public-policy, status,
+security-advisory and technology clues to the same evidence projection.
+Requests still come only from explicitly observed same-host links or sitemap
+entries, within the existing budgets. An eligible page or static asset not
+actually fetched remains `not_attempted`, not a successful collection.
+Static assets contribute downloaded-content evidence only when they return
+HTTP 200, nonzero bytes, a matching JavaScript/CSS content type and a SHA-256.
 
 Plain HTTP root observation is opt-in and never follows its redirect. A
 redirect may be observed once more only with
@@ -116,13 +157,16 @@ SHA-256 digest—not source text. Neither feature follows external origins.
 Optional extended DNS support uses `requirements-public.txt`; it is not
 installed or used by offline CI.
 
-**Output:** Each CLI run writes two private files under `results/`:
+**Output:** Each CLI run writes three private files under `results/`:
 `r4-public-observations.json` (the complete machine-readable evidence graph)
-and `r4-public-observations.csv` (130 control rows for direct inspection in
-spreadsheet tools). Custom `--output results/my-scan.json` also creates
-`results/my-scan.csv`. Columns include observed values, scoped evidence
-JSON pointers, source attempts, evidence state, limitations, and the planned
-acquisition method. An explicitly absent header is described as absent on
+and `r4-public-observations.csv` (all 130 control rows), plus
+`r4-public-observations-external-87.csv` (the 87 external controls only).
+Custom `--output results/my-scan.json` similarly creates
+`results/my-scan.csv` and `results/my-scan-external-87.csv`.
+Columns include observed values, source-attempt status, evidence state,
+external-scope inclusion, missing-evidence reason, scoped evidence JSON
+pointers, limitations and planned acquisition methods. An explicitly absent
+header is described as absent on
 that particular response, never a security FAIL. Cells are CSV-escaped to
 prevent spreadsheet formulas from executing. No raw HTML, cookies or
 authentication material is intentionally saved; review files before sharing.

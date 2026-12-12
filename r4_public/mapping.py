@@ -22,6 +22,8 @@ CANONICAL_EVIDENCE_SOURCES = {
 COVERAGE = {"observable", "indicator", "nonpublic_required"}
 EXTERNAL_MODES = {"public_passive", "authorized_probe", "authenticated_blackbox",
                   "external_clue", "owner_required"}
+EXTERNAL_SCOPE_MODES = frozenset({"public_passive", "authorized_probe", "external_clue"})
+COLLECTOR_ATTEMPT_STATUSES = frozenset({"collected", "partial", "error"})
 
 # Report-local JSON pointers, not generic "collector ran" assertions.
 EVIDENCE_PATHS = {
@@ -50,7 +52,7 @@ EVIDENCE_PATHS = {
     "D04": ["/collectors/tls/trust_checked_by"], "D05": ["/collectors/tls/negotiated_protocol"],
     "D06": ["/collectors/tls/negotiated_cipher"],
     "D07": ["/collectors/http/response_headers/strict-transport-security"],
-    "D08": ["/collectors/html/referenced_http_urls", "/collectors/crawl/pages"],
+    "D08": ["/collectors/html/referenced_http_urls", "/collectors/crawl/referenced_http_urls"],
     "E01": ["/collectors/http/response_headers/content-security-policy"],
     "E02": ["/collectors/http/response_headers/content-security-policy", "/collectors/http/response_headers/x-frame-options"],
     "E03": ["/collectors/http/response_headers/x-content-type-options"],
@@ -161,6 +163,27 @@ def load_mapping(root: Path = ROOT) -> list[dict]:
                 if any(p.startswith(f"/collectors/{source}/")
                        for source in CANONICAL_EVIDENCE_SOURCES)
             ]
+        if "crawl" in sources:
+            evidence_paths = evidence_paths + [
+                p.replace("/collectors/http/response_headers/",
+                          "/collectors/crawl/header_observations/", 1)
+                for p in evidence_paths
+                if p.startswith("/collectors/http/response_headers/")
+            ] + [
+                p.replace("/collectors/public_hints/",
+                          "/collectors/crawl/public_hints/", 1)
+                for p in evidence_paths
+                if p.startswith("/collectors/public_hints/")
+            ]
+            if control == "G04":
+                evidence_paths.append("/collectors/crawl/external_hostnames")
+            if control == "G07":
+                evidence_paths.append("/collectors/crawl/public_hints/frontend/sri_references")
+            if control == "M06":
+                evidence_paths.append("/collectors/crawl/public_hints/links/supplier")
+            if control == "N04":
+                evidence_paths.append("/collectors/crawl/discovered_resource_counts/stylesheets")
+                evidence_paths.append("/collectors/crawl/discovered_resource_counts/scripts")
         mapping.append({"id": control, "requirement": expected[control]["requirement"],
                         "priority": expected[control]["priority"], "public_coverage": coverage,
                         "sources": sources, "limitation": limitation,
@@ -171,7 +194,20 @@ def load_mapping(root: Path = ROOT) -> list[dict]:
     return mapping
 
 
-def _status(observations: dict, source: str) -> str:
+def _status(observations: dict, source: str, control_id: str | None = None) -> str:
+    if source == "authorized_probes" and control_id is not None:
+        by_control = observations.get("authorized_probes", {}).get("by_control", {})
+        checks = by_control.get(control_id, []) if isinstance(by_control, dict) else []
+        if not isinstance(checks, list) or not checks:
+            return "not_attempted"
+        states = {item.get("status") for item in checks if isinstance(item, dict)}
+        if states == {"collected"}:
+            return "collected"
+        if states == {"error"}:
+            return "error"
+        if states & {"collected", "partial"}:
+            return "partial"
+        return "not_attempted"
     return observations.get(source, {}).get("status", "not_attempted")
 
 
@@ -192,11 +228,19 @@ def _is_supported_evidence(pointer: str, observations: dict) -> bool:
     # An empty root response cookie list does not prove any cookie attributes.
     if pointer.endswith("/cookie_attributes"):
         return isinstance(item, list) and len(item) > 0
+    if pointer.startswith("/collectors/crawl/discovered_resource_counts/"):
+        return type(item) is int and item > 0
     if pointer == "/collectors/artifacts/items":
         return isinstance(item, list) and any(
             isinstance(asset, dict)
             and asset.get("status") == "collected"
             and asset.get("http_status_code") == 200
+            and (
+                (asset.get("resource_kind") == "scripts"
+                 and "javascript" in str(asset.get("content_type") or "").lower())
+                or (asset.get("resource_kind") == "stylesheets"
+                    and "text/css" in str(asset.get("content_type") or "").lower())
+            )
             and type(asset.get("bytes_read")) is int
             and asset["bytes_read"] > 0
             and isinstance(asset.get("sha256"), str)
@@ -241,7 +285,7 @@ def _evidence_state(row: dict, observations: dict) -> tuple[str, list[str]]:
         return "requires_auth", []
     if not row["sources"]:
         return "not_implemented", []
-    attempted = [s for s in row["sources"] if _status(observations, s) in {"collected", "partial"}]
+    attempted = [s for s in row["sources"] if _status(observations, s, row["id"]) in {"collected", "partial"}]
     if not attempted:
         return "no_evidence", []
     pointers = [
@@ -259,15 +303,82 @@ def project_controls(mapping: list[dict], observations: dict) -> list[dict]:
     result = []
     for row in mapping:
         state, pointers = _evidence_state(row, observations)
+        attempts = {s: _status(observations, s, row["id"]) for s in row["sources"]}
+        external = row["external_assessment_mode"] in EXTERNAL_SCOPE_MODES
+        attempted = any(status in COLLECTOR_ATTEMPT_STATUSES for status in attempts.values())
+        active_probe_attempted = (external and
+                                  attempts.get("authorized_probes") in COLLECTOR_ATTEMPT_STATUSES)
+        if state in {"observed", "hint_only"}:
+            gap = None
+        elif state in {"requires_auth", "requires_owner", "not_implemented"}:
+            gap = state
+        elif any(status in {"collected", "partial"} for status in attempts.values()):
+            gap = "no_matching_public_field"
+        elif any(status == "error" for status in attempts.values()):
+            gap = "source_error"
+        else:
+            gap = "not_requested"
         result.append({**row, "evidence_state": state, "evidence_refs": pointers,
-                       "source_attempts": {s: _status(observations, s) for s in row["sources"]}})
+                       "source_attempts": attempts,
+                       "external_scope": external,
+                       "collection_attempted": attempted if external else False,
+                       "active_probe_attempted": active_probe_attempted,
+                       "evidence_gap_reason": gap})
     return result
 
 
 def summarize(mapping: list[dict], projections: list[dict], observations: dict) -> dict:
+    """Separate 87 external acquisition capabilities from 43 non-public controls.
+
+    A mapped source is *not* an executed request, and an executed collector is
+    *not* a control observation. This is not a compliance score.
+    """
+    external = [row for row in projections if row["external_scope"]]
+    excluded = [row for row in projections if not row["external_scope"]]
+    if len(mapping) != 130 or len(external) != 87 or len(excluded) != 43:
+        raise ValueError("R4 scope must remain 87 external and 43 non-public controls")
+    if any(not item["sources"] for item in external):
+        raise ValueError("External controls must have implemented source mapping")
+    if any(item["sources"] for item in excluded):
+        raise ValueError("Non-public controls must not have Public Mode collectors")
+    evidence = {"observed", "hint_only"}
+    by_mode = {}
+    for mode in sorted(EXTERNAL_SCOPE_MODES):
+        rows = [item for item in external if item["external_assessment_mode"] == mode]
+        by_mode[mode] = {
+            "controls": len(rows),
+            "collector_attempted": sum(bool(item["collection_attempted"]) for item in rows),
+            "with_public_evidence": sum(item["evidence_state"] in evidence for item in rows),
+            "without_public_evidence": sum(item["evidence_state"] == "no_evidence" for item in rows),
+        }
+    attempted = sum(bool(item["collection_attempted"]) for item in external)
+    with_evidence = sum(item["evidence_state"] in evidence for item in external)
+    without_evidence = sum(item["evidence_state"] == "no_evidence" for item in external)
+    gap_reasons = collections.Counter(row["evidence_gap_reason"] for row in external
+                                      if row["evidence_gap_reason"] is not None)
+    external_acceptance = {
+        "denominator": 87,
+        "implemented_source_paths": sum(bool(item["sources"]) for item in external),
+        "collector_attempted": attempted,
+        "authorized_probe_controls": 28,
+        "active_probe_attempted": sum(bool(item["active_probe_attempted"]) for item in external),
+        "with_public_evidence": with_evidence,
+        "without_public_evidence": without_evidence,
+        "execution_coverage_percent": round(attempted / 87 * 100, 1),
+        "evidence_coverage_percent": round(with_evidence / 87 * 100, 1),
+        "no_evidence_reasons": dict(sorted(gap_reasons.items())),
+        "by_mode": by_mode,
+        "important": "Source mapping, collector execution and actual evidence are different; no PASS/FAIL computed",
+    }
     return {"total_controls": len(projections),
             "public_coverage": dict(sorted(collections.Counter(r["public_coverage"] for r in mapping).items())),
             "planned_modes": dict(sorted(collections.Counter(r["external_assessment_mode"] for r in mapping).items())),
             "evidence_states": dict(sorted(collections.Counter(r["evidence_state"] for r in projections).items())),
+             "external_acceptance": external_acceptance,
+             "excluded_from_external_denominator": {
+                 "total": len(excluded),
+                 "requires_auth": sum(item["evidence_state"] == "requires_auth" for item in excluded),
+                 "requires_owner": sum(item["evidence_state"] == "requires_owner" for item in excluded),
+             },
             "source_attempts": dict(sorted(collections.Counter(item.get("status", "not_attempted") for item in observations.values()).items())),
             "security_verdicts": "not_computed"}

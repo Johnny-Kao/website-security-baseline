@@ -528,25 +528,87 @@ def _crawl(hostname: str, ip: str, root_html: dict, sitemap: dict, *, pages: int
     for path in sitemap.get("same_host_urls", []):
         if path not in paths: paths.append(path)
     output = []
+    resources = {key: [] for key in ("scripts", "stylesheets", "iframes", "links", "forms")}
+    seen_urls = {key: set() for key in resources}
+    generator_hint = None
+    header_observations: dict[str, list[dict]] = {}
     for path in paths[:min(pages, request_budget)]:
         meta, _, body = _fetch(hostname, ip, path, secure=True, timeout=timeout, max_bytes=MAX_HTML_BYTES)
         page = {"path": path, "http_status_code": meta.get("http_status_code"), "response_headers": meta.get("response_headers"), "bytes_read": meta.get("bytes_read"), "body_truncated": meta.get("body_truncated"), "status": meta["status"]}
         parsed = _parse_html(meta, body, hostname, f"https://{hostname}{path}")
-        if parsed.get("status") == "collected": page["resource_counts"] = {k: len(v) for k, v in parsed["resources"].items()}
+        if parsed.get("status") == "collected":
+            page["resource_counts"] = {k: len(v) for k, v in parsed["resources"].items()}
+            generator_hint = generator_hint or parsed.get("generator_hint")
+            for kind, candidates in parsed["resources"].items():
+                for candidate in candidates:
+                    url = candidate.get("url")
+                    if (url and url not in seen_urls[kind]
+                            and len(resources[kind]) < MAX_LINKS):
+                        resources[kind].append(candidate)
+                        seen_urls[kind].add(url)
+        if meta.get("status") == "collected" and meta.get("http_status_code") is not None:
+            for name, value in (meta.get("response_headers") or {}).items():
+                if name in HTTP_HEADERS:
+                    header_observations.setdefault(name, []).append({
+                        "path": path, "value": value
+                    })
         output.append(page)
-    return {"status": "collected", "requested_page_cap": pages, "pages": output, "same_host_https_only": True, "forms_submitted": False}
+    if not output:
+        return {"status": "not_attempted", "reason": "No eligible public pages or request budget",
+                "requested_page_cap": pages, "pages": [], "same_host_https_only": True,
+                "forms_submitted": False}
+    derived_html = {"status": "collected", "resources": resources,
+                    "generator_hint": generator_hint}
+    hints = _public_hints({"status": "collected", "response_headers": {}},
+                          derived_html, {"status": "not_attempted", "records": {}})
+    hostnames = sorted({
+        urlsplit(item["url"]).hostname
+        for rows in resources.values() for item in rows
+        if urlsplit(item["url"]).hostname != hostname
+    })
+    referenced_http = sorted({
+        item["url"] for rows in resources.values() for item in rows
+        if item["url"].startswith("http://")
+    })
+    succeeded = sum(page["status"] == "collected" for page in output)
+    state = ("collected" if succeeded == len(output) else
+             "partial" if succeeded else "error")
+    return {"status": state, "requested_page_cap": pages,
+            "pages": output, "header_observations": header_observations,
+            "public_hints": hints, "external_hostnames": hostnames[:MAX_LINKS],
+            "referenced_http_urls": referenced_http[:MAX_LINKS],
+            "discovered_resource_counts": {
+                kind: len(rows) for kind, rows in resources.items()},
+            "same_host_https_only": True, "forms_submitted": False,
+            "public_hints_only_from_fetched_pages": True}
 
 
 def _artifacts(hostname: str, ip: str, html: dict, *, enabled: bool, byte_cap: int, timeout: float, request_budget: int) -> dict:
     if not enabled: return {"status": "not_attempted", "reason": "Opt-in static artifact acquisition disabled", "items": []}
-    urls = [row["url"] for kind in ("scripts", "stylesheets") for row in html.get("resources", {}).get(kind, [])]
+    urls = [(row["url"], kind) for kind in ("scripts", "stylesheets")
+            for row in html.get("resources", {}).get(kind, [])]
     items = []
-    for url in urls:
+    for url, kind in urls:
         path = _safe_same_host_path(url, f"https://{hostname}/", hostname)
         if not path or len(items) >= min(MAX_ASSETS, request_budget): continue
         meta, _, body = _fetch(hostname, ip, path, secure=True, timeout=timeout, max_bytes=byte_cap)
-        items.append({"path": path, "status": meta["status"], "http_status_code": meta.get("http_status_code"), "content_type": (meta.get("response_headers") or {}).get("content-type"), "bytes_read": meta.get("bytes_read"), "body_truncated": meta.get("body_truncated"), "sha256": hashlib.sha256(body).hexdigest() if meta["status"] == "collected" and body else None, "body_stored": False})
-    return {"status": "collected", "byte_cap_per_item": byte_cap, "items": items, "same_host_https_only": True, "source_text_stored": False}
+        items.append({"path": path, "resource_kind": kind, "status": meta["status"],
+                      "http_status_code": meta.get("http_status_code"),
+                      "content_type": (meta.get("response_headers") or {}).get("content-type"),
+                      "bytes_read": meta.get("bytes_read"),
+                      "body_truncated": meta.get("body_truncated"),
+                      "sha256": hashlib.sha256(body).hexdigest()
+                      if meta["status"] == "collected" and body else None,
+                      "body_stored": False})
+    if not items:
+        return {"status": "not_attempted", "reason": "No eligible static resources or request budget",
+                "byte_cap_per_item": byte_cap, "items": [],
+                "same_host_https_only": True, "source_text_stored": False}
+    succeeded = sum(item["status"] == "collected" for item in items)
+    state = ("collected" if succeeded == len(items) else
+             "partial" if succeeded else "error")
+    return {"status": state, "byte_cap_per_item": byte_cap, "items": items,
+            "same_host_https_only": True, "source_text_stored": False}
 
 
 def _collect_https_canonical(hostname: str, root: dict, timeout: float) -> dict:

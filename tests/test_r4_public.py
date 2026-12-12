@@ -145,6 +145,7 @@ class PublicModeTests(unittest.TestCase):
 
         zero["items"].append({
             "status": "collected", "http_status_code": 200,
+            "resource_kind": "scripts", "content_type": "text/javascript",
             "bytes_read": 16, "sha256": "a" * 64
         })
         report = build_report("example.org", ["8.8.8.8"], {
@@ -153,6 +154,13 @@ class PublicModeTests(unittest.TestCase):
         by = {row["id"]: row for row in report["controls"]}
         self.assertEqual(by["F08"]["evidence_state"], "hint_only")
         self.assertEqual(by["F08"]["evidence_refs"], ["/collectors/artifacts/items"])
+
+        zero["items"][1]["content_type"] = "text/html"
+        report = build_report("example.org", ["8.8.8.8"], {
+            "artifacts": zero
+        }, collected_at="2026-12-12T00:00:00Z")
+        by = {row["id"]: row for row in report["controls"]}
+        self.assertEqual(by["F08"]["evidence_state"], "no_evidence")
 
     def test_no_phantom_paths_from_source_success_alone(self):
         report = build_report("example.org", ["8.8.8.8"], {
