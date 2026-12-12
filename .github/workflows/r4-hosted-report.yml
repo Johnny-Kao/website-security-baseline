@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       hostname:
-        description: "Public hostname to observe; only use domains you are permitted to assess"
+        description: "Public hostname or HTTP(S) URL (origin only); use only domains you may assess"
         required: true
         default: google.com
         type: string
