@@ -545,7 +545,7 @@ def _artifacts(hostname: str, ip: str, html: dict, *, enabled: bool, byte_cap: i
         path = _safe_same_host_path(url, f"https://{hostname}/", hostname)
         if not path or len(items) >= min(MAX_ASSETS, request_budget): continue
         meta, _, body = _fetch(hostname, ip, path, secure=True, timeout=timeout, max_bytes=byte_cap)
-        items.append({"path": path, "status": meta["status"], "http_status_code": meta.get("http_status_code"), "content_type": (meta.get("response_headers") or {}).get("content-type"), "bytes_read": meta.get("bytes_read"), "body_truncated": meta.get("body_truncated"), "sha256": hashlib.sha256(body).hexdigest() if meta["status"] == "collected" else None, "body_stored": False})
+        items.append({"path": path, "status": meta["status"], "http_status_code": meta.get("http_status_code"), "content_type": (meta.get("response_headers") or {}).get("content-type"), "bytes_read": meta.get("bytes_read"), "body_truncated": meta.get("body_truncated"), "sha256": hashlib.sha256(body).hexdigest() if meta["status"] == "collected" and body else None, "body_stored": False})
     return {"status": "collected", "byte_cap_per_item": byte_cap, "items": items, "same_host_https_only": True, "source_text_stored": False}
 
 

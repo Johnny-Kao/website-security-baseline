@@ -127,6 +127,33 @@ class PublicModeTests(unittest.TestCase):
         self.assertEqual(by_id["B02"]["evidence_state"], "no_evidence")
         self.assertEqual(by_id["I07"]["evidence_state"], "no_evidence")
 
+    def test_empty_static_asset_is_not_downloaded_content_evidence(self):
+        zero = {
+            "status": "collected",
+            "items": [{
+                "status": "collected", "http_status_code": 200,
+                "bytes_read": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }]
+        }
+        report = build_report("example.org", ["8.8.8.8"], {
+            "artifacts": zero
+        }, collected_at="2026-12-12T00:00:00Z")
+        by = {row["id"]: row for row in report["controls"]}
+        self.assertEqual(by["F08"]["evidence_state"], "no_evidence")
+        self.assertEqual(by["F08"]["evidence_refs"], [])
+
+        zero["items"].append({
+            "status": "collected", "http_status_code": 200,
+            "bytes_read": 16, "sha256": "a" * 64
+        })
+        report = build_report("example.org", ["8.8.8.8"], {
+            "artifacts": zero
+        }, collected_at="2026-12-12T00:00:00Z")
+        by = {row["id"]: row for row in report["controls"]}
+        self.assertEqual(by["F08"]["evidence_state"], "hint_only")
+        self.assertEqual(by["F08"]["evidence_refs"], ["/collectors/artifacts/items"])
+
     def test_no_phantom_paths_from_source_success_alone(self):
         report = build_report("example.org", ["8.8.8.8"], {
             "http": {"status": "collected", "http_status_code": 200,

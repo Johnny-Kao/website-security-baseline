@@ -192,6 +192,17 @@ def _is_supported_evidence(pointer: str, observations: dict) -> bool:
     # An empty root response cookie list does not prove any cookie attributes.
     if pointer.endswith("/cookie_attributes"):
         return isinstance(item, list) and len(item) > 0
+    if pointer == "/collectors/artifacts/items":
+        return isinstance(item, list) and any(
+            isinstance(asset, dict)
+            and asset.get("status") == "collected"
+            and asset.get("http_status_code") == 200
+            and type(asset.get("bytes_read")) is int
+            and asset["bytes_read"] > 0
+            and isinstance(asset.get("sha256"), str)
+            and len(asset["sha256"]) == 64
+            for asset in item
+        )
     if pointer in {
         "/collectors/reputation_feed/exact_hostname_matches",
         "/collectors/reputation_feed/malware_matches",
