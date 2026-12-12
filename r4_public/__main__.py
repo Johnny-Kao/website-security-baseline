@@ -33,6 +33,8 @@ def main() -> int:
                     help="Opt in to bounded same-host script/stylesheet metadata acquisition; source is discarded")
     ap.add_argument("--public-intel", action="store_true",
                     help="Opt in to up to three bounded CT/Archive requests (crt.sh, conditional Cert Spotter fallback, Wayback)")
+    ap.add_argument("--public-indexes", action="store_true",
+                    help="Opt in to read-only public urlscan and Common Crawl history lookup; no new scans submitted")
     ap.add_argument("--threat-feed-file", type=Path,
                     help="Optional public hostname-indicator text feed stored under gitignored results/")
     ap.add_argument("--threat-feed-category", choices=["unspecified", "malware", "phishing"],
@@ -72,6 +74,7 @@ def main() -> int:
                                 allow_same_registrable_redirect=args.allow_same_registrable_redirect,
                                 follow_https_canonical=args.follow_https_canonical,
                                 public_intel=args.public_intel,
+                                public_indexes=args.public_indexes,
                                 threat_feed_file=args.threat_feed_file,
                                 threat_feed_category=args.threat_feed_category,
                                 probe_plan_file=args.probe_plan)
@@ -87,6 +90,11 @@ def main() -> int:
     print(f"Saved 130-control evidence table: {csv_path}")
     print(f"Saved 87-control external acceptance table: {external_path}")
     print("Collection outcome:", report["collection_outcome"]["state"])
+    indexed = report["collectors"].get("public_indexes", {})
+    print("Public historical index lookups:", {
+        key: indexed.get(key, {}).get("status", "not_attempted")
+        for key in ("urlscan", "commoncrawl")
+    })
     print("Evidence state counts:", report["summary"]["evidence_states"])
     external = report["summary"]["external_acceptance"]
     print(f"External-only (87): mapped={external['implemented_source_paths']}, "

@@ -164,6 +164,19 @@ def render_markdown(report: dict) -> str:
         lines.append("| " + " | ".join(
             _safe(field).replace("|", "/").replace(chr(96), "'") for field in fields
         ) + " |")
+    indexed = report.get("collectors", {}).get("public_indexes", {})
+    lines.extend([
+        "", "## Independent public indexed observations (historical)", "",
+        "| Source | Lookup status | Historic observations |",
+        "|---|---|---:|",
+        f"| urlscan.io | {indexed.get('urlscan', {}).get('status', 'not_attempted')} | "
+        f"{indexed.get('urlscan', {}).get('result_count', 0)} |",
+        f"| Common Crawl | {indexed.get('commoncrawl', {}).get('status', 'not_attempted')} | "
+        f"{indexed.get('commoncrawl', {}).get('record_count', 0)} |",
+        "",
+        "These are third-party archived records, not current-site or security-control evidence.",
+        "Provider errors/rate limits are retained separately in JSON; no scan submissions are made.",
+    ])
     lines.extend([
         "",
         "A mapped source is not an executed check. An executed check is not evidence.",

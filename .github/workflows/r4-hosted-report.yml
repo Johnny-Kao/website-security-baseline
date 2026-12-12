@@ -14,6 +14,7 @@ on:
       - .github/workflows/r4-hosted-report.yml
       - r4_public/**
       - tools/report_r4_github.py
+      - tests/test_r4_public_indexes.py
       - tests/test_r4_github_report.py
       - controls/r4-public-coverage.tsv
       - research/r4-external-test-capability.tsv
@@ -49,7 +50,7 @@ jobs:
             --target "$SCAN_TARGET" --ack-authorized \
             --follow-https-canonical --include-http-redirect \
             --crawl-pages 2 --collect-static-assets --asset-bytes 16384 \
-            --public-intel --timeout 5 \
+            --public-intel --public-indexes --timeout 5 \
             --output results/r4-hosted-report.json
       - name: Validate evidence and publish per-control gap triage
         run: |

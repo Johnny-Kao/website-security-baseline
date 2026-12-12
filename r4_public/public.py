@@ -781,7 +781,7 @@ def collect_public(hostname: str, *, include_http_redirect: bool = False, timeou
                    crawl_pages: int = 0, collect_static_assets: bool = False, asset_bytes: int = MAX_ASSET_BYTES,
                     allow_same_registrable_redirect: bool = False,
                     follow_https_canonical: bool = False,
-                    public_intel: bool = False,
+                    public_intel: bool = False, public_indexes: bool = False,
                     threat_feed_file=None, threat_feed_category: str = "unspecified",
                     probe_plan_file=None) -> dict:
     """Collect a capped public observation set. All network entry points are fixed/validated."""
@@ -791,6 +791,7 @@ def collect_public(hostname: str, *, include_http_redirect: bool = False, timeou
     if not 1024 <= asset_bytes <= MAX_ASSET_BYTES: raise ValueError(f"asset_bytes must be 1024..{MAX_ASSET_BYTES}")
     from pathlib import Path
     from .intelligence import collect_intel
+    from .external_sources import collect_public_indexes
     from .profiles import load_plan, run_probes
     from .mapping import ROOT
     private_dir = (ROOT / "results").resolve()
@@ -828,6 +829,9 @@ def collect_public(hostname: str, *, include_http_redirect: bool = False, timeou
                 "third_party_intel_requests_max": 0,
             },
         }
+        observations["public_indexes"] = collect_public_indexes(
+            normalized, timeout, enabled=False
+        )
         return build_report(normalized, [], observations)
     ip = ips[0]
     root, tls, body = _fetch(normalized, ip, "/", secure=True, timeout=timeout, max_bytes=MAX_HTML_BYTES)
@@ -840,6 +844,9 @@ def collect_public(hostname: str, *, include_http_redirect: bool = False, timeou
     observations.update(collect_intel(normalized, timeout=timeout, enabled=public_intel,
                                       feed_file=threat_feed_file,
                                       feed_category=threat_feed_category))
+    observations["public_indexes"] = collect_public_indexes(
+        normalized, timeout, enabled=public_indexes
+    )
     used = 4
     extra_sitemaps = _discover_robots_sitemaps(
         normalized, ip, robots, sitemap, timeout=timeout,
