@@ -1,0 +1,130 @@
+name: R4 Public Evidence Report (GitHub-hosted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      hostname:
+        description: "Public hostname to observe; only use domains you are permitted to assess"
+        required: true
+        default: google.com
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/r4-hosted-report.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r4-hosted-report-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  public-observation:
+    name: Collect 87-scope evidence on GitHub runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout public source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run bounded, unauthenticated external collection
+        env:
+          SCAN_TARGET: ${{ inputs.hostname || 'google.com' }}
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements-public.txt
+          python -m r4_public \
+            --target "$SCAN_TARGET" --ack-authorized \
+            --follow-https-canonical --include-http-redirect \
+            --crawl-pages 2 --collect-static-assets --asset-bytes 16384 \
+            --public-intel --timeout 5 \
+            --output results/r4-hosted-report.json
+      - name: Verify report and publish readable run summary
+        run: |
+          python - <<'PY'
+          import csv
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path("results")
+          source = root / "r4-hosted-report.json"
+          report = json.loads(source.read_text(encoding="utf-8"))
+          acceptance = report["summary"]["external_acceptance"]
+          excluded = report["summary"]["excluded_from_external_denominator"]
+          expected = [
+              root / "r4-hosted-report.csv",
+              root / "r4-hosted-report-external-87.csv",
+          ]
+          for filename, count in zip(expected, (130, 87)):
+              with filename.open(encoding="utf-8", newline="") as stream:
+                  rows = list(csv.DictReader(stream))
+              assert len(rows) == count, (filename, len(rows))
+          assert len(report["controls"]) == 130
+          assert acceptance["denominator"] == 87
+          assert acceptance["implemented_source_paths"] == 87
+          assert acceptance["with_public_evidence"] + acceptance["without_public_evidence"] == 87
+          assert excluded == {"total": 43, "requires_auth": 22, "requires_owner": 21}
+          assert acceptance["active_probe_attempted"] == 0, "Hosted job must not run probes"
+          for row in report["controls"]:
+              for pointer in row["evidence_refs"]:
+                  node = report
+                  for part in pointer.strip("/").split("/"):
+                      part = part.replace("~1", "/").replace("~0", "~")
+                      assert isinstance(node, dict) and part in node, (row["id"], pointer)
+                      node = node[part]
+
+          lines = [
+              "# R4 Public Website Evidence Report",
+              "",
+              f"**Target:** `{report['target']['hostname']}`",
+              f"**UTC collection time:** {report['collected_at_utc']}",
+              "",
+              "| Metric | Result |",
+              "|---|---:|",
+              f"| External scope | {acceptance['denominator']} |",
+              f"| Collector paths implemented | {acceptance['implemented_source_paths']} |",
+              f"| Controls with at least one source attempted | {acceptance['collector_attempted']} |",
+              f"| Controls with public evidence or hints | {acceptance['with_public_evidence']} |",
+              f"| Without matching public evidence | {acceptance['without_public_evidence']} |",
+              f"| Active probes executed | {acceptance['active_probe_attempted']}/28 |",
+              f"| Authenticated/owner-side controls excluded | {excluded['total']} |",
+              f"| Evidence rate (not a security score) | {acceptance['evidence_coverage_percent']}% |",
+              "",
+              "## Missing evidence reasons",
+              "",
+          ]
+          lines.extend(
+              f"- `{name}`: {count}"
+              for name, count in sorted(acceptance["no_evidence_reasons"].items())
+          )
+          lines.extend([
+              "",
+              "The attached ZIP contains full JSON, 130-row CSV, and 87-row external CSV.",
+              "These are **public observations**, not vulnerability or compliance PASS/FAIL verdicts.",
+              "This GitHub-hosted job uses no test accounts, internal evidence, or active probe profiles.",
+              "GitHub Actions artifacts expire according to the repository retention policy.",
+              "",
+          ])
+          body = "\n".join(lines)
+          (root / "r4-hosted-summary.md").write_text(body, encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
+              stream.write(body)
+          PY
+      - name: Upload GitHub-hosted reports (no local Mac output)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: r4-evidence-${{ github.run_id }}
+          path: |
+            results/r4-hosted-report.json
+            results/r4-hosted-report.csv
+            results/r4-hosted-report-external-87.csv
+            results/r4-hosted-summary.md
+          if-no-files-found: error
+          retention-days: 30
