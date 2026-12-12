@@ -99,6 +99,79 @@ def collect_urlscan(hostname: str, timeout: float) -> dict:
     }
 
 
+def collect_urlscan_result(hostname: str, snapshot: dict, timeout: float) -> dict:
+    """Reuse one existing public urlscan result's Wappalyzer and link-domain list.
+
+    The original provider JSON can contain cookies, identifiers and URLs. It
+    is parsed temporarily and never stored: only two whitelisted derived
+    fields with source provenance survive into the report.
+    """
+    from .intelligence import _request
+    from .public import normalize_target
+
+    source_url = str(snapshot.get("public_result_url") or "")
+    prefix = "https://urlscan.io/result/"
+    suffix = source_url[len(prefix):].strip("/") if source_url.startswith(prefix) else ""
+    if not SCAN_UUID.fullmatch(suffix) or source_url != prefix + suffix + "/":
+        return {"status": "error", "reason": "invalid_public_scan_reference"}
+    path = "/api/v1/result/" + suffix + "/"
+    try:
+        meta, body = _request(URLSCAN_HOST, path, timeout, size=2 * 1024 * 1024)
+    except (OSError, ValueError) as exc:
+        return {"status": "error", "reason": type(exc).__name__}
+    if meta.get("status") != "collected" or meta.get("http_status_code") != 200:
+        return {"status": "error", "reason": "public_result_unavailable",
+                "http_status_code": meta.get("http_status_code")}
+    if meta.get("body_truncated"):
+        return {"status": "error", "reason": "bounded_result_too_large"}
+    try:
+        payload = json.loads(body.decode("utf-8"))
+    except (ValueError, UnicodeError):
+        return {"status": "error", "reason": "invalid_result_json"}
+    if not isinstance(payload, dict):
+        return {"status": "error", "reason": "unexpected_result_shape"}
+    page = payload.get("page") or {}
+    task = payload.get("task") or {}
+    if (not isinstance(page, dict) or not isinstance(task, dict)
+            or str(page.get("domain") or "").lower() != hostname
+            or str(task.get("uuid") or "").lower() != suffix.lower()
+            or task.get("visibility") not in (None, "public")):
+        return {"status": "error", "reason": "result_identity_mismatch"}
+    processors = (payload.get("meta") or {}).get("processors") or {}
+    wappa = (processors.get("wappa") or {}).get("data") or []
+    technologies = set()
+    if isinstance(wappa, list):
+        for entry in wappa[:200]:
+            app = entry.get("app") if isinstance(entry, dict) else None
+            if (isinstance(app, str) and len(app) <= 64
+                    and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9 ._+()/&-]{0,63}", app)):
+                technologies.add(app)
+                if len(technologies) >= 24:
+                    break
+    links = (payload.get("lists") or {}).get("linkDomains") or []
+    link_hosts = set()
+    if isinstance(links, list):
+        for name in links[:200]:
+            if not isinstance(name, str):
+                continue
+            try:
+                host = normalize_target(name)
+            except ValueError:
+                continue
+            if host != hostname and len(link_hosts) < 24:
+                link_hosts.add(host)
+    return {
+        "status": "collected",
+        "source": source_url,
+        "observed_at_utc": str(task.get("time") or "")[:25],
+        "technologies_detected": sorted(technologies),
+        "external_link_hostnames": sorted(link_hosts),
+        "technologies_sampled": len(technologies),
+        "linked_hostnames_sampled": len(link_hosts),
+        "interpretation": "Provider's historical fully-rendered scan; not live website confirmation",
+    }
+
+
 def collect_commoncrawl(hostname: str, timeout: float) -> dict:
     """Query the latest Common Crawl CDX index once; do not fetch archived pages."""
     from .intelligence import _request
@@ -183,7 +256,7 @@ def collect_public_indexes(hostname: str, timeout: float, *, enabled: bool = Fal
         "status": "not_attempted",
         "urlscan": {"status": "not_attempted", "reason": "Opt-in public index search disabled"},
         "commoncrawl": {"status": "not_attempted", "reason": "Opt-in public index search disabled"},
-        "max_provider_requests": 3,
+        "max_provider_requests": 4,
     }
     if not enabled:
         return result
@@ -194,6 +267,19 @@ def collect_public_indexes(hostname: str, timeout: float, *, enabled: bool = Fal
             result[key] = collector(hostname, timeout)
         except (OSError, ValueError, TypeError, KeyError) as exc:
             result[key] = {"status": "error", "reason": type(exc).__name__}
+    snapshots = result.get("urlscan", {}).get("results") or []
+    if result.get("urlscan", {}).get("status") == "collected" and snapshots:
+        # Prefer a homepage result, rather than an arbitrary article. Exactly
+        # one previously published scan may be inspected; never submit a scan.
+        sample = next((s for s in snapshots if s.get("page_kind") == "root"), snapshots[0])
+        try:
+            result["urlscan"]["public_result_detail"] = collect_urlscan_result(
+                hostname, sample, timeout
+            )
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            result["urlscan"]["public_result_detail"] = {
+                "status": "error", "reason": type(exc).__name__
+            }
     states = [result[key]["status"] for key in ("urlscan", "commoncrawl")]
     result["status"] = (
         "collected" if all(status == "collected" for status in states)

@@ -79,16 +79,19 @@ Use `--public-indexes` to ask **urlscan.io public Search** and the latest
 **Common Crawl CDX URL Index** for already-published historic observations.
 This is read-only: WSB never submits a urlscan job, never downloads archived
 WARC content and never follows a returned target URL. There are at most
-three additional external HTTP GETs (one urlscan lookup, one Common Crawl
-catalogue request and one CDX lookup); these are separate from the
+four additional external HTTP GETs (one urlscan search, one public result
+details request, one Common Crawl catalogue request and one CDX lookup);
+these are separate from the
 36-request on-target budget. Provider access is rate-limited and may
 require a key or fail; each adapter returns a separate `collected` or
 `error` state. No credentials or API keys are sent.
 
 These results live under `collectors.public_indexes` with bounded
 source-specific metadata, source result links or query URL, and historical
-timestamps. Raw indexed paths, query strings, response bodies and
-external URLs are not retained. They do **not** automatically turn
+timestamps. Raw indexed paths, query strings and response bodies are not retained.
+For one available public urlscan result, the adapter also reads already
+computed Wappalyzer technology names and outward-linked hostnames; both
+remain explicitly historical with a link to the original public scan. They do **not** automatically turn
 `no_evidence` controls into observations; current-site evidence remains
 distinct from indexed third-party history. Providers:
 https://docs.urlscan.io/apis/urlscan-openapi/search and

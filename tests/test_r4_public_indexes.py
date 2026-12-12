@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from r4_public.external_sources import (
-    collect_commoncrawl, collect_public_indexes, collect_urlscan,
+    collect_commoncrawl, collect_public_indexes, collect_urlscan, collect_urlscan_result,
 )
 from r4_public.public import build_report
 from tools.report_r4_github import render_markdown
@@ -63,6 +63,61 @@ class IndexedPublicSourcesTests(unittest.TestCase):
         self.assertEqual(request.call_args.args[0], "urlscan.io")
         self.assertIn("page.domain.keyword", request.call_args.args[1])
         self.assertNotIn("submit", request.call_args.args[1])
+
+    def test_urlscan_result_reuses_wappalyzer_and_external_link_domains(self):
+        uuid = "01234567-89ab-cdef-0123-456789abcdef"
+        scan = {
+            "task": {
+                "uuid": uuid, "visibility": "public",
+                "time": "2026-12-09T07:38:08Z",
+                "url": "https://news.yahoo.co.jp/?token=DO_NOT_KEEP",
+            },
+            "page": {"domain": "news.yahoo.co.jp"},
+            "meta": {"processors": {"wappa": {"data": [
+                {"app": "React"}, {"app": "Akamai"}, {"app": "React"},
+                {"app": "bad\x00secret"}
+            ]}}},
+            "lists": {"linkDomains": [
+                "www.lycorp.co.jp", "cdn.example.com", "news.yahoo.co.jp",
+                "localhost", "www.lycorp.co.jp"
+            ]},
+            "data": {"cookies": [{"secret": "DO_NOT_KEEP"}]},
+        }
+        result_url = "https://urlscan.io/result/" + uuid + "/"
+        with patch("r4_public.intelligence._request", return_value=(
+            {"status": "collected", "http_status_code": 200,
+             "body_truncated": False},
+            json.dumps(scan).encode(),
+        )) as fetch:
+            result = collect_urlscan_result(
+                "news.yahoo.co.jp", {"public_result_url": result_url}, 5
+            )
+        self.assertEqual(result["status"], "collected")
+        self.assertEqual(result["technologies_detected"], ["Akamai", "React"])
+        self.assertEqual(result["external_link_hostnames"],
+                         ["cdn.example.com", "www.lycorp.co.jp"])
+        self.assertNotIn("DO_NOT_KEEP", json.dumps(result))
+        self.assertIn("/api/v1/result/" + uuid + "/", fetch.call_args.args[1])
+
+    def test_urlscan_result_rejects_truncated_and_cross_domain(self):
+        uuid = "01234567-89ab-cdef-0123-456789abcdef"
+        snapshot = {"public_result_url": "https://urlscan.io/result/" + uuid + "/"}
+        with patch("r4_public.intelligence._request", return_value=(
+            {"status": "collected", "http_status_code": 200,
+             "body_truncated": True}, b"{}",
+        )):
+            self.assertEqual(
+                collect_urlscan_result("example.org", snapshot, 2)["reason"],
+                "bounded_result_too_large",
+            )
+        with patch("r4_public.intelligence._request", return_value=(
+            {"status": "collected", "http_status_code": 200},
+            json.dumps({"task": {"uuid": uuid}, "page": {"domain": "other.org"}}).encode(),
+        )):
+            self.assertEqual(
+                collect_urlscan_result("example.org", snapshot, 2)["reason"],
+                "result_identity_mismatch",
+            )
 
     def test_urlscan_returns_provider_error_not_fake_coverage(self):
         with patch("r4_public.intelligence._json_from_response", return_value=(
