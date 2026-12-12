@@ -155,8 +155,9 @@ python3 -m r4_public --target authorized.example.com --ack-authorized \
 ```
 
 `--crawl-pages` defaults to zero and is limited to 20. It follows only observed
-same-host HTTPS links and same-host sitemap entries, skips obvious account/admin
-and transaction paths, removes query strings, and records page metadata rather
+same-host HTTPS links and same-host sitemap entries, skips account/admin,
+purchase/subscription, user settings and transaction paths, removes query strings,
+and records page metadata rather
 than bodies. `--collect-static-assets` defaults off and only retrieves observed
 same-host HTTPS scripts/stylesheets. It stores status, content type, size and a
 SHA-256 digest—not source text. Neither feature follows external origins.

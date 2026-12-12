@@ -44,7 +44,7 @@ HTTP_HEADERS = {"strict-transport-security", "content-security-policy",
     "cross-origin-resource-policy", "location"}
 DOMAIN_LABEL = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 EXCLUDED_SUFFIXES = (".local", ".localhost", ".internal", ".invalid", ".test", ".example")
-SENSITIVE_PATH = re.compile(r"/(?:admin|login|logout|signin|signout|account|checkout|cart|payment)(?:/|$)", re.I)
+SENSITIVE_PATH = re.compile(r"/(?:admin|login|logout|signin|signout|account|checkout|cart|payment|purchase|subscribe|subscriptions?|settings|billing|users?/(?:me|account|settings|profile|billing))(?:/|$)", re.I)
 LEGAL_WORDS = re.compile(r"privacy|terms|legal|cookie|accessibility|security|imprint|gdpr", re.I)
 
 

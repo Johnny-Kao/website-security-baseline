@@ -59,6 +59,45 @@ class WebsiteInputCompatibilityTests(unittest.TestCase):
             self.assertEqual(report["summary"]["security_verdicts"], "not_computed")
             self.assertNotIn("q=secret", str(report))
 
+    def test_news_like_crawl_skips_account_and_purchase_paths(self):
+        from r4_public.public import _crawl
+        links = (
+            "/users/me", "/purchase/subscription", "/settings/blocked-users",
+            "/users/settings", "/flash", "/live", "/categories/world"
+        )
+        root = {
+            "status": "collected",
+            "resources": {
+                "links": [
+                    {"url": "https://news.yahoo.co.jp" + path, "text": path}
+                    for path in links
+                ]
+            },
+        }
+        requested = []
+
+        def fake_fetch(host, address, path, *, secure, timeout, max_bytes):
+            requested.append(path)
+            self.assertEqual(host, "news.yahoo.co.jp")
+            self.assertTrue(secure)
+            return (
+                {"status": "collected", "http_status_code": 200,
+                 "response_headers": {"content-type": "text/html"},
+                 "bytes_read": 15, "body_truncated": False},
+                None, b"<html></html>",
+            )
+
+        with patch("r4_public.public._fetch", side_effect=fake_fetch):
+            result = _crawl(
+                "news.yahoo.co.jp", "8.8.8.8", root,
+                {"same_host_urls": ["/purchase/subscription", "/flash"]},
+                pages=2, timeout=2, request_budget=2
+            )
+        self.assertEqual(result["status"], "collected")
+        self.assertEqual(requested, ["/flash", "/live"])
+        self.assertEqual([row["path"] for row in result["pages"]],
+                         ["/flash", "/live"])
+
     def test_private_dns_answer_still_blocked_not_downgraded(self):
         with patch("r4_public.public.resolve_public_ips",
                    side_effect=PublicTargetError(
