@@ -6,6 +6,8 @@ on:
     paths:
       - tools/import_reviewed_evidence.py
       - r4_public/web_risk.py
+      - tools/import_keyless_reports.py
+      - tests/test_keyless_reports.py
       - .github/workflows/reviewed-evidence-qc.yml
   workflow_dispatch:
 permissions:
@@ -20,3 +22,4 @@ jobs:
           persist-credentials: false
       - run: python3 tools/import_reviewed_evidence.py --self-test
       - run: python3 -m r4_public.web_risk --self-test
+      - run: python3 -m unittest discover -s tests -p test_keyless_reports.py -v
