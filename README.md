@@ -42,11 +42,12 @@ Research-stage defensive assurance framework for corporate websites, CMS, member
 
 [Open the R4 hosted evidence workflow](https://github.com/Johnny-Kao/website-security-baseline/actions/workflows/r4-hosted-report.yml), select **Run workflow**, and enter an explicitly permitted public hostname. The initial example scans `google.com` using bounded unauthenticated observations only. All requests and temporary files run on a **GitHub-hosted Linux runner**, not on the operator's Mac.
 
-Each completed run has a readable **Job summary** and an **Artifacts** download containing:
+Each completed run has a readable **Job summary** with a per-control missing-evidence table and an **Artifacts** download containing:
 - `r4-hosted-report.json`: full source observations and evidence references.
 - `r4-hosted-report.csv`: all 130 controls, including 43 out-of-scope ones.
 - `r4-hosted-report-external-87.csv`: only the 87 in-scope external controls.
-- `r4-hosted-summary.md`: summary of attempted collection, evidence and gaps.
+- `r4-hosted-summary.md`: summary plus per-control evidence gaps and safe next actions.
+- `r4-hosted-gap-triage.csv`: every external control lacking evidence, with source attempts and diagnosis.
 
 **Retention and visibility:** reports are kept in GitHub Actions as **30-day artifacts**, not committed into the repository's Git history. This repository is public; treat artifacts as publicly accessible. Do not scan private targets or include secrets, credentials or restricted results. The hosted workflow **never enables active probe profiles**. The existing R2/R3/R4 offline research-integrity workflow remains separate and does not scan websites.
 
