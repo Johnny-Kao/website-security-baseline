@@ -25,11 +25,12 @@ INDEX_ID = re.compile(r"^CC-MAIN-\d{4}-\d{2}$")
 def _public_page_kind(url: str, hostname: str) -> str | None:
     try:
         parsed = urlsplit(url)
+        port = parsed.port
     except ValueError:
         return None
     if (parsed.scheme not in ("http", "https")
             or parsed.hostname != hostname or parsed.username or parsed.password
-            or parsed.port not in (None, 80 if parsed.scheme == "http" else 443)):
+            or port not in (None, 80 if parsed.scheme == "http" else 443)):
         return None
     path = parsed.path.lower() or "/"
     if path == "/":
@@ -137,8 +138,11 @@ def collect_urlscan_result(hostname: str, snapshot: dict, timeout: float) -> dic
             or str(task.get("uuid") or "").lower() != suffix.lower()
             or task.get("visibility") not in (None, "public")):
         return {"status": "error", "reason": "result_identity_mismatch"}
-    processors = (payload.get("meta") or {}).get("processors") or {}
-    wappa = (processors.get("wappa") or {}).get("data") or []
+    metadata = payload.get("meta")
+    processors = metadata.get("processors") if isinstance(metadata, dict) else None
+    processors = processors if isinstance(processors, dict) else {}
+    wappalyzer = processors.get("wappa")
+    wappa = wappalyzer.get("data") if isinstance(wappalyzer, dict) else []
     technologies = set()
     if isinstance(wappa, list):
         for entry in wappa[:200]:
@@ -148,7 +152,8 @@ def collect_urlscan_result(hostname: str, snapshot: dict, timeout: float) -> dic
                 technologies.add(app)
                 if len(technologies) >= 24:
                     break
-    links = (payload.get("lists") or {}).get("linkDomains") or []
+    lists = payload.get("lists")
+    links = lists.get("linkDomains") if isinstance(lists, dict) else []
     link_hosts = set()
     if isinstance(links, list):
         for name in links[:200]:
@@ -265,7 +270,7 @@ def collect_public_indexes(hostname: str, timeout: float, *, enabled: bool = Fal
     ):
         try:
             result[key] = collector(hostname, timeout)
-        except (OSError, ValueError, TypeError, KeyError) as exc:
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
             result[key] = {"status": "error", "reason": type(exc).__name__}
     snapshots = result.get("urlscan", {}).get("results") or []
     if result.get("urlscan", {}).get("status") == "collected" and snapshots:
@@ -276,7 +281,7 @@ def collect_public_indexes(hostname: str, timeout: float, *, enabled: bool = Fal
             result["urlscan"]["public_result_detail"] = collect_urlscan_result(
                 hostname, sample, timeout
             )
-        except (OSError, ValueError, TypeError, KeyError) as exc:
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
             result["urlscan"]["public_result_detail"] = {
                 "status": "error", "reason": type(exc).__name__
             }

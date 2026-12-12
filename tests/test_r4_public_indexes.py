@@ -99,6 +99,27 @@ class IndexedPublicSourcesTests(unittest.TestCase):
         self.assertNotIn("DO_NOT_KEEP", json.dumps(result))
         self.assertIn("/api/v1/result/" + uuid + "/", fetch.call_args.args[1])
 
+    def test_untrusted_result_shapes_do_not_crash_reporting(self):
+        uuid = "01234567-89ab-cdef-0123-456789abcdef"
+        raw = {
+            "task": {"uuid": uuid, "visibility": "public"},
+            "page": {"domain": "news.yahoo.co.jp"},
+            "meta": ["unexpected", "shape"],
+            "lists": "not_a_dict",
+        }
+        with patch("r4_public.intelligence._request", return_value=(
+            {"status": "collected", "http_status_code": 200,
+             "body_truncated": False}, json.dumps(raw).encode(),
+        )):
+            result = collect_urlscan_result(
+                "news.yahoo.co.jp",
+                {"public_result_url": "https://urlscan.io/result/" + uuid + "/"},
+                2,
+            )
+        self.assertEqual(result["status"], "collected")
+        self.assertEqual(result["technologies_detected"], [])
+        self.assertEqual(result["external_link_hostnames"], [])
+
     def test_urlscan_result_rejects_truncated_and_cross_domain(self):
         uuid = "01234567-89ab-cdef-0123-456789abcdef"
         snapshot = {"public_result_url": "https://urlscan.io/result/" + uuid + "/"}

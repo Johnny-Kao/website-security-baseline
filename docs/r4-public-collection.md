@@ -91,7 +91,9 @@ source-specific metadata, source result links or query URL, and historical
 timestamps. Raw indexed paths, query strings and response bodies are not retained.
 For one available public urlscan result, the adapter also reads already
 computed Wappalyzer technology names and outward-linked hostnames; both
-remain explicitly historical with a link to the original public scan. They do **not** automatically turn
+remain explicitly historical with a link to the original public scan.
+The result-detail endpoint may return HTTP 403/429 without credentials;
+this is recorded as an optional provider limitation, not a failed report. They do **not** automatically turn
 `no_evidence` controls into observations; current-site evidence remains
 distinct from indexed third-party history. Providers:
 https://docs.urlscan.io/apis/urlscan-openapi/search and

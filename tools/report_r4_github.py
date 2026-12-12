@@ -173,6 +173,10 @@ def render_markdown(report: dict) -> str:
         f"{indexed.get('urlscan', {}).get('result_count', 0)} |",
         f"| Common Crawl | {indexed.get('commoncrawl', {}).get('status', 'not_attempted')} | "
         f"{indexed.get('commoncrawl', {}).get('record_count', 0)} |",
+        f"| urlscan public result details | "
+        f"{indexed.get('urlscan', {}).get('public_result_detail', {}).get('status', 'not_attempted')} | "
+        f"{indexed.get('urlscan', {}).get('public_result_detail', {}).get('technologies_sampled', 0)} "
+        f"technology labels |",
         "",
         "These are third-party archived records, not current-site or security-control evidence.",
         "Provider errors/rate limits are retained separately in JSON; no scan submissions are made.",
