@@ -35,13 +35,18 @@ class PublicModeTests(unittest.TestCase):
         self.assertEqual(next(row for row in report["controls"] if row["id"] == "I01")["evidence_state"], "requires_auth")
         self.assertTrue(all("verdict" not in row and "finding" not in row for row in report["controls"]))
 
-    def test_rejects_unscoped_host_paths_ports_or_local_targets(self):
-        for value in ("localhost", "localhost.local", "127.0.0.1", "example.test", "http://example.org",
-                      "https://example.org/private", "https://example.org/?token=secret", "https://u:p@example.org/",
-                      "https://example.org:8443", "example.org:80", "example.org/foo", "metadata.google.internal"):
+    def test_rejects_unsafe_targets_but_accepts_public_page_urls(self):
+        for value in ("localhost", "localhost.local", "127.0.0.1", "example.test",
+                      "ftp://example.org", "https://u:p@example.org/",
+                      "https://example.org:8443", "example.org:80", "example.org/foo",
+                      "metadata.google.internal"):
             with self.subTest(value=value):
-                with self.assertRaises((PublicTargetError, ValueError)): normalize_target(value)
-        self.assertEqual(normalize_target("HTTPS://EXAMPLE.org/"), "example.org")
+                with self.assertRaises((PublicTargetError, ValueError)):
+                    normalize_target(value)
+        for url in ("HTTPS://EXAMPLE.org/", "http://example.org",
+                    "https://example.org/private", "https://example.org/?token=secret"):
+            with self.subTest(url=url):
+                self.assertEqual(normalize_target(url), "example.org")
 
     def test_resolver_rejects_any_private_ip_even_when_public_exists(self):
         def answer(ips): return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip, 0)) for ip in ips]
