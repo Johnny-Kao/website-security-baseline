@@ -42,7 +42,7 @@ jobs:
           python-version: '3.12'
       - name: Run bounded, unauthenticated external collection
         env:
-          SCAN_TARGET: ${{ inputs.hostname || 'news.yahoo.co.jp' }}
+          SCAN_TARGET: ${{ inputs.hostname || 'google.com' }}
         run: |
           python -m pip install --disable-pip-version-check -r requirements-public.txt
           python -m r4_public \
