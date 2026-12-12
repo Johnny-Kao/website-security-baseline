@@ -1,0 +1,116 @@
+"""R4 origin-report compatibility tests for diverse public website conditions.
+
+All network interactions are mocked and deterministic. Nothing contacts a
+third-party website, and no active vulnerability testing is performed.
+"""
+from __future__ import annotations
+
+import unittest
+from unittest.mock import patch
+
+from r4_public.public import (
+    PublicTargetError, build_report, collect_public, normalize_target,
+)
+
+
+class WebsiteInputCompatibilityTests(unittest.TestCase):
+    def test_accepts_pasted_http_and_https_page_urls_at_origin_only(self):
+        cases = {
+            "example.org": "example.org",
+            "HTTPS://EXAMPLE.org/a?token=SECRET#fragment": "example.org",
+            "http://www.example.org/en/products?id=8": "www.example.org",
+            "https://bücher.ch/news?secret=value": "xn--bcher-kva.ch",
+            "https://example.org:443/secure": "example.org",
+            "http://example.org:80/page": "example.org",
+        }
+        for item, expected in cases.items():
+            with self.subTest(item=item):
+                self.assertEqual(normalize_target(item), expected)
+
+    def test_rejects_unsafe_or_unsupported_target_inputs(self):
+        for item in (
+            "ftp://example.org/a", "https://user:secret@example.org",
+            "https://example.org:8080/a", "http://example.org:8443/x",
+            "https://127.0.0.1/", "https://localhost.local/",
+            "https://example.test/", "example.org/admin",
+        ):
+            with self.subTest(item=item):
+                with self.assertRaises((PublicTargetError, ValueError)):
+                    normalize_target(item)
+
+    def test_unresolvable_public_domain_gets_complete_factual_report(self):
+        for message in ("Cannot resolve target: gaierror", "No DNS addresses returned"):
+            with self.subTest(message=message), \
+                 patch("r4_public.public.resolve_public_ips",
+                       side_effect=PublicTargetError(message)), \
+                 patch("r4_public.public._fetch",
+                       side_effect=AssertionError("no network after DNS failure")):
+                report = collect_public("https://example.org/deep?q=secret",
+                                        follow_https_canonical=True,
+                                        public_intel=True)
+            self.assertEqual(report["target"]["hostname"], "example.org")
+            self.assertEqual(report["target"]["resolved_public_addresses"], [])
+            self.assertEqual(report["collection_outcome"]["state"], "dns_unavailable")
+            self.assertEqual(report["collectors"]["request_budget"]["requests_used"], 0)
+            self.assertEqual(report["summary"]["total_controls"], 130)
+            self.assertEqual(report["summary"]["external_acceptance"]["denominator"], 87)
+            self.assertEqual(report["summary"]["external_acceptance"]["with_public_evidence"], 0)
+            self.assertEqual(report["summary"]["external_acceptance"]["without_public_evidence"], 87)
+            self.assertEqual(report["summary"]["security_verdicts"], "not_computed")
+            self.assertNotIn("secret", str(report))
+
+    def test_private_dns_answer_still_blocked_not_downgraded(self):
+        with patch("r4_public.public.resolve_public_ips",
+                   side_effect=PublicTargetError(
+                       "Refusing DNS target with private, loopback or reserved address")), \
+             patch("r4_public.public._fetch",
+                   side_effect=AssertionError("private address must never be contacted")):
+            with self.assertRaises(PublicTargetError):
+                collect_public("example.org")
+
+    def test_http_only_site_is_reported_despite_https_errors(self):
+        calls = []
+        def fake_fetch(host, address, path, *, secure, timeout, max_bytes, accept=""):
+            calls.append((secure, path))
+            if secure:
+                return ({"status": "error", "error_class": "SSLError"}, None, b"")
+            return (
+                {"status": "collected", "http_status_code": 200,
+                 "response_headers": {"location": None},
+                 "cookie_attributes": [], "bytes_read": 0},
+                None, b"",
+            )
+        with patch("r4_public.public.resolve_public_ips", return_value=["8.8.8.8"]), \
+             patch("r4_public.public._fetch", side_effect=fake_fetch), \
+             patch("r4_public.public._dns_details",
+                   return_value={"status": "partial", "addresses": {"A": ["8.8.8.8"], "AAAA": []},
+                                 "records": {}}), \
+             patch("r4_public.public._rdap_details",
+                   return_value={"status": "not_attempted"}):
+            report = collect_public("http://example.org/welcome", include_http_redirect=True)
+        self.assertEqual(report["collection_outcome"]["state"],
+                         "http_response_observed_https_unavailable")
+        self.assertEqual(report["collection_outcome"]["plain_http_status_code"], 200)
+        self.assertEqual(report["collectors"]["http"]["status"], "error")
+        self.assertEqual(report["collectors"]["request_budget"]["requests_used"], 5)
+        self.assertEqual(len(calls), 5)
+        self.assertEqual(len(report["controls"]), 130)
+
+    def test_http_403_404_are_factual_responses_not_scanner_failures(self):
+        for response_code in (403, 404, 429, 503):
+            report = build_report("example.org", ["8.8.8.8"], {
+                "http": {"status": "collected", "http_status_code": response_code,
+                         "response_headers": {"strict-transport-security": None}},
+                "tls": {"status": "collected"},
+            }, collected_at="2026-12-12T00:00:00Z")
+            with self.subTest(response_code=response_code):
+                self.assertEqual(report["collection_outcome"]["state"],
+                                 "https_response_observed")
+                self.assertEqual(report["collection_outcome"]["https_http_status_code"],
+                                 response_code)
+                self.assertEqual(report["summary"]["total_controls"], 130)
+                self.assertEqual(report["summary"]["security_verdicts"], "not_computed")
+
+
+if __name__ == "__main__":
+    unittest.main()

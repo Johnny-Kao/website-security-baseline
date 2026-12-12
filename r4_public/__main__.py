@@ -18,7 +18,7 @@ def main() -> int:
         description="Collect bounded, public, unauthenticated metadata for a host you own or are authorized to assess."
     )
     ap.add_argument("--list-coverage", action="store_true", help="Show all 130 public-source mappings offline")
-    ap.add_argument("--target", help="Exactly one public domain or root https://domain (no path)")
+    ap.add_argument("--target", help="Public hostname or HTTP(S) URL; only the origin is observed (URL paths/queries ignored)")
     ap.add_argument("--ack-authorized", action="store_true",
                     help="Confirm permission for the small number of HTTP/DNS/TLS requests")
     ap.add_argument("--include-http-redirect", action="store_true",
@@ -86,6 +86,7 @@ def main() -> int:
     print(f"Saved public observations: {dest}")
     print(f"Saved 130-control evidence table: {csv_path}")
     print(f"Saved 87-control external acceptance table: {external_path}")
+    print("Collection outcome:", report["collection_outcome"]["state"])
     print("Evidence state counts:", report["summary"]["evidence_states"])
     external = report["summary"]["external_acceptance"]
     print(f"External-only (87): mapped={external['implemented_source_paths']}, "

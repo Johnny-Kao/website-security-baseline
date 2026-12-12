@@ -53,16 +53,19 @@ class PublicTargetError(ValueError):
 
 
 def normalize_target(text: str) -> str:
-    """Accept a bare hostname or root https URL, never an IP, port or path."""
+    """Accept a public hostname or HTTP(S) URL; inspect origin, not URL path."""
     if not isinstance(text, str) or not text.strip():
         raise PublicTargetError("Expected a public hostname")
     text = text.strip()
     if "://" in text:
         parsed = urlsplit(text)
-        if (parsed.scheme.lower() != "https" or parsed.username or parsed.password
-                or parsed.port not in (None, 443) or parsed.path not in ("", "/")
-                or parsed.query or parsed.fragment):
-            raise PublicTargetError("Only root https://hostname without credentials/query/port is supported")
+        # User-pasted page URLs are accepted, but no path/query/fragment is
+        # requested or retained. This collector observes the public origin.
+        if (parsed.scheme.lower() not in {"https", "http"} or parsed.username
+                or parsed.password or parsed.port not in (
+                    None, 443 if parsed.scheme.lower() == "https" else 80
+                )):
+            raise PublicTargetError("Use a public HTTP(S) URL without credentials or custom port")
         hostname = parsed.hostname or ""
     else:
         if any(c in text for c in ("/", "?", "#", "@", ":", "\\", " ")):
@@ -664,7 +667,24 @@ def _collect_https_canonical(hostname: str, root: dict, timeout: float) -> dict:
 def build_report(hostname: str, ips: list[str], observations: dict, *, collected_at: str | None = None) -> dict:
     mapping = load_mapping(); controls = project_controls(mapping, observations)
     canonical = observations.get("canonical", {})
+    root = observations.get("http", {})
+    plain = observations.get("http_redirect", {})
+    preflight = observations.get("scan_precondition", {})
+    if preflight.get("status") == "error":
+        root_outcome = "dns_unavailable"
+    elif root.get("status") == "collected":
+        root_outcome = "https_response_observed"
+    elif plain.get("status") == "collected":
+        root_outcome = "http_response_observed_https_unavailable"
+    else:
+        root_outcome = "no_http_response"
     return {"schema_version": "r4-public-1.0", "report_kind": "external_black_box_information_gathering_not_security_assessment",
+             "collection_outcome": {
+                 "state": root_outcome,
+                 "https_http_status_code": root.get("http_status_code"),
+                 "plain_http_status_code": plain.get("http_status_code"),
+                 "is_security_verdict": False,
+             },
             "collected_at_utc": collected_at or dt.datetime.now(dt.timezone.utc).isoformat(),
              "target": {"hostname": hostname, "resolved_public_addresses": ips,
                         "canonical_observed_hostname": canonical.get("hostname") if canonical.get("status") == "collected" else None},
@@ -694,7 +714,37 @@ def collect_public(hostname: str, *, include_http_redirect: bool = False, timeou
         if not threat_feed_file.is_relative_to(private_dir):
             raise ValueError("Threat feed must be under private results/ directory")
     checks = load_plan(Path(probe_plan_file), normalized, private_dir) if probe_plan_file else []
-    ips = resolve_public_ips(normalized); ip = ips[0]
+    try:
+        ips = resolve_public_ips(normalized)
+    except PublicTargetError as exc:
+        # Unresolvable public hostnames are a factual outcome, not a failed
+        # reporting pipeline. DNS answers pointing to non-public IPs remain
+        # blocked rather than contacted or treated as ordinary scan results.
+        if not (str(exc).startswith("Cannot resolve target:")
+                or str(exc) == "No DNS addresses returned"):
+            raise
+        observations = {
+            "scan_precondition": {
+                "status": "error", "reason": "public_dns_resolution_unavailable",
+                "error_class": "DNSResolutionError",
+            },
+            "dns": {
+                "status": "error", "reason": "public_dns_resolution_unavailable",
+                "addresses": {"A": [], "AAAA": []}, "records": {},
+            },
+            "http": {"status": "error", "reason": "public_dns_resolution_unavailable"},
+            "tls": {"status": "not_attempted", "reason": "no_public_target_address"},
+            "canonical": {"status": "not_attempted", "reason": "no_public_target_address"},
+            "http_redirect": {"status": "not_attempted", "reason": "no_public_target_address"},
+            "authorized_probes": {"status": "not_attempted", "by_control": {}},
+            "request_budget": {
+                "status": "collected", "max_requests": MAX_REQUESTS,
+                "requests_used": 0, "timeout_per_request_seconds": timeout,
+                "third_party_intel_requests_max": 0,
+            },
+        }
+        return build_report(normalized, [], observations)
+    ip = ips[0]
     root, tls, body = _fetch(normalized, ip, "/", secure=True, timeout=timeout, max_bytes=MAX_HTML_BYTES)
     security_meta, _, security_body = _fetch(normalized, ip, "/.well-known/security.txt", secure=True, timeout=timeout, max_bytes=MAX_TEXT_BYTES)
     robots_meta, _, robots_body = _fetch(normalized, ip, "/robots.txt", secure=True, timeout=timeout, max_bytes=MAX_TEXT_BYTES)

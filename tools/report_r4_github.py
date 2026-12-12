@@ -138,6 +138,7 @@ def render_markdown(report: dict) -> str:
         f"**Target:** {target}",
         f"**UTC collection time:** {timestamp}", "",
         "| External scope metric | Count |", "|---|---:|",
+        f"| Origin observation outcome | {report.get('collection_outcome', {}).get('state', 'unreported')} |",
         f"| External controls | {metrics['denominator']} |",
         f"| Collector paths mapped, not verified | {metrics['implemented_source_paths']} |",
         f"| Controls with a source attempted | {metrics['collector_attempted']} |",

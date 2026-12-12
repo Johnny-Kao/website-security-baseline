@@ -7,9 +7,14 @@ PASS/FAIL status; R2 and R3 semantics are unchanged.
 
 ## Scope and safety boundary
 
-The collector accepts only a bare public hostname or `https://hostname/`. It
-rejects IP literals, private/local/reserved DNS answers, custom ports, paths,
-credentials and query strings. Each HTTP/TLS connection is pinned to a
+The collector accepts a public hostname or a pasted `http://` or `https://`
+website URL, including ordinary paths and query parameters. It scans **only
+the origin**: supplied paths, queries and fragments are discarded without
+being fetched or stored. It rejects IP literals, private/local/reserved DNS
+answers, custom ports and credentials. A syntactically valid but unresolvable
+public hostname produces a **DNS-unavailable factual report** with 130
+control rows and missing-evidence reasons; a hostname resolving to any
+private/non-global IP address is refused without connecting. Each HTTP/TLS connection is pinned to a
 previously validated globally-routable address while retaining TLS hostname
 verification. This prevents DNS rebinding between resolution and connection.
 
@@ -123,8 +128,10 @@ within its observed scope; the default remains no crawl and no downloads.
 # Offline: all planned methods and implemented mapping fields.
 python3 -m r4_public --list-coverage
 
-# Explicitly authorized target only.
+# Explicitly authorized target only. Both inputs inspect only example.com's
+# public origin, never the /some/page URL path or its query parameters.
 python3 -m r4_public --target authorized.example.com --ack-authorized
+python3 -m r4_public --target "https://authorized.example.com/some/page?q=ignored" --ack-authorized
 
 # Optional low-impact additions.
 python3 -m r4_public --target authorized.example.com --ack-authorized \
