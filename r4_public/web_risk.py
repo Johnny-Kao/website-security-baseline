@@ -58,3 +58,65 @@ def lookup(origin, api_key, *, timeout=5, fetch=_fetch):
         return {**base, "status": "error", "http_status": exc.code}
     except (URLError, TimeoutError, OSError, ValueError, TypeError):
         return {**base, "status": "error", "reason": "lookup unavailable or invalid response"}
+
+
+def main():
+    import argparse
+    import os
+    import unittest
+    from unittest.mock import Mock
+
+    class Contract(unittest.TestCase):
+        def test_unconfigured(self):
+            transport = Mock()
+            result = lookup("https://example.org/", "", fetch=transport)
+            self.assertEqual(result["status"], "not_configured")
+            transport.assert_not_called()
+
+        def test_no_match(self):
+            result = lookup("https://example.org/", "synthetic", fetch=Mock(return_value={}))
+            self.assertFalse(result["listed"])
+            self.assertIn("limitation", result)
+
+        def test_match(self):
+            result = lookup("https://example.org/", "synthetic", fetch=Mock(
+                return_value={"threat": {"threatTypes": ["MALWARE"]}}))
+            self.assertTrue(result["listed"])
+            self.assertEqual(result["threat_types"], ["MALWARE"])
+            self.assertNotIn("synthetic", json.dumps(result))
+
+        def test_bad_response(self):
+            result = lookup("https://example.org/", "synthetic", fetch=Mock(return_value={"unexpected": True}))
+            self.assertEqual(result["status"], "error")
+
+        def test_unsafe_input(self):
+            for url in ("https://example.org/?secret=x", "https://example.org/path",
+                        "http://example.org", "https://user@example.org", "https://127.0.0.1"):
+                with self.subTest(url=url), self.assertRaises(ValueError):
+                    lookup(url, "synthetic", fetch=Mock())
+
+        def test_provider_failure(self):
+            result = lookup("https://example.org/", "synthetic",
+                            fetch=Mock(side_effect=URLError("synthetic")))
+            self.assertEqual(result["status"], "error")
+            self.assertNotIn("synthetic", json.dumps(result))
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--origin", help="Public HTTPS origin to check for known unsafe listings")
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        suite = unittest.defaultTestLoader.loadTestsFromTestCase(Contract)
+        return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
+    if not args.origin:
+        parser.error("--origin required")
+    try:
+        result = lookup(args.origin, os.environ.get("GOOGLE_WEB_RISK_API_KEY", ""))
+    except ValueError:
+        parser.error("expected a plain HTTPS public hostname origin")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["status"] == "collected" else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
