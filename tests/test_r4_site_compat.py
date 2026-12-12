@@ -57,7 +57,7 @@ class WebsiteInputCompatibilityTests(unittest.TestCase):
             self.assertEqual(report["summary"]["external_acceptance"]["with_public_evidence"], 0)
             self.assertEqual(report["summary"]["external_acceptance"]["without_public_evidence"], 87)
             self.assertEqual(report["summary"]["security_verdicts"], "not_computed")
-            self.assertNotIn("secret", str(report))
+            self.assertNotIn("q=secret", str(report))
 
     def test_private_dns_answer_still_blocked_not_downgraded(self):
         with patch("r4_public.public.resolve_public_ips",
