@@ -481,7 +481,58 @@ def _sitemap(meta: dict, raw: bytes, hostname: str) -> dict:
     for candidate in re.findall(r"<loc[^>]*>\s*(.*?)\s*</loc>", raw.decode("utf-8", errors="replace"), flags=re.I | re.S):
         path = _safe_same_host_path(candidate, f"https://{hostname}/sitemap.xml", hostname)
         if path and path not in urls and len(urls) < MAX_LINKS: urls.append(path)
-    return {"status": "collected", "http_status_code": meta["http_status_code"], "url_count": len(urls), "same_host_urls": urls, "body_stored": False}
+    kind = ("sitemap_index" if re.search(r"<(?:[\\w.-]+:)?sitemapindex(?:\\s|>)",
+                                         raw[:2048].decode("utf-8", errors="replace"), re.I)
+            else "urlset")
+    return {"status": "collected", "http_status_code": meta["http_status_code"],
+            "url_count": len(urls) if kind == "urlset" else 0,
+            "same_host_urls": urls if kind == "urlset" else [],
+            "child_sitemap_paths": urls if kind == "sitemap_index" else [],
+            "document_kind": kind, "body_truncated": meta.get("body_truncated", False),
+            "body_stored": False}
+
+
+def _discover_robots_sitemaps(hostname: str, ip: str, robots: dict,
+                             initial_sitemap: dict, *, timeout: float,
+                             request_budget: int) -> dict:
+    """Follow at most two explicitly published same-host Sitemap declarations.
+
+    No guesswork, child-index recursion, third-party URLs, or security tests.
+    Every result has HTTP status and a bounded, source-specific observation.
+    """
+    paths = []
+    if not initial_sitemap.get("same_host_urls"):
+        for path in robots.get("same_host_sitemaps", []):
+            if (isinstance(path, str)
+                    and path not in ("/", "/sitemap.xml")
+                    and path not in paths
+                    and _safe_same_host_path(
+                        path, f"https://{hostname}/robots.txt", hostname) == path):
+                paths.append(path)
+    observed = []
+    urls = []
+    for path in paths[:min(2, max(0, request_budget))]:
+        response, _, body = _fetch(hostname, ip, path, secure=True,
+                                   timeout=timeout, max_bytes=MAX_SITEMAP_BYTES)
+        parsed = _sitemap(response, body, hostname)
+        observed.append({
+            "path": path,
+            "status": parsed.get("status"),
+            "http_status_code": parsed.get("http_status_code"),
+            "document_kind": parsed.get("document_kind"),
+            "body_truncated": parsed.get("body_truncated", False),
+            "discovered_page_urls": parsed.get("url_count", 0),
+            "child_sitemap_paths": parsed.get("child_sitemap_paths", [])[:8],
+        })
+        for entry in parsed.get("same_host_urls", []):
+            if entry not in urls and len(urls) < MAX_LINKS:
+                urls.append(entry)
+    return {
+        "status": "collected" if observed else "not_attempted",
+        "requests_used": len(observed), "observations": observed,
+        "same_host_urls": urls, "discovery_cap": 2,
+        "source": "same-host Sitemap entries observed in robots.txt only",
+    }
 
 
 def _legal_pages(html: dict) -> dict:
@@ -790,6 +841,16 @@ def collect_public(hostname: str, *, include_http_redirect: bool = False, timeou
                                       feed_file=threat_feed_file,
                                       feed_category=threat_feed_category))
     used = 4
+    extra_sitemaps = _discover_robots_sitemaps(
+        normalized, ip, robots, sitemap, timeout=timeout,
+        request_budget=MAX_REQUESTS - used,
+    )
+    observations["sitemap"]["robots_declared_discovery"] = extra_sitemaps
+    for public_path in extra_sitemaps["same_host_urls"]:
+        if (public_path not in observations["sitemap"].get("same_host_urls", [])
+                and len(observations["sitemap"].get("same_host_urls", [])) < MAX_LINKS):
+            observations["sitemap"].setdefault("same_host_urls", []).append(public_path)
+    used += extra_sitemaps["requests_used"]
     observations["canonical"] = (
         _collect_https_canonical(normalized, root, timeout)
         if follow_https_canonical else

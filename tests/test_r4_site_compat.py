@@ -147,6 +147,49 @@ class WebsiteInputCompatibilityTests(unittest.TestCase):
         self.assertEqual([item["filename_version_hint"] for item in versions],
                          ["1.3.0", "4.3.0"])
 
+    def test_robots_declared_sitemaps_are_fetched_only_with_bounded_provenance(self):
+        from r4_public.public import _discover_robots_sitemaps
+        requested = []
+        def fake_fetch(host, ip, path, *, secure, timeout, max_bytes):
+            requested.append(path)
+            self.assertEqual(host, "news.yahoo.co.jp")
+            self.assertTrue(secure)
+            if path == "/sitemaps.xml":
+                body = (b'<sitemapindex><sitemap><loc>'
+                        b'https://news.yahoo.co.jp/sitemaps/article.xml'
+                        b'</loc></sitemap></sitemapindex>')
+            elif path == "/sitemaps/article.xml":
+                body = (b'<urlset><url><loc>https://news.yahoo.co.jp/articles/abc123'
+                        b'</loc></url></urlset>')
+            else:
+                raise AssertionError("Unexpected path")
+            return (
+                {"status": "collected", "http_status_code": 200,
+                 "body_truncated": False}, None, body,
+            )
+        robots = {
+            "status": "collected",
+            "same_host_sitemaps": ["/sitemaps.xml", "/sitemaps/article.xml"]
+        }
+        missing_root = {"status": "collected", "http_status_code": 404,
+                        "url_count": 0, "same_host_urls": []}
+        with patch("r4_public.public._fetch", side_effect=fake_fetch):
+            found = _discover_robots_sitemaps(
+                "news.yahoo.co.jp", "8.8.8.8", robots, missing_root,
+                timeout=2, request_budget=2,
+            )
+        self.assertEqual(requested, ["/sitemaps.xml", "/sitemaps/article.xml"])
+        self.assertEqual(found["requests_used"], 2)
+        self.assertEqual(found["same_host_urls"], ["/articles/abc123"])
+        self.assertEqual(found["observations"][0]["document_kind"], "sitemap_index")
+        self.assertEqual(found["observations"][1]["document_kind"], "urlset")
+        with patch("r4_public.public._fetch", side_effect=AssertionError("no requests")):
+            skipped = _discover_robots_sitemaps(
+                "news.yahoo.co.jp", "8.8.8.8", robots, missing_root,
+                timeout=2, request_budget=0,
+            )
+        self.assertEqual(skipped["requests_used"], 0)
+
     def test_private_dns_answer_still_blocked_not_downgraded(self):
         with patch("r4_public.public.resolve_public_ips",
                    side_effect=PublicTargetError(

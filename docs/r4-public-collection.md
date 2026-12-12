@@ -28,7 +28,11 @@ Cookie values, CSP nonces, marker contents and URL query/fragment values
 are redacted. Output must remain below gitignored `results/`.
 
 Default fixed HTTPS paths are `/`, `/.well-known/security.txt`, `/robots.txt`,
-and `/sitemap.xml`. HTTPS/HTTP document, crawl, artifact and opt-in profile
+and `/sitemap.xml`. When the default sitemap provides no public page URLs,
+the collector may fetch at most two additional **same-host** sitemap paths
+explicitly declared by the observed `robots.txt`, with their response status
+and truncation preserved. Sitemap indexes are not mistaken for web pages and
+are not followed recursively. HTTPS/HTTP document, crawl, artifact and opt-in profile
 requests share a 36-request budget; DNS has a fixed 11-record lookup set.
 RDAP performs one registry request for .com/.net; other TLDs can use the pinned
 IANA bootstrap plus one explicitly selected RDAP registry request. External
