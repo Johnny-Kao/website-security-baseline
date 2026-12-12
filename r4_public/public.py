@@ -45,7 +45,18 @@ HTTP_HEADERS = {"strict-transport-security", "content-security-policy",
 DOMAIN_LABEL = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 EXCLUDED_SUFFIXES = (".local", ".localhost", ".internal", ".invalid", ".test", ".example")
 SENSITIVE_PATH = re.compile(r"/(?:admin|login|logout|signin|signout|account|checkout|cart|payment|purchase|subscribe|subscriptions?|settings|billing|users?/(?:me|account|settings|profile|billing))(?:/|$)", re.I)
-LEGAL_WORDS = re.compile(r"privacy|terms|legal|cookie|accessibility|security|imprint|gdpr", re.I)
+LEGAL_WORDS = re.compile(
+    r"privacy|terms|legal|cookie|accessibility|security|imprint|gdpr"
+    r"|個人情報|プライバシー|利用規約|セキュリティ|お問い合わせ|委託|調達",
+    re.I,
+)
+PUBLIC_DISCLOSURE_WORDS = re.compile(
+    r"privacy|privacypolicy|terms|security|vulnerabilit|status|incident|"
+    r"release|changelog|audit|iso.?27001|supplier|subprocessor|github\.com|gitlab\.com|"
+    r"個人情報|プライバシー|利用規約|セキュリティ|脆弱性|障害情報|監査|"
+    r"第三者評価|外部認証|委託先|サプライヤー|調達|リリース|お問い合わせ",
+    re.I,
+)
 
 
 class PublicTargetError(ValueError):
@@ -195,9 +206,29 @@ class ResourceParser(HTMLParser):
         self._anchor: dict | None = None
         self.generator: str | None = None
 
+    @staticmethod
+    def _is_disclosure_link(row: dict) -> bool:
+        url = row.get("url") or ""
+        path = urlsplit(url).path.lower()
+        if re.match(r"^/(?:articles|pickup|topics|ranking)(?:/|$)", path):
+            return False
+        return bool(PUBLIC_DISCLOSURE_WORDS.search(url + " " + str(row.get("text") or "")))
+
     def _append(self, category: str, row: dict) -> None:
-        if len(self.resources[category]) < MAX_LINKS:
-            self.resources[category].append(row)
+        items = self.resources[category]
+        if len(items) < MAX_LINKS:
+            items.append(row)
+            return
+        if category != "links" or not self._is_disclosure_link(row):
+            return
+        # Prefer high-signal footer disclosure links over repeated news titles,
+        # without increasing report size or following any additional URLs.
+        if any(old.get("url") == row.get("url") for old in items):
+            return
+        for position in range(len(items) - 1, -1, -1):
+            if not self._is_disclosure_link(items[position]):
+                items[position] = row
+                break
 
     def handle_starttag(self, tag: str, attributes: list[tuple[str, str | None]]):
         attrs = dict(attributes)
@@ -478,7 +509,10 @@ def _public_hints(http: dict, html: dict, dns: dict) -> dict:
         match = re.search(r"/(?:wp-content/plugins|modules)/([a-z0-9_.-]+)/", path)
         if match and match.group(1) not in plugins:
             plugins.append(match.group(1))
-        version = re.search(r"([a-z][a-z0-9_.-]{1,36})[.-]v?(\d+\.\d+(?:\.\d+)?)\.(?:min\.)?(?:js|css)$", path)
+        version = re.search(
+            r"(?:^|/)([a-z][a-z0-9_.-]*?)[.-]v?(\d+\.\d+(?:\.\d+)?)\.(?:min\.)?(?:js|css)$",
+            path,
+        )
         if version:
             versions.append({"asset": url, "filename_version_hint": version.group(2)})
     generator = html.get("generator_hint")
@@ -491,13 +525,13 @@ def _public_hints(http: dict, html: dict, dns: dict) -> dict:
     provider_hints = [provider for provider in ("cloudflare", "akamai", "fastly", "imperva", "cloudfront", "azurefd", "edgekey")
                       if provider in edge_text]
     link_patterns = {
-        "privacy": r"privacy|data.protection|cookies?|gdpr",
-        "supplier": r"subprocessor|third.party|supplier|vendor",
-        "status": r"status|uptime|service.health",
-        "advisories": r"security.advis|vulnerabilit|psirt|security.bulletin",
-        "source_repo": r"github\.com|gitlab\.com|source.code|open.source",
-        "releases": r"release.notes|changelog|migration|end.of.life|upgrade",
-        "audits": r"audit|soc.?2|iso.?27001|penetration.test|assurance",
+        "privacy": r"privacy|data.protection|cookies?|gdpr|個人情報|プライバシー",
+        "supplier": r"subprocessor|third.party|supplier|vendor|委託先|サプライヤー|調達",
+        "status": r"status|uptime|service.health|障害情報|稼働状況",
+        "advisories": r"security.advis|vulnerabilit|psirt|security.bulletin|脆弱性|セキュリティ.{0,20}お知らせ",
+        "source_repo": r"github\.com|gitlab\.com|source.code|open.source|オープンソース",
+        "releases": r"release.notes|changelog|migration|end.of.life|upgrade|リリース|更新履歴",
+        "audits": r"audit|soc.?2|iso.?27001|penetration.test|assurance|第三者評価|外部認証|監査",
     }
     categorized: dict[str, list[str]] = {key: [] for key in link_patterns}
     for row in resource_lists.get("links", [])[:MAX_LINKS]:

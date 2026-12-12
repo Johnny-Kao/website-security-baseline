@@ -98,6 +98,55 @@ class WebsiteInputCompatibilityTests(unittest.TestCase):
         self.assertEqual([row["path"] for row in result["pages"]],
                          ["/flash", "/live"])
 
+    def test_news_footer_governance_links_survive_eighty_link_cap(self):
+        from r4_public.public import ResourceParser, _legal_pages, _public_hints
+        html = "<html>" + "".join(
+            f'<a href="/articles/{number:040d}">新聞 {number}</a>'
+            for number in range(110)
+        )
+        html += '<a href="https://www.lycorp.co.jp/ja/company/privacypolicy/">プライバシーポリシー</a>'
+        html += '<a href="https://www.lycorp.co.jp/ja/company/procurement-purchasing/">委託先管理</a>'
+        html += '<a href="https://www.lycorp.co.jp/ja/privacy-security/announcement/">セキュリティのお知らせ</a>'
+        html += '<a href="https://www.lycorp.co.jp/ja/privacy-security/security/external-certification/">外部認証</a>'
+        html += "</html>"
+        parser = ResourceParser("news.yahoo.co.jp")
+        parser.feed(html)
+        facts = parser.facts()
+        links = facts["resources"]["links"]
+        self.assertEqual(len(links), 80)
+        urls = {row["url"] for row in links}
+        self.assertIn("https://www.lycorp.co.jp/ja/company/privacypolicy/", urls)
+        self.assertIn("https://www.lycorp.co.jp/ja/company/procurement-purchasing/", urls)
+        self.assertIn("https://www.lycorp.co.jp/ja/privacy-security/announcement/", urls)
+        self.assertIn("https://www.lycorp.co.jp/ja/privacy-security/security/external-certification/", urls)
+        self.assertNotIn("https://news.yahoo.co.jp/articles/" + f"{79:040d}", urls)
+        hints = _public_hints({"status": "not_attempted"}, {"status": "collected", **facts}, {})
+        self.assertIn("https://www.lycorp.co.jp/ja/company/procurement-purchasing/",
+                      hints["links"]["supplier"])
+        self.assertIn("https://www.lycorp.co.jp/ja/privacy-security/announcement/",
+                      hints["links"]["advisories"])
+        self.assertIn("https://www.lycorp.co.jp/ja/privacy-security/security/external-certification/",
+                      hints["links"]["audits"])
+        self.assertTrue(_legal_pages({"status": "collected", **facts})["candidates"])
+
+    def test_public_asset_version_keeps_complete_number(self):
+        from r4_public.public import _public_hints
+        html = {
+            "status": "collected",
+            "resources": {
+                "links": [],
+                "scripts": [
+                    {"url": "https://s.yimg.jp/images/ds/cl/ds-custom-logger-1.3.0.min.js"},
+                    {"url": "https://s.yimg.jp/images/ds/yas/ual-4.3.0.min.js"},
+                ],
+                "stylesheets": [],
+            },
+        }
+        versions = _public_hints({"status": "not_attempted"}, html, {})[
+            "technology"]["library_filename_versions"]
+        self.assertEqual([item["filename_version_hint"] for item in versions],
+                         ["1.3.0", "4.3.0"])
+
     def test_private_dns_answer_still_blocked_not_downgraded(self):
         with patch("r4_public.public.resolve_public_ips",
                    side_effect=PublicTargetError(

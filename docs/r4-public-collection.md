@@ -50,6 +50,13 @@ paths. Every registry server address is separately revalidated and pinned,
 and no response redirect is followed. If the authoritative registry cannot
 be discovered or its response is invalid, evidence remains unavailable.
 
+The HTML inventory retains at most 80 links, but preserves high-signal footer
+disclosure links (privacy, security, suppliers, audits) when many ordinary
+article links precede them. Public-link classification recognizes Japanese and
+English labels. These links are published *by* the observed page, not proof
+that the linked organization's governance applies to that particular website.
+No external links are fetched by this classifier.
+
 From existing public HTTP, DNS and HTML responses the collector also derives
 bounded **indirect hints** for edge providers, CMS/generator/plugin path clues,
 front-end filename version references, SRI attributes, and published links to
