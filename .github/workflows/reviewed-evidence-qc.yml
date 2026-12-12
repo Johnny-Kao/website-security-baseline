@@ -5,6 +5,7 @@ on:
       - research/r4-offline-evidence-import
     paths:
       - tools/import_reviewed_evidence.py
+      - r4_public/web_risk.py
       - .github/workflows/reviewed-evidence-qc.yml
   workflow_dispatch:
 permissions:
@@ -18,3 +19,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/import_reviewed_evidence.py --self-test
+      - run: python3 -m r4_public.web_risk --self-test
