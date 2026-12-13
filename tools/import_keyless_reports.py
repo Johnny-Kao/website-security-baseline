@@ -85,16 +85,82 @@ def certificate(data, runner=subprocess.run):
             "input_sha256": hashlib.sha256(data).hexdigest()}
 
 
+
+def mdn_observatory(data):
+    """Accept an existing MDN v2/CLI report; retain only provider summary."""
+    doc = json.loads(data)
+    if not isinstance(doc, dict):
+        raise ValueError("invalid MDN report")
+    scan = doc.get("scan", doc)
+    if not isinstance(scan, dict):
+        raise ValueError("invalid MDN summary")
+    base = {"source": "MDN HTTP Observatory",
+            "input_sha256": hashlib.sha256(data).hexdigest(),
+            "limitation": "Existing provider summary; target and freshness are not independently verified."}
+    if scan.get("error"):
+        return {**base, "status": "error", "reason": "provider reported an error"}
+    version = scan.get("algorithmVersion", scan.get("algorithm_version"))
+    if type(version) is not int or version < 1:
+        raise ValueError("invalid MDN algorithm version")
+    return {**base, "status": "imported", "algorithm_version": version,
+            "report_format": "cli" if "scan" in doc else "v2",
+            "scope": "unverified_external_report"}
+
+
+def owasp_reference(data):
+    """Register a supplied OWASP reference without treating it as observed evidence."""
+    doc = json.loads(data)
+    if not isinstance(doc, dict) or not isinstance(doc.get("headers"), list):
+        raise ValueError("invalid OWASP header reference")
+    headers = doc["headers"]
+    if not headers or len(headers) > 256:
+        raise ValueError("invalid reference size")
+    names = set()
+    for item in headers:
+        if not isinstance(item, dict):
+            raise ValueError("invalid header entry")
+        name = item.get("name")
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9-]{1,128}", name):
+            raise ValueError("invalid header name")
+        if not isinstance(item.get("value"), str):
+            raise ValueError("invalid reference value")
+        names.add(name.lower())
+    return {"source": "OWASP Secure Headers Project", "status": "imported",
+            "scope": "reference_only", "reference_header_count": len(names),
+            "input_sha256": hashlib.sha256(data).hexdigest(),
+            "limitation": "Reference inventory only; no comparison against a website is performed."}
+
+
+def attach_annex(report, observations):
+    """Return a report with a separate offline annex; never alter control results."""
+    if not isinstance(report, dict) or not isinstance(report.get("summary"), dict):
+        raise ValueError("invalid R4 report")
+    if report["summary"].get("total_controls") != 130 or not isinstance(report.get("controls"), list) or len(report["controls"]) != 130:
+        raise ValueError("expected R4 130-control report")
+    if "offline_external_annex" in report:
+        raise ValueError("report already has an offline annex")
+    return {**report, "offline_external_annex": {
+        "schema_version": "1.0", "scope": "offline supplemental information",
+        "observations": observations,
+        "limitations": ["Not independently verified against the target.",
+                        "Does not change R4 control results or coverage counts."]}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lighthouse-json", type=Path)
     parser.add_argument("--certificate-pem", type=Path)
+    parser.add_argument("--mdn-json", type=Path)
+    parser.add_argument("--owasp-reference-json", type=Path)
+    parser.add_argument("--r4-report-json", type=Path, help="Add annex to a supplied report; write JSON to stdout")
     args = parser.parse_args()
-    if not (args.lighthouse_json or args.certificate_pem):
+    if not (args.lighthouse_json or args.certificate_pem or args.mdn_json or args.owasp_reference_json):
         parser.error("provide at least one offline input")
     observations = []
     for path, limit, adapter in ((args.lighthouse_json, MAX_REPORT, lighthouse),
-                                 (args.certificate_pem, MAX_CERT, certificate)):
+                                 (args.certificate_pem, MAX_CERT, certificate),
+                                 (args.mdn_json, MAX_REPORT, mdn_observatory),
+                                 (args.owasp_reference_json, MAX_REPORT, owasp_reference)):
         if path is None:
             continue
         try:
@@ -102,8 +168,14 @@ def main():
         except (ValueError, OSError, subprocess.SubprocessError):
             observations.append({"source": adapter.__name__, "status": "error",
                                  "reason": "invalid or unavailable input/tool"})
-    print(json.dumps({"schema_version": "1.0", "collection_mode": "offline_keyless",
-                      "observations": observations}, indent=2, allow_nan=False))
+    output = {"schema_version": "1.0", "collection_mode": "offline_keyless",
+              "observations": observations}
+    if args.r4_report_json:
+        try:
+            output = attach_annex(json.loads(read_bounded(args.r4_report_json, MAX_REPORT)), observations)
+        except (ValueError, OSError):
+            parser.exit(2, "Invalid R4 report input.\n")
+    print(json.dumps(output, indent=2, allow_nan=False))
     return int(any(item["status"] == "error" for item in observations))
 
 
