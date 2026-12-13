@@ -1,0 +1,109 @@
+{
+  "fixtures": [
+    {
+      "repository": "OWASP/secure-headers-project",
+      "path": "ci/headers_add.json",
+      "source_blob_sha": "839f8ec43d4733f17eba79080d7dab0940848a7c",
+      "projection": "Selected source metadata; URL replaced with example.invalid; header values omitted; not the full upstream report",
+      "data": {
+        "headers": [
+          {
+            "name": "Cache-Control",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "Clear-Site-Data",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "Content-Security-Policy",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "Cross-Origin-Embedder-Policy",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "Cross-Origin-Opener-Policy",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "Cross-Origin-Resource-Policy",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "Permissions-Policy",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "Referrer-Policy",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "Strict-Transport-Security",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "X-Content-Type-Options",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "X-DNS-Prefetch-Control",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "X-Frame-Options",
+            "value": "[reference value omitted]"
+          },
+          {
+            "name": "X-Permitted-Cross-Domain-Policies",
+            "value": "[reference value omitted]"
+          }
+        ]
+      }
+    },
+    {
+      "repository": "GoogleChrome/lighthouse",
+      "path": "core/test/results/sample_v2.json",
+      "source_blob_sha": "8dbbc92b3c04c5ff3d858efd8930c6f4a2a07d38",
+      "projection": "Selected source metadata; URL replaced with example.invalid; header values omitted; not the full upstream report",
+      "data": {
+        "lighthouseVersion": "13.8.0",
+        "finalDisplayedUrl": "https://example.invalid/",
+        "audits": {},
+        "categories": {
+          "performance": {
+            "score": 0.32
+          },
+          "accessibility": {
+            "score": 0.75
+          },
+          "best-practices": {
+            "score": 0.31
+          },
+          "seo": {
+            "score": 0.75
+          }
+        }
+      }
+    },
+    {
+      "repository": "mdn/mdn-http-observatory",
+      "path": "README.md",
+      "source_blob_sha": "dcd8deaf039ae6aa6ce98bc35b80a426f567a447",
+      "projection": "Selected source metadata; URL replaced with example.invalid; header values omitted; not the full upstream report",
+      "data": [
+        {
+          "scan": {
+            "algorithmVersion": 4,
+            "error": null
+          }
+        },
+        {
+          "algorithm_version": 4,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
