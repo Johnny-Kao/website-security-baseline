@@ -29,3 +29,7 @@ Official references:
 QC is GitHub-hosted and uses only synthetic inputs and a locally generated
 synthetic certificate. No live website is contacted. Main remains unchanged
 pending review.
+
+## Upstream format verification
+
+The offline compatibility test uses selected metadata projections from upstream Lighthouse sample_v2.json, MDN README CLI/v2 examples, and OWASP headers_add.json. The source blob identifiers are recorded in tests/fixtures/keyless_upstream_projections.json. These are deliberately reduced fixtures, not complete live scanner outputs. The CLI test attaches all three inputs to a synthetic R4 report and verifies that the original 130 controls and summary remain unchanged. OpenSSL is exercised separately with a generated synthetic certificate. This verifies offline report processing, not unattended target scanning or end-to-end live collection.
