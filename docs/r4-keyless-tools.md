@@ -1,7 +1,10 @@
 # Keyless external tools — research status
 
-No API keys, accounts or paid dependencies are required for the offline
-adapter. This work does not change the 87-control evidence denominator.
+## Mandatory tool admission policy
+
+Free of charge, no API key, no account, and permitted programmatic use are mandatory for external tools. Key-dependent services are excluded, including optional adapters. GitHub-hosted execution is retained; no operator-machine installation is required. Existing public reports and public reference datasets may be reused according to provider terms. New active assessments are not part of this research integration. Imported evidence must retain its source and scope and must not be promoted into a verified control solely because a tool returned a result.
+
+This work does not change the 87-control evidence denominator.
 
 | Tool | Current integration | Limit |
 | --- | --- | --- |
@@ -12,7 +15,7 @@ adapter. This work does not change the 87-control evidence denominator.
 | OWASP Secure Headers | Imports supplied JSON reference inventory | Reference only; no site comparison |
 | MDN Observatory | Imports metadata from supplied CLI/v2 JSON reports | No live scan or independently verified target binding |
 | Google Safe Browsing Transparency Report | Manual public reference | No supported keyless machine API established |
-| Google Web Risk | Optional separate adapter | Requires key |
+| Google Web Risk / VirusTotal | Excluded | API key required |
 
 Run the offline adapter with `python3 tools/import_keyless_reports.py --lighthouse-json REPORT --certificate-pem CERT`
 against reviewed files. Inputs may contain confidential material; do not commit
