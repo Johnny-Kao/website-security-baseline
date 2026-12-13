@@ -1,4 +1,7 @@
 import json
+import sys
+import tempfile
+from pathlib import Path
 import subprocess
 import unittest
 from unittest.mock import Mock
@@ -84,6 +87,38 @@ class AdditionalAdapters(unittest.TestCase):
             attach_annex(result, [])
         with self.assertRaises(ValueError):
             attach_annex({}, [])
+
+
+class UpstreamCompatibility(unittest.TestCase):
+    def test_upstream_projections_and_cli_annex(self):
+        fixture = Path(__file__).parent / "fixtures" / "keyless_upstream_projections.json"
+        items = {item["repository"]: item for item in json.loads(fixture.read_text())["fixtures"]}
+        lh = items["GoogleChrome/lighthouse"]["data"]
+        mdn = items["mdn/mdn-http-observatory"]["data"]
+        owasp = items["OWASP/secure-headers-project"]["data"]
+        self.assertEqual(lighthouse(json.dumps(lh).encode())["version"], lh["lighthouseVersion"])
+        self.assertEqual(owasp_reference(json.dumps(owasp).encode())["reference_header_count"], 13)
+        for sample in mdn:
+            self.assertEqual(mdn_observatory(json.dumps(sample).encode())["algorithm_version"], 4)
+        report = {"summary": {"total_controls": 130},
+                  "controls": [{"id": str(i)} for i in range(130)]}
+        script = Path(__file__).resolve().parents[1] / "tools" / "import_keyless_reports.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, data in (("lh", lh), ("mdn", mdn[0]), ("owasp", owasp), ("report", report)):
+                (root / name).write_text(json.dumps(data), encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(script),
+                "--lighthouse-json", str(root / "lh"),
+                "--mdn-json", str(root / "mdn"),
+                "--owasp-reference-json", str(root / "owasp"),
+                "--r4-report-json", str(root / "report")],
+                capture_output=True, check=True, timeout=15)
+            result = json.loads(proc.stdout)
+        self.assertEqual(result["summary"], report["summary"])
+        self.assertEqual(result["controls"], report["controls"])
+        self.assertEqual(len(result["offline_external_annex"]["observations"]), 3)
+        self.assertTrue(all(item["status"] == "imported" for item in
+                            result["offline_external_annex"]["observations"]))
 
 
 if __name__ == "__main__":
