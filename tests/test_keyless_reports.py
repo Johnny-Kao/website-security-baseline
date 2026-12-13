@@ -3,7 +3,7 @@ import subprocess
 import unittest
 from unittest.mock import Mock
 
-from tools.import_keyless_reports import lighthouse, certificate
+from tools.import_keyless_reports import lighthouse, certificate, mdn_observatory, owasp_reference, attach_annex
 
 
 class KeylessReports(unittest.TestCase):
@@ -48,6 +48,42 @@ class KeylessReports(unittest.TestCase):
         self.assertIn("notBefore", result)
         self.assertIn("notAfter", result)
         self.assertEqual(len(result["sha256_fingerprint"].split(":")), 32)
+
+
+class AdditionalAdapters(unittest.TestCase):
+    def test_mdn_cli_and_v2(self):
+        for value in ({"scan": {"algorithmVersion": 4, "error": None, "responseHeaders": {"private": "never-export"}}},
+                      {"algorithm_version": 4, "error": None}):
+            result = mdn_observatory(json.dumps(value).encode())
+            self.assertEqual(result["algorithm_version"], 4)
+            self.assertEqual(result["status"], "imported")
+            self.assertNotIn("never-export", json.dumps(result))
+
+    def test_mdn_error_and_invalid(self):
+        self.assertEqual(mdn_observatory(b'{"error":"private"}')["status"], "error")
+        with self.assertRaises(ValueError):
+            mdn_observatory(b'{}')
+
+    def test_owasp_reference_not_observation(self):
+        data = b'{"headers":[{"name":"X-Synthetic","value":"synthetic"},{"name":"x-synthetic","value":"another"}]}'
+        result = owasp_reference(data)
+        self.assertEqual(result["scope"], "reference_only")
+        self.assertEqual(result["reference_header_count"], 1)
+
+    def test_owasp_invalid(self):
+        with self.assertRaises(ValueError):
+            owasp_reference(b'{"headers":[{"name":"invalid name","value":"x"}]}')
+
+    def test_annex_preserves_controls(self):
+        report = {"summary": {"total_controls": 130}, "controls": [{"id": str(i)} for i in range(130)]}
+        result = attach_annex(report, [{"source": "synthetic"}])
+        self.assertEqual(result["controls"], report["controls"])
+        self.assertEqual(result["summary"], report["summary"])
+        self.assertNotIn("offline_external_annex", report)
+        with self.assertRaises(ValueError):
+            attach_annex(result, [])
+        with self.assertRaises(ValueError):
+            attach_annex({}, [])
 
 
 if __name__ == "__main__":
