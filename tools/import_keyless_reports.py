@@ -131,6 +131,53 @@ def owasp_reference(data):
             "limitation": "Reference inventory only; no comparison against a website is performed."}
 
 
+
+def quality_report(data, kind):
+    """Import only aggregate counts from existing accessibility/markup reports."""
+    doc = json.loads(data)
+    if kind == "axe-core":
+        groups = ("passes", "violations", "incomplete", "inapplicable")
+        if not isinstance(doc, dict) or any(not isinstance(doc.get(k), list) for k in groups):
+            raise ValueError("invalid axe-core result")
+        if any(not isinstance(item, dict) for k in groups for item in doc[k]):
+            raise ValueError("invalid axe-core entry")
+        counts = {k: len(doc[k]) for k in groups}
+    elif kind == "Pa11y":
+        issues = doc.get("issues") if isinstance(doc, dict) else doc
+        if not isinstance(issues, list):
+            raise ValueError("invalid Pa11y result")
+        counts = dict.fromkeys(("error", "warning", "notice"), 0)
+        for item in issues:
+            if not isinstance(item, dict) or item.get("type") not in counts:
+                raise ValueError("invalid Pa11y issue")
+            counts[item["type"]] += 1
+    elif kind == "W3C Nu Checker":
+        if not isinstance(doc, dict) or not isinstance(doc.get("messages"), list):
+            raise ValueError("invalid Nu Checker result")
+        counts = dict.fromkeys(("info", "error", "non-document-error"), 0)
+        for item in doc["messages"]:
+            if not isinstance(item, dict) or item.get("type") not in counts:
+                raise ValueError("invalid validation message")
+            counts[item["type"]] += 1
+    else:
+        raise ValueError("unsupported report")
+    return {"source": kind, "status": "imported", "scope": "website_quality_only",
+            "counts": counts, "input_sha256": hashlib.sha256(data).hexdigest(),
+            "limitation": "Supplied report only; not a security or conformance verdict."}
+
+
+def axe_report(data):
+    return quality_report(data, "axe-core")
+
+
+def pa11y_report(data):
+    return quality_report(data, "Pa11y")
+
+
+def nu_report(data):
+    return quality_report(data, "W3C Nu Checker")
+
+
 def attach_annex(report, observations):
     """Return a report with a separate offline annex; never alter control results."""
     if not isinstance(report, dict) or not isinstance(report.get("summary"), dict):
@@ -153,14 +200,20 @@ def main():
     parser.add_argument("--mdn-json", type=Path)
     parser.add_argument("--owasp-reference-json", type=Path)
     parser.add_argument("--r4-report-json", type=Path, help="Add annex to a supplied report; write JSON to stdout")
+    parser.add_argument("--axe-json", type=Path)
+    parser.add_argument("--pa11y-json", type=Path)
+    parser.add_argument("--nu-json", type=Path)
     args = parser.parse_args()
-    if not (args.lighthouse_json or args.certificate_pem or args.mdn_json or args.owasp_reference_json):
+    if not (args.lighthouse_json or args.certificate_pem or args.mdn_json or args.owasp_reference_json or args.axe_json or args.pa11y_json or args.nu_json):
         parser.error("provide at least one offline input")
     observations = []
     for path, limit, adapter in ((args.lighthouse_json, MAX_REPORT, lighthouse),
                                  (args.certificate_pem, MAX_CERT, certificate),
                                  (args.mdn_json, MAX_REPORT, mdn_observatory),
-                                 (args.owasp_reference_json, MAX_REPORT, owasp_reference)):
+                                 (args.owasp_reference_json, MAX_REPORT, owasp_reference),
+                                 (args.axe_json, MAX_REPORT, axe_report),
+                                 (args.pa11y_json, MAX_REPORT, pa11y_report),
+                                 (args.nu_json, MAX_REPORT, nu_report)):
         if path is None:
             continue
         try:
