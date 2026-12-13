@@ -6,7 +6,8 @@ import subprocess
 import unittest
 from unittest.mock import Mock
 
-from tools.import_keyless_reports import lighthouse, certificate, mdn_observatory, owasp_reference, attach_annex
+from tools.import_keyless_reports import (lighthouse, certificate, mdn_observatory,
+    owasp_reference, attach_annex, axe_report, pa11y_report, nu_report)
 
 
 class KeylessReports(unittest.TestCase):
@@ -119,6 +120,39 @@ class UpstreamCompatibility(unittest.TestCase):
         self.assertEqual(len(result["offline_external_annex"]["observations"]), 3)
         self.assertTrue(all(item["status"] == "imported" for item in
                             result["offline_external_annex"]["observations"]))
+
+
+class QualityReportTests(unittest.TestCase):
+    def test_axe_counts_only(self):
+        data = b'{"passes":[{}],"violations":[{"nodes":[{"html":"private"}]}],"incomplete":[],"inapplicable":[{}]}'
+        result = axe_report(data)
+        self.assertEqual(result["counts"], {"passes": 1, "violations": 1, "incomplete": 0, "inapplicable": 1})
+        self.assertEqual(result["scope"], "website_quality_only")
+        self.assertNotIn("private", json.dumps(result))
+
+    def test_pa11y_formats(self):
+        issues = [{"type": "error", "context": "private"}, {"type": "notice"}]
+        for doc in (issues, {"issues": issues}):
+            result = pa11y_report(json.dumps(doc).encode())
+            self.assertEqual(result["counts"], {"error": 1, "warning": 0, "notice": 1})
+            self.assertNotIn("private", json.dumps(result))
+
+    def test_nu_counts(self):
+        result = nu_report(b'{"messages":[{"type":"error","extract":"private"},{"type":"non-document-error"}]}')
+        self.assertEqual(result["counts"], {"info": 0, "error": 1, "non-document-error": 1})
+        self.assertNotIn("private", json.dumps(result))
+
+    def test_empty_distinct_from_invalid(self):
+        self.assertEqual(pa11y_report(b'[]')["counts"]["error"], 0)
+        for adapter in (axe_report, pa11y_report, nu_report):
+            with self.subTest(adapter=adapter.__name__), self.assertRaises(ValueError):
+                adapter(b'{}')
+
+    def test_unknown_message_type(self):
+        for adapter, data in ((pa11y_report, b'[{"type":"unknown"}]'),
+                              (nu_report, b'{"messages":[{"type":"unknown"}]}')):
+            with self.subTest(adapter=adapter.__name__), self.assertRaises(ValueError):
+                adapter(data)
 
 
 if __name__ == "__main__":
